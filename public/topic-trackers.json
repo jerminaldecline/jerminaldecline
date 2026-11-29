@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T13:25:03.118Z",
+  "lastUpdated": "2026-11-29T13:39:28.770Z",
   "trackers": [
     {
       "channelHandle": "@JeremyHambly",
@@ -20,11 +20,11 @@
       ],
       "detectorMeta": {
         "recentSaturation": 0.3,
-        "baselineSaturation": 0.125,
-        "spikeRatio": 2.4,
+        "baselineSaturation": 0.1289,
+        "spikeRatio": 2.33,
         "recentVideoCount": 3,
         "baselineVideoCount": 12,
-        "detectedAt": "2026-11-28T13:25:03.118Z"
+        "detectedAt": "2026-11-29T13:39:28.770Z"
       }
     },
     {
@@ -35,18 +35,17 @@
       ],
       "detectorMeta": {
         "recentSaturation": 0.3,
-        "baselineSaturation": 0.065,
-        "spikeRatio": 4.62,
+        "baselineSaturation": 0.067,
+        "spikeRatio": 4.48,
         "recentVideoCount": 3,
         "baselineVideoCount": 6,
-        "detectedAt": "2026-11-28T13:25:03.118Z"
+        "detectedAt": "2026-11-29T13:39:28.770Z"
       }
     },
     {
       "channelHandle": "@TheQuartering",
       "termId": "out",
       "keywords": [
-        "black friday",
         "check",
         "coffee's",
         "check out",
@@ -56,16 +55,17 @@
         "coffee's black",
         "deals",
         "friday deals",
-        "black",
-        "friday"
+        "black friday",
+        "brand",
+        "black"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.5,
-        "baselineSaturation": 0.0823,
-        "spikeRatio": 6.07,
-        "recentVideoCount": 8,
-        "baselineVideoCount": 13,
-        "detectedAt": "2026-11-28T13:25:03.118Z"
+        "recentSaturation": 0.4667,
+        "baselineSaturation": 0.0895,
+        "spikeRatio": 5.21,
+        "recentVideoCount": 7,
+        "baselineVideoCount": 14,
+        "detectedAt": "2026-11-29T13:39:28.770Z"
       }
     },
     {
@@ -75,15 +75,16 @@
         "files",
         "released",
         "connected",
-        "massive"
+        "massive",
+        "finally"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.375,
-        "baselineSaturation": 0.0884,
-        "spikeRatio": 4.24,
+        "recentSaturation": 0.4,
+        "baselineSaturation": 0.1451,
+        "spikeRatio": 2.76,
         "recentVideoCount": 6,
-        "baselineVideoCount": 14,
-        "detectedAt": "2026-11-28T13:25:03.118Z"
+        "baselineVideoCount": 23,
+        "detectedAt": "2026-11-29T13:39:28.770Z"
       }
     }
   ]
