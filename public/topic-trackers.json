@@ -1,6 +1,73 @@
 {
-  "lastUpdated": "2026-11-30T15:56:43.250Z",
+  "lastUpdated": "2026-12-01T22:56:51.347Z",
   "trackers": [
+    {
+      "channelHandle": "@JeremyHambly",
+      "termId": "check",
+      "keywords": [
+        "check",
+        "coffee's",
+        "deals",
+        "check out",
+        "out coffee",
+        "coffee brand",
+        "brand coffee's",
+        "coffee's cyber",
+        "cyber monday",
+        "monday deals",
+        "black",
+        "coffee's black"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.875,
+        "baselineSaturation": 0.1337,
+        "spikeRatio": 6.55,
+        "recentVideoCount": 7,
+        "baselineVideoCount": 13,
+        "detectedAt": "2026-12-01T22:56:51.347Z"
+      }
+    },
+    {
+      "channelHandle": "@JeremyHambly",
+      "termId": "backlash",
+      "keywords": [
+        "backlash"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.375,
+        "baselineSaturation": 0.104,
+        "spikeRatio": 3.61,
+        "recentVideoCount": 3,
+        "baselineVideoCount": 10,
+        "detectedAt": "2026-12-01T22:56:51.347Z"
+      }
+    },
+    {
+      "channelHandle": "@QuarteringLive",
+      "termId": "check",
+      "keywords": [
+        "check",
+        "coffee",
+        "brand",
+        "coffee's",
+        "deals",
+        "check out",
+        "out coffee",
+        "coffee brand",
+        "brand coffee's",
+        "cyber",
+        "monday",
+        "coffee's cyber"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 1,
+        "baselineSaturation": 0.1316,
+        "spikeRatio": 7.6,
+        "recentVideoCount": 4,
+        "baselineVideoCount": 2,
+        "detectedAt": "2026-12-01T22:56:51.347Z"
+      }
+    },
     {
       "channelHandle": "@TheQuartering",
       "termId": "out",
@@ -13,78 +80,18 @@
         "brand coffee's",
         "deals",
         "coffee's black",
-        "friday deals",
-        "black friday",
-        "brand",
-        "black"
+        "coffee's cyber",
+        "cyber monday",
+        "monday deals",
+        "friday deals"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.5333,
-        "baselineSaturation": 0.0912,
-        "spikeRatio": 5.85,
-        "recentVideoCount": 8,
-        "baselineVideoCount": 14,
-        "detectedAt": "2026-11-30T15:56:43.250Z"
-      }
-    },
-    {
-      "channelHandle": "@TheQuartering",
-      "termId": "released",
-      "keywords": [
-        "files",
-        "released",
-        "connected",
-        "massive",
-        "finally"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.4,
-        "baselineSaturation": 0.1415,
-        "spikeRatio": 2.83,
-        "recentVideoCount": 6,
-        "baselineVideoCount": 22,
-        "detectedAt": "2026-11-30T15:56:43.250Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "check",
-      "keywords": [
-        "check",
-        "coffee's",
-        "black",
-        "deals",
-        "check out",
-        "out coffee",
-        "coffee brand",
-        "brand coffee's",
-        "coffee's black",
-        "black friday",
-        "friday deals",
-        "friday"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3,
-        "baselineSaturation": 0.1316,
-        "spikeRatio": 2.28,
-        "recentVideoCount": 3,
-        "baselineVideoCount": 12,
-        "detectedAt": "2026-11-30T15:56:43.250Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "completely",
-      "keywords": [
-        "completely"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3,
-        "baselineSaturation": 0.0684,
-        "spikeRatio": 4.38,
-        "recentVideoCount": 3,
-        "baselineVideoCount": 6,
-        "detectedAt": "2026-11-30T15:56:43.250Z"
+        "recentSaturation": 1,
+        "baselineSaturation": 0.1135,
+        "spikeRatio": 8.81,
+        "recentVideoCount": 10,
+        "baselineVideoCount": 18,
+        "detectedAt": "2026-12-01T22:56:51.347Z"
       }
     }
   ]
