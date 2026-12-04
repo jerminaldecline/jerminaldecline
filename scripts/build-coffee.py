@@ -223,6 +223,36 @@ def build_amazon():
         nulled_total += nulled
     skus.sort(key=lambda s: (s["family"], s["name"], s["size"]))
     log(f"amazon: {len(bad_days)} bad-scan day(s); nulled {nulled_total} non-persistent price outliers")
+
+    # Drop failed / aborted scan days from the PUBLISHED series (2026-12-04, after
+    # the 11-27 + 12-02 residential-IP soft-flags). When the home IP is flagged the
+    # scan's abort-net bails after ~15 SKUs - the rest read "read failed / possible
+    # block" - leaving a thin, error-riddled day: 12-02..04 each read 0-1 exact of
+    # 76, and 11-25 / 11-28 the same during the earlier flag. Those near-empty days
+    # pollute the charts and understate sales. A COMPLETE run reads every SKU (76/76
+    # "ok" or explicit out-of-stock, high-stock ones floored to null); the gap
+    # between a complete day and an aborted one is clean - ~76 vs ~15 genuine reads -
+    # so a day must have genuine reads for at least half the catalogue to publish.
+    # Raw rows stay in history.csv untouched; this only gates coffee.json. (A failed
+    # "today" is thus dropped too, so the freshness guard below sees fresh=0 and
+    # refuses to republish on a flagged day - the last good day stays live.)
+    genuine = collections.Counter()
+    for per_day in by.values():
+        for d, r in per_day.items():
+            st = (r.get("status") or "").strip().lower()
+            if st.startswith("ok") or st.startswith("out"):
+                genuine[d] += 1
+    min_reads = max(1, len(skus) // 2)
+    dropped = [d for d in days if genuine[d] < min_reads]
+    if dropped:
+        keep = [i for i, d in enumerate(days) if genuine[d] >= min_reads]
+        days = [days[i] for i in keep]
+        for s in skus:
+            s["stock"] = [s["stock"][i] for i in keep]
+            s["prices"] = [s["prices"][i] for i in keep]
+            known = [d for d, v in zip(days, s["stock"]) if v is not None]
+            s["lastReading"] = known[-1] if known else None
+        log(f"amazon: dropped {len(dropped)} failed/incomplete day(s) (<{min_reads} genuine reads): {', '.join(dropped)}")
     return {"days": days, "skus": skus, "cap": None}
 
 
