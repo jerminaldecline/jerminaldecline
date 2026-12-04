@@ -1,6 +1,49 @@
 {
-  "lastUpdated": "2026-12-03T04:06:14.191Z",
+  "lastUpdated": "2026-12-04T05:26:23.927Z",
   "trackers": [
+    {
+      "channelHandle": "@JeremyHambly",
+      "termId": "check",
+      "keywords": [
+        "brand coffee",
+        "check",
+        "check out",
+        "out coffee",
+        "coffee brand",
+        "out",
+        "brand"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 1,
+        "baselineSaturation": 0.1298,
+        "spikeRatio": 7.7,
+        "recentVideoCount": 11,
+        "baselineVideoCount": 13,
+        "detectedAt": "2026-12-04T05:26:23.927Z"
+      }
+    },
+    {
+      "channelHandle": "@JeremyHambly",
+      "termId": "coffee's",
+      "keywords": [
+        "coffee's cyber",
+        "cyber monday",
+        "monday deals",
+        "cyber",
+        "monday",
+        "coffee's",
+        "deals",
+        "brand coffee's"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.4545,
+        "baselineSaturation": 0.0433,
+        "spikeRatio": 10.51,
+        "recentVideoCount": 5,
+        "baselineVideoCount": 4,
+        "detectedAt": "2026-12-04T05:26:23.927Z"
+      }
+    },
     {
       "channelHandle": "@TheQuartering",
       "termId": "check",
@@ -11,16 +54,15 @@
         "out coffee",
         "coffee brand",
         "brand",
-        "out",
-        "explosive"
+        "out"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.9091,
-        "baselineSaturation": 0.1407,
-        "spikeRatio": 6.46,
-        "recentVideoCount": 10,
-        "baselineVideoCount": 23,
-        "detectedAt": "2026-12-03T04:06:14.191Z"
+        "recentSaturation": 0.9412,
+        "baselineSaturation": 0.0988,
+        "spikeRatio": 9.53,
+        "recentVideoCount": 16,
+        "baselineVideoCount": 16,
+        "detectedAt": "2026-12-04T05:26:23.927Z"
       }
     },
     {
@@ -37,68 +79,12 @@
         "cyber"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.5455,
+        "recentSaturation": 0.3529,
         "baselineSaturation": 0.0389,
-        "spikeRatio": 14.01,
+        "spikeRatio": 9.07,
         "recentVideoCount": 6,
         "baselineVideoCount": 6,
-        "detectedAt": "2026-12-03T04:06:14.191Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "check",
-      "keywords": [
-        "coffee's cyber",
-        "cyber monday",
-        "monday deals",
-        "check",
-        "check out",
-        "out coffee",
-        "coffee brand",
-        "cyber",
-        "monday",
-        "coffee's",
-        "deals",
-        "brand coffee's"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 1,
-        "baselineSaturation": 0.1394,
-        "spikeRatio": 7.17,
-        "recentVideoCount": 8,
-        "baselineVideoCount": 14,
-        "detectedAt": "2026-12-03T04:06:14.191Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "brand coffee",
-      "keywords": [
-        "brand coffee"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.375,
-        "baselineSaturation": 0.0048,
-        "spikeRatio": 78,
-        "recentVideoCount": 3,
-        "baselineVideoCount": 0,
-        "detectedAt": "2026-12-03T04:06:14.191Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "enormous",
-      "keywords": [
-        "enormous"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.375,
-        "baselineSaturation": 0.024,
-        "spikeRatio": 15.6,
-        "recentVideoCount": 3,
-        "baselineVideoCount": 2,
-        "detectedAt": "2026-12-03T04:06:14.191Z"
+        "detectedAt": "2026-12-04T05:26:23.927Z"
       }
     },
     {
@@ -124,7 +110,7 @@
         "spikeRatio": 7.6,
         "recentVideoCount": 6,
         "baselineVideoCount": 2,
-        "detectedAt": "2026-12-03T04:06:14.191Z"
+        "detectedAt": "2026-12-04T05:26:23.927Z"
       }
     }
   ]
