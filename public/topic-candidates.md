@@ -1,18 +1,98 @@
-# Topic candidates — 2026-12-04
+# Topic candidates — 2026-12-05
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
 ---
 
-## @JeremyHambly
+## @TheQuartering
 
-Pool: 11 recent videos, 103 baseline videos
+Pool: 21 recent videos, 164 baseline videos
 
 ### Cluster 1: `check`
 
-- **Recent saturation:** 11/11 videos (**100%**)
-- **Baseline saturation:** 13/103 videos (13%)
-- **Spike ratio:** 7.7x
+- **Recent saturation:** 15/21 videos (**71%**)
+- **Baseline saturation:** 18/164 videos (11%)
+- **Spike ratio:** 6.4x
+- **Related terms:** `check`, `brand`, `out`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
+- **Sample recent videos:**
+  - 2026-12-04 — _TRUMP IS CELEBRATING!_  
+    John Bolton Is Going To PRISON! Trump Declares VICTORY
+  - 2026-12-03 — _THOUSANDS OF AIRCRAFT GROUNDED!_  
+    America’s Air Travel COLLAPSES After FAA System Failure!
+  - 2026-12-02 — _THIS IS REALLY BAD!_  
+    Massive Walmart Boycott ERUPTS Over Halal Meat!
+  - 2026-12-02 — _IT'S ALL FALLING APART!_  
+    Amazon DOUBLES DOWN On Rings Of Power After BRUTAL Ratings Drop!
+  - 2026-12-02 — _TWICH CEO FIRED! DAN CLANCY OUT!_  
+    Twitch CEO Dan Clancy Is OUT After Years Of INSANE Controversy!
+
+### Cluster 2: `coffee's cyber`
+
+- **Recent saturation:** 4/21 videos (**19%**)
+- **Baseline saturation:** 8/164 videos (5%)
+- **Spike ratio:** 3.7x
+- **Related terms:** `monday`, `cyber`, `deals`, `coffee's`, `coffee's cyber`, `cyber monday`, `monday deals`, `brand coffee's`
+- **Sample recent videos:**
+  - 2026-11-30 — _This Is Pathetic!_  
+    Black Fragility MELTDOWN Over White Woman’s Mac And Cheese!
+  - 2026-11-30 — _HE'S GONE INSANE!_  
+    Dave Chappelle Finally Responds To Charlie Kirk Joke Backlash!
+  - 2026-11-30 — _THIS IS BRUTAL!_  
+    Ilhan Omar FREAKS Over BRUTAL New Update—Indictment Coming?!
+  - 2026-11-30 — _America ATTACKED! This Is WILD!_  
+    America ATTACKED! Elon Musk Goes NUCLEAR Over Starlink
+
+### Cluster 3: `surrounding`
+
+- **Recent saturation:** 3/21 videos (**14%**)
+- **Baseline saturation:** 4/164 videos (2%)
+- **Spike ratio:** 5.2x
+- **Related terms:** `surrounding`
+- **Sample recent videos:**
+  - 2026-12-04 — _AN EXPLOSIVE TURN!_  
+    Ilhan Omar PANICS As Hidden IRS Criminal Investigation Is Revealed!
+  - 2026-12-01 — _THIS BACKLASH IS INSANE!_  
+    Netflix Faces MASSIVE BOYCOTT As Ms. Rachel Controversy EXPLODES!
+  - 2026-11-30 — _HE'S GONE INSANE!_  
+    Dave Chappelle Finally Responds To Charlie Kirk Joke Backlash!
+
+### Cluster 4: `enormous`
+
+- **Recent saturation:** 3/21 videos (**14%**)
+- **Baseline saturation:** 4/164 videos (2%)
+- **Spike ratio:** 5.2x
+- **Related terms:** `enormous`
+- **Sample recent videos:**
+  - 2026-12-03 — _THIS IS DISGRACEFUL!_  
+    Viral Video EXPOSES Foreign EBT Scam Robbing American Taxpayers!
+  - 2026-12-01 — _THE END IS HERE!_  
+    AI Just KILLED The Internet—They’re MELTING DOWN!
+  - 2026-11-30 — _HE'S GONE INSANE!_  
+    Dave Chappelle Finally Responds To Charlie Kirk Joke Backlash!
+
+### Cluster 5: `its`
+
+- **Recent saturation:** 3/21 videos (**14%**)
+- **Baseline saturation:** 5/164 videos (3%)
+- **Spike ratio:** 4.3x
+- **Related terms:** `its`
+- **Sample recent videos:**
+  - 2026-12-04 — _THE LIBERALS ARE RAGING!_  
+    Hasan Piker Is COOKED! Twitch’s New CEO Has The Left MELTING DOWN
+  - 2026-12-04 — _THIS IS INSANITY!_  
+    YouTube TV Hits $90 A Month—Customers Have Had ENOUGH!
+  - 2026-12-02 — _IT'S ALL FALLING APART!_  
+    Amazon DOUBLES DOWN On Rings Of Power After BRUTAL Ratings Drop!
+
+## @JeremyHambly
+
+Pool: 15 recent videos, 101 baseline videos
+
+### Cluster 1: `check`
+
+- **Recent saturation:** 10/15 videos (**67%**)
+- **Baseline saturation:** 14/101 videos (14%)
+- **Spike ratio:** 4.7x
 - **Related terms:** `check`, `out`, `brand`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
 - **Sample recent videos:**
   - 2026-12-03 — _THEY'RE IN SERIOUS TROUBLE!_  
@@ -26,12 +106,12 @@ Pool: 11 recent videos, 103 baseline videos
   - 2026-12-01 — _UNHINGED SOCIAL WORKER GOES BERSERK_  
     Unhinged Karen Gets ARRESTED After Harassing Power Crews!
 
-### Cluster 2: `coffee's`
+### Cluster 2: `coffee's cyber`
 
-- **Recent saturation:** 5/11 videos (**45%**)
-- **Baseline saturation:** 4/103 videos (4%)
-- **Spike ratio:** 10.5x
-- **Related terms:** `coffee's`, `deals`, `cyber`, `monday`, `brand coffee's`, `coffee's cyber`, `cyber monday`, `monday deals`
+- **Recent saturation:** 4/15 videos (**27%**)
+- **Baseline saturation:** 5/101 videos (5%)
+- **Spike ratio:** 4.9x
+- **Related terms:** `cyber`, `monday`, `coffee's`, `deals`, `coffee's cyber`, `cyber monday`, `monday deals`, `brand coffee's`
 - **Sample recent videos:**
   - 2026-11-30 — _HE'S GETTING DESTROYED!_  
     Asmongold TORCHES Hasan For Targeting Streamers Who Disagree!
@@ -41,30 +121,30 @@ Pool: 11 recent videos, 103 baseline videos
     Tim Pool Says He Has The VIDEO—Candace Owens ERUPTS!
   - 2026-11-30 — _THIS IS DISGUSTING!_  
     Macy’s Parade Star Calls Americans “LOSERS” After Woke Backlash!
-  - 2026-11-27 — _THIS IS TOO FAR!_  
-    Netflix Posts DISGUSTING Thanksgiving Ad—Don Jr. ERUPTS!
 
-### Cluster 3: `enormous`
+### Cluster 3: `million`
 
-- **Recent saturation:** 3/11 videos (**27%**)
-- **Baseline saturation:** 2/103 videos (2%)
-- **Spike ratio:** 11.3x
-- **Related terms:** `enormous`
+- **Recent saturation:** 3/15 videos (**20%**)
+- **Baseline saturation:** 1/101 videos (1%)
+- **Spike ratio:** 13.6x
+- **Related terms:** `million`
 - **Sample recent videos:**
-  - 2026-12-01 — _THIS IS INSANITY!_  
-    Shane Gillis Responds To His Ex’s INSANE Tell-All—and It’s PERFECT
-  - 2026-11-30 — _HE'S GETTING DESTROYED!_  
-    Asmongold TORCHES Hasan For Targeting Streamers Who Disagree!
-  - 2026-11-27 — _THIS IS TOO FAR!_  
-    Netflix Posts DISGUSTING Thanksgiving Ad—Don Jr. ERUPTS!
+  - 2026-12-04 — _THEY LOST 300 MILLION!_  
+    Disney PANICS As $200 MILLION Woke Movie Becomes MASSIVE BOMB!
+  - 2026-12-03 — _THEY'RE IN SERIOUS TROUBLE!_  
+    YouTuber SUED For $200 MILLION After DESTROYING Failed GTA 6 Rival!
+  - 2026-11-30 — _THIS IS ABSOLUTELY BRUTAL!_  
+    Mamdani CAUGHT RED HANDED Giving His Staff Nearly $1 MILLION!
 
 ### Cluster 4: `piker`
 
-- **Recent saturation:** 3/11 videos (**27%**)
-- **Baseline saturation:** 8/103 videos (8%)
-- **Spike ratio:** 3.3x
+- **Recent saturation:** 4/15 videos (**27%**)
+- **Baseline saturation:** 8/101 videos (8%)
+- **Spike ratio:** 3.2x
 - **Related terms:** `piker`, `hasan piker`
 - **Sample recent videos:**
+  - 2026-12-03 — _HE'S GETTING BANNED!_  
+    Hasan FREAKS As Twitch’s New CEO Changes EVERYTHING!
   - 2026-12-02 — _Hasan Piker HUMILIATED In New Interview_  
     Hasan Piker Claims He “RESHAPED” American Politics! This Is Hilarious
   - 2026-12-01 — _THEY'RE ABSOLUTELY RAGING!_  
@@ -72,85 +152,19 @@ Pool: 11 recent videos, 103 baseline videos
   - 2026-11-30 — _HE'S GETTING DESTROYED!_  
     Asmongold TORCHES Hasan For Targeting Streamers Who Disagree!
 
-## @TheQuartering
-
-Pool: 17 recent videos, 166 baseline videos
-
-### Cluster 1: `check`
-
-- **Recent saturation:** 16/17 videos (**94%**)
-- **Baseline saturation:** 16/166 videos (10%)
-- **Spike ratio:** 9.5x
-- **Related terms:** `check`, `brand`, `out`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
-- **Sample recent videos:**
-  - 2026-12-03 — _THOUSANDS OF AIRCRAFT GROUNDED!_  
-    America’s Air Travel COLLAPSES After FAA System Failure!
-  - 2026-12-02 — _Walmart In HUGE Trouble!_  
-    Massive Walmart Boycott ERUPTS Over Halal Meat!
-  - 2026-12-02 — _IT'S ALL FALLING APART!_  
-    Amazon DOUBLES DOWN On Rings Of Power After BRUTAL Ratings Drop!
-  - 2026-12-02 — _TWICH CEO FIRED! DAN CLANCY OUT!_  
-    Twitch CEO Dan Clancy Is OUT After Years Of INSANE Controversy!
-  - 2026-12-02 — _SHE IS PANICKING!_  
-    Ilhan Omar REFUSES To Answer As Federal Investigation Closes In!
-
-### Cluster 2: `deals`
-
-- **Recent saturation:** 6/17 videos (**35%**)
-- **Baseline saturation:** 6/166 videos (4%)
-- **Spike ratio:** 9.1x
-- **Related terms:** `deals`, `coffee's`, `monday`, `cyber`, `brand coffee's`, `coffee's cyber`, `cyber monday`, `monday deals`
-- **Sample recent videos:**
-  - 2026-11-30 — _This Is Pathetic!_  
-    Black Fragility MELTDOWN Over White Woman’s Mac And Cheese!
-  - 2026-11-30 — _HE'S GONE INSANE!_  
-    Dave Chappelle Finally Responds To Charlie Kirk Joke Backlash!
-  - 2026-11-30 — _THIS IS BRUTAL!_  
-    Ilhan Omar FREAKS Over BRUTAL New Update—Indictment Coming?!
-  - 2026-11-30 — _America ATTACKED! This Is WILD!_  
-    America ATTACKED! Elon Musk Goes NUCLEAR Over Starlink
-  - 2026-11-27 — _NATIONAL SECURITY NIGHTMARE!_  
-    U.S. Military HACKED! Air Force’s Most Important Cloud Breached
-
-### Cluster 3: `black`
-
-- **Recent saturation:** 3/17 videos (**18%**)
-- **Baseline saturation:** 5/166 videos (3%)
-- **Spike ratio:** 5.4x
-- **Related terms:** `black`
-- **Sample recent videos:**
-  - 2026-11-30 — _This Is Pathetic!_  
-    Black Fragility MELTDOWN Over White Woman’s Mac And Cheese!
-  - 2026-11-27 — _NATIONAL SECURITY NIGHTMARE!_  
-    U.S. Military HACKED! Air Force’s Most Important Cloud Breached
-  - 2026-11-27 — _THIS IS INSANE_  
-    Trump Faces SHOCK Senate Revolt—11 GOP Votes Could END It
-
-### Cluster 4: `explosive`
-
-- **Recent saturation:** 3/17 videos (**18%**)
-- **Baseline saturation:** 8/166 videos (5%)
-- **Spike ratio:** 3.5x
-- **Related terms:** `explosive`
-- **Sample recent videos:**
-  - 2026-12-01 — _THIS BACKLASH IS INSANE!_  
-    Netflix Faces MASSIVE BOYCOTT As Ms. Rachel Controversy EXPLODES!
-  - 2026-12-01 — _THIS IS A DISGRACE!_  
-    Elon Musk EXPOSES $2.5 BILLION Taliban Bombshell! This Is TREASON
-  - 2026-11-30 — _America ATTACKED! This Is WILD!_  
-    America ATTACKED! Elon Musk Goes NUCLEAR Over Starlink
-
 ## @QuarteringLive
 
-Pool: 6 recent videos, 18 baseline videos
+Pool: 6 recent videos, 19 baseline videos
 
-### Cluster 1: `check`
+### Cluster 1: `brand`
 
 - **Recent saturation:** 6/6 videos (**100%**)
-- **Baseline saturation:** 2/18 videos (11%)
-- **Spike ratio:** 7.6x
-- **Related terms:** `check`, `coffee`, `brand`, `out`, `coffee's`, `deals`, `cyber`, `monday`
+- **Baseline saturation:** 3/19 videos (16%)
+- **Spike ratio:** 5.7x
+- **Related terms:** `brand`, `check`, `coffee`, `out`, `cyber`, `monday`, `coffee's`, `deals`
 - **Sample recent videos:**
+  - 2026-12-03 — _VICTORIA'S SECRET SHUTDOWN!?_  
+    Victoria’s Secret SHUTS DOWN Plus-Size Brand After $400 MILLION Bet!
   - 2026-12-01 — _CAUGHT RED HANDED!_  
     UPS Worker Arrested After Stealing $48,000 In Rare Pokémon Cards!
   - 2026-12-01 — _IT'S ALL FALLING APART!_  
@@ -159,8 +173,6 @@ Pool: 6 recent videos, 18 baseline videos
     Woke Activists Attack NFL Star For Feeding Starving Children!
   - 2026-11-30 — _SNL PULLS Insane Ad!_  
     SNL Airs Anti-Israel Ad—NBC PANICS And Pulls It!
-  - 2026-11-30 — _Weather Channel DESTROYED Over INSANE Forecast Comments_  
-    Weather Channel Reporter Takes CHEAP SHOT At Trump—Viewers ERUPT!
 
 ---
 
