@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-05
+# Topic candidates — 2026-12-06
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,13 +6,13 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 21 recent videos, 164 baseline videos
+Pool: 21 recent videos, 161 baseline videos
 
 ### Cluster 1: `check`
 
 - **Recent saturation:** 15/21 videos (**71%**)
-- **Baseline saturation:** 18/164 videos (11%)
-- **Spike ratio:** 6.4x
+- **Baseline saturation:** 18/161 videos (11%)
+- **Spike ratio:** 6.3x
 - **Related terms:** `check`, `brand`, `out`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
 - **Sample recent videos:**
   - 2026-12-04 — _TRUMP IS CELEBRATING!_  
@@ -29,8 +29,8 @@ Pool: 21 recent videos, 164 baseline videos
 ### Cluster 2: `coffee's cyber`
 
 - **Recent saturation:** 4/21 videos (**19%**)
-- **Baseline saturation:** 8/164 videos (5%)
-- **Spike ratio:** 3.7x
+- **Baseline saturation:** 8/161 videos (5%)
+- **Spike ratio:** 3.6x
 - **Related terms:** `monday`, `cyber`, `deals`, `coffee's`, `coffee's cyber`, `cyber monday`, `monday deals`, `brand coffee's`
 - **Sample recent videos:**
   - 2026-11-30 — _This Is Pathetic!_  
@@ -45,8 +45,8 @@ Pool: 21 recent videos, 164 baseline videos
 ### Cluster 3: `surrounding`
 
 - **Recent saturation:** 3/21 videos (**14%**)
-- **Baseline saturation:** 4/164 videos (2%)
-- **Spike ratio:** 5.2x
+- **Baseline saturation:** 4/161 videos (2%)
+- **Spike ratio:** 5.1x
 - **Related terms:** `surrounding`
 - **Sample recent videos:**
   - 2026-12-04 — _AN EXPLOSIVE TURN!_  
@@ -59,8 +59,8 @@ Pool: 21 recent videos, 164 baseline videos
 ### Cluster 4: `enormous`
 
 - **Recent saturation:** 3/21 videos (**14%**)
-- **Baseline saturation:** 4/164 videos (2%)
-- **Spike ratio:** 5.2x
+- **Baseline saturation:** 4/161 videos (2%)
+- **Spike ratio:** 5.1x
 - **Related terms:** `enormous`
 - **Sample recent videos:**
   - 2026-12-03 — _THIS IS DISGRACEFUL!_  
@@ -73,8 +73,8 @@ Pool: 21 recent videos, 164 baseline videos
 ### Cluster 5: `its`
 
 - **Recent saturation:** 3/21 videos (**14%**)
-- **Baseline saturation:** 5/164 videos (3%)
-- **Spike ratio:** 4.3x
+- **Baseline saturation:** 5/161 videos (3%)
+- **Spike ratio:** 4.2x
 - **Related terms:** `its`
 - **Sample recent videos:**
   - 2026-12-04 — _THE LIBERALS ARE RAGING!_  
@@ -84,15 +84,29 @@ Pool: 21 recent videos, 164 baseline videos
   - 2026-12-02 — _IT'S ALL FALLING APART!_  
     Amazon DOUBLES DOWN On Rings Of Power After BRUTAL Ratings Drop!
 
+### Cluster 6: `explosive`
+
+- **Recent saturation:** 3/21 videos (**14%**)
+- **Baseline saturation:** 7/161 videos (4%)
+- **Spike ratio:** 3.1x
+- **Related terms:** `explosive`
+- **Sample recent videos:**
+  - 2026-12-01 — _THIS BACKLASH IS INSANE!_  
+    Netflix Faces MASSIVE BOYCOTT As Ms. Rachel Controversy EXPLODES!
+  - 2026-12-01 — _THIS IS A DISGRACE!_  
+    Elon Musk EXPOSES $2.5 BILLION Taliban Bombshell! This Is TREASON
+  - 2026-11-30 — _America ATTACKED! This Is WILD!_  
+    America ATTACKED! Elon Musk Goes NUCLEAR Over Starlink
+
 ## @JeremyHambly
 
-Pool: 15 recent videos, 101 baseline videos
+Pool: 15 recent videos, 98 baseline videos
 
 ### Cluster 1: `check`
 
 - **Recent saturation:** 10/15 videos (**67%**)
-- **Baseline saturation:** 14/101 videos (14%)
-- **Spike ratio:** 4.7x
+- **Baseline saturation:** 14/98 videos (14%)
+- **Spike ratio:** 4.6x
 - **Related terms:** `check`, `out`, `brand`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
 - **Sample recent videos:**
   - 2026-12-03 — _THEY'RE IN SERIOUS TROUBLE!_  
@@ -109,8 +123,8 @@ Pool: 15 recent videos, 101 baseline videos
 ### Cluster 2: `coffee's cyber`
 
 - **Recent saturation:** 4/15 videos (**27%**)
-- **Baseline saturation:** 5/101 videos (5%)
-- **Spike ratio:** 4.9x
+- **Baseline saturation:** 5/98 videos (5%)
+- **Spike ratio:** 4.8x
 - **Related terms:** `cyber`, `monday`, `coffee's`, `deals`, `coffee's cyber`, `cyber monday`, `monday deals`, `brand coffee's`
 - **Sample recent videos:**
   - 2026-11-30 — _HE'S GETTING DESTROYED!_  
@@ -125,8 +139,8 @@ Pool: 15 recent videos, 101 baseline videos
 ### Cluster 3: `million`
 
 - **Recent saturation:** 3/15 videos (**20%**)
-- **Baseline saturation:** 1/101 videos (1%)
-- **Spike ratio:** 13.6x
+- **Baseline saturation:** 1/98 videos (1%)
+- **Spike ratio:** 13.2x
 - **Related terms:** `million`
 - **Sample recent videos:**
   - 2026-12-04 — _THEY LOST 300 MILLION!_  
@@ -139,8 +153,8 @@ Pool: 15 recent videos, 101 baseline videos
 ### Cluster 4: `piker`
 
 - **Recent saturation:** 4/15 videos (**27%**)
-- **Baseline saturation:** 8/101 videos (8%)
-- **Spike ratio:** 3.2x
+- **Baseline saturation:** 8/98 videos (8%)
+- **Spike ratio:** 3.1x
 - **Related terms:** `piker`, `hasan piker`
 - **Sample recent videos:**
   - 2026-12-03 — _HE'S GETTING BANNED!_  
