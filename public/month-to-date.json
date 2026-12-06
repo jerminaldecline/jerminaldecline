@@ -1,14 +1,14 @@
 {
  "_note": "Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, so the Overview can compare like with like while a month is still running. prev is recomputed from the snapshot dump nearest to one calendar month before the live reading, with the page's own formulas; yoy has no dump and carries only the publish-date and duration figures. Built by scripts/build-month-to-date.js.",
- "generated": "2026-12-06T17:48:26.966Z",
+ "generated": "2026-12-06T21:47:52.858Z",
  "month": "2026-12",
  "dom": 6,
- "liveAt": "2026-12-06T17:47:02.104Z",
+ "liveAt": "2026-12-06T21:46:39.482Z",
  "prev": {
   "month": "2026-11",
-  "asOf": "2026-11-06T15:51:52.051Z",
-  "dump": "2026-11-06-PM.json.gz",
-  "offsetHours": 1.9
+  "asOf": "2026-11-07T01:48:44.797Z",
+  "dump": "2026-11-07-AM.json.gz",
+  "offsetHours": 4
  },
  "yoy": {
   "month": "2025-12",
@@ -18,27 +18,27 @@
  "scopes": {
   "ALL": {
    "prev": {
-    "n": 40,
-    "tot": 2236703,
-    "med": 28083,
-    "engaged": 1080533,
-    "engagedMed": 13567,
+    "n": 45,
+    "tot": 2528825,
+    "med": 31587,
+    "engaged": 1221655,
+    "engagedMed": 15259,
     "lv": 4.5,
-    "comments": 25859,
+    "comments": 29178,
     "avglen": 12.8,
-    "runtime": 8.7,
-    "lrevlo": 849,
-    "lrevhi": 1476,
-    "srevlo": 35,
-    "srevhi": 122,
+    "runtime": 9.7,
+    "lrevlo": 960,
+    "lrevhi": 1669,
+    "srevlo": 39,
+    "srevhi": 135,
     "shorts": {
-     "n": 39,
-     "v": 1746117,
-     "med": 11133
+     "n": 42,
+     "v": 1935448,
+     "med": 11577
     }
    },
    "yoy": {
-    "n": 31,
+    "n": 32,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -46,7 +46,7 @@
     "lv": null,
     "comments": null,
     "avglen": 12.5,
-    "runtime": 11.6,
+    "runtime": 11.8,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
@@ -60,27 +60,27 @@
   },
   "@TheQuartering": {
    "prev": {
-    "n": 21,
-    "tot": 1987585,
-    "med": 90802,
-    "engaged": 960186,
-    "engagedMed": 43866,
-    "lv": 4.1,
-    "comments": 23651,
+    "n": 24,
+    "tot": 2256468,
+    "med": 92602,
+    "engaged": 1090081,
+    "engagedMed": 44735,
+    "lv": 4.2,
+    "comments": 26850,
     "avglen": 13.7,
-    "runtime": 5,
-    "lrevlo": 754,
-    "lrevhi": 1311,
+    "runtime": 5.7,
+    "lrevlo": 856,
+    "lrevhi": 1489,
     "srevlo": 3,
-    "srevhi": 10,
+    "srevhi": 12,
     "shorts": {
-     "n": 13,
-     "v": 146585,
-     "med": 6496
+     "n": 14,
+     "v": 164869,
+     "med": 6120.5
     }
    },
    "yoy": {
-    "n": 22,
+    "n": 23,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -88,7 +88,7 @@
     "lv": null,
     "comments": null,
     "avglen": 12.4,
-    "runtime": 4.6,
+    "runtime": 4.9,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
@@ -102,23 +102,23 @@
   },
   "@JeremyHambly": {
    "prev": {
-    "n": 15,
-    "tot": 218999,
-    "med": 14996,
-    "engaged": 105797,
-    "engagedMed": 7244,
-    "lv": 5.1,
-    "comments": 2001,
+    "n": 16,
+    "tot": 233345,
+    "med": 14648,
+    "engaged": 112727,
+    "engagedMed": 7076,
+    "lv": 4.9,
+    "comments": 2072,
     "avglen": 12.2,
-    "runtime": 3,
-    "lrevlo": 83,
-    "lrevhi": 144,
-    "srevlo": 2,
-    "srevhi": 8,
+    "runtime": 3.1,
+    "lrevlo": 89,
+    "lrevhi": 154,
+    "srevlo": 3,
+    "srevhi": 9,
     "shorts": {
      "n": 14,
-     "v": 113391,
-     "med": 8235.5
+     "v": 133139,
+     "med": 8471.5
     }
    },
    "yoy": {
@@ -228,23 +228,23 @@
   },
   "@QuarteringLive": {
    "prev": {
-    "n": 4,
-    "tot": 30119,
-    "med": 6649,
-    "engaged": 14550,
-    "engagedMed": 3212,
-    "lv": 3.8,
-    "comments": 207,
+    "n": 5,
+    "tot": 39012,
+    "med": 7134,
+    "engaged": 18846,
+    "engagedMed": 3446,
+    "lv": 3.1,
+    "comments": 256,
     "avglen": 10.7,
-    "runtime": 0.7,
-    "lrevlo": 11,
-    "lrevhi": 20,
-    "srevlo": 30,
-    "srevhi": 104,
+    "runtime": 0.9,
+    "lrevlo": 15,
+    "lrevhi": 26,
+    "srevlo": 33,
+    "srevhi": 115,
     "shorts": {
-     "n": 12,
-     "v": 1486141,
-     "med": 32518
+     "n": 14,
+     "v": 1637440,
+     "med": 20975.5
     }
    },
    "yoy": {
