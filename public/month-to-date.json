@@ -1,14 +1,14 @@
 {
  "_note": "Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, so the Overview can compare like with like while a month is still running. prev is recomputed from the snapshot dump nearest to one calendar month before the live reading, with the page's own formulas; yoy has no dump and carries only the publish-date and duration figures. Built by scripts/build-month-to-date.js.",
- "generated": "2026-12-06T00:54:29.528Z",
+ "generated": "2026-12-06T03:10:33.421Z",
  "month": "2026-12",
  "dom": 5,
- "liveAt": "2026-12-06T00:53:16.021Z",
+ "liveAt": "2026-12-06T03:09:20.032Z",
  "prev": {
   "month": "2026-11",
   "asOf": "2026-11-05T00:51:22.148Z",
   "dump": "2026-11-05-AM.json.gz",
-  "offsetHours": 0
+  "offsetHours": 2.3
  },
  "yoy": {
   "month": "2025-12",
