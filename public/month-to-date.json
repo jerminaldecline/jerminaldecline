@@ -1,6 +1,6 @@
 {
  "_note": "Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, so the Overview can compare like with like while a month is still running. prev is recomputed from the snapshot dump nearest to one calendar month before the live reading, with the page's own formulas; yoy has no dump and carries only the publish-date and duration figures. Built by scripts/build-month-to-date.js.",
- "generated": "2026-12-07T15:12:38.923Z",
+ "generated": "2026-12-07T20:28:37.663Z",
  "month": "2026-12",
  "dom": 7,
  "liveAt": "2026-12-07T15:03:20.906Z",
@@ -18,23 +18,23 @@
  "scopes": {
   "ALL": {
    "prev": {
-    "n": 45,
-    "tot": 2706177,
-    "med": 33951,
-    "engaged": 1307332,
-    "engagedMed": 16401,
+    "n": 46,
+    "tot": 2706859,
+    "med": 32944,
+    "engaged": 1307661,
+    "engagedMed": 15915,
     "lv": 4.4,
-    "comments": 29836,
+    "comments": 29855,
     "avglen": 12.8,
-    "runtime": 9.7,
+    "runtime": 9.9,
     "lrevlo": 1027,
     "lrevhi": 1786,
-    "srevlo": 0,
-    "srevhi": 0,
+    "srevlo": 41,
+    "srevhi": 143,
     "shorts": {
-     "n": 0,
-     "v": 0,
-     "med": 0
+     "n": 47,
+     "v": 2041562,
+     "med": 8684
     }
    },
    "yoy": {
@@ -60,23 +60,23 @@
   },
   "@TheQuartering": {
    "prev": {
-    "n": 24,
-    "tot": 2423811,
-    "med": 92887,
-    "engaged": 1170923,
-    "engagedMed": 44873,
-    "lv": 4,
-    "comments": 27486,
+    "n": 25,
+    "tot": 2424493,
+    "med": 91513,
+    "engaged": 1171253,
+    "engagedMed": 44209,
+    "lv": 4.1,
+    "comments": 27505,
     "avglen": 13.7,
-    "runtime": 5.7,
+    "runtime": 5.9,
     "lrevlo": 920,
-    "lrevhi": 1599,
-    "srevlo": 0,
-    "srevhi": 0,
+    "lrevhi": 1600,
+    "srevlo": 4,
+    "srevhi": 13,
     "shorts": {
-     "n": 0,
-     "v": 0,
-     "med": 0
+     "n": 16,
+     "v": 183386,
+     "med": 6236.5
     }
    },
    "yoy": {
@@ -113,12 +113,12 @@
     "runtime": 3.1,
     "lrevlo": 90,
     "lrevhi": 157,
-    "srevlo": 0,
-    "srevhi": 0,
+    "srevlo": 3,
+    "srevhi": 11,
     "shorts": {
-     "n": 0,
-     "v": 0,
-     "med": 0
+     "n": 17,
+     "v": 162907,
+     "med": 5823
     }
    },
    "yoy": {
@@ -239,12 +239,12 @@
     "runtime": 0.9,
     "lrevlo": 17,
     "lrevhi": 29,
-    "srevlo": 0,
-    "srevhi": 0,
+    "srevlo": 34,
+    "srevhi": 119,
     "shorts": {
-     "n": 0,
-     "v": 0,
-     "med": 0
+     "n": 14,
+     "v": 1695269,
+     "med": 21131
     }
    },
    "yoy": {

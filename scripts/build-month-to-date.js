@@ -25,8 +25,10 @@
  * counts, runtime, average length — and leaves the view-based figures null; the
  * page shows no delta for those rather than a wrong one.
  *
- * Videos the live data marks unavailable are excluded on every side, matching
- * the rest of the site.
+ * Videos the live data marks unavailable stay in on every side, matching the
+ * page since 7 Dec 2026: removed videos keep their uploads and last-known views
+ * in every count, total and median (the 6-7 Dec 2026 Shorts deletion would
+ * otherwise have wiped 2,628 uploads and 708M views out of the comparators).
  *
  * Usage:  node scripts/build-month-to-date.js
  *         node scripts/build-month-to-date.js --snapshots ../jerminaldecline-snapshots/snapshots
@@ -168,7 +170,6 @@ function main() {
   const data = JSON.parse(fs.readFileSync(DATA, 'utf8'));
   const liveAt = Date.parse(argv('--at') || (data.meta && data.meta.lastUpdated) || new Date().toISOString());
   const now = ctParts(liveAt);
-  const unavailable = new Set((data.videos || []).filter(v => v.unavailable).map(v => v.id));
   const channels = data.channels || {};
   const scopes = { ALL: () => true };
   for (const [cid, c] of Object.entries(channels)) if (c.handle) scopes[c.handle] = (v) => v.channelId === cid;
@@ -181,7 +182,7 @@ function main() {
   console.log(`previous month ${prevYm}: target ${new Date(prevTarget).toISOString()} -> ${prevDump ? prevDump.file + ' (' + (prevDump.gap / 3600000).toFixed(1) + 'h off)' : 'NO DUMP'}`);
   console.log(`year ago ${yoyYm}: target ${new Date(yoyTarget).toISOString()} -> ${yoyDump ? yoyDump.file : 'no dump (publish-date figures only)'}`);
 
-  const pick = (videos, ym, cutoffMs, test) => videos.filter(v => !unavailable.has(v.id) && ctMonth(v.publishedAt) === ym
+  const pick = (videos, ym, cutoffMs, test) => videos.filter(v => ctMonth(v.publishedAt) === ym
     && (cutoffMs == null || Date.parse(v.publishedAt) <= cutoffMs) && test(v));
   const out = {
     _note: 'Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, '
