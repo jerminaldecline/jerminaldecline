@@ -2792,8 +2792,8 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
 
 <!-- Mood controls (floating bottom-right) -->
 <div class="wrap">
-  <!-- Populated by renderStrikeAlert(); stays hidden unless a copyright or
-       Community Guidelines removal was detected in the last 24 hours. -->
+  <!-- Populated by renderStrikeAlert(); stays hidden unless a video was found
+       gone (claim, strike, deleted or made private) in the last 24 hours. -->
   <div class="strike-banner" id="strikeBanner" role="status" aria-live="polite" hidden></div>
   <div class="sticky-head" id="stickyHead">
   <div class="util-bar">
@@ -10158,8 +10158,9 @@ function niceDurationAxis(minSec, maxSec) {
   const VIDEO_BATCH = 50; // initial + per-click row count for incremental loading
   const windowListState = { sortBy: 'date', sortDir: 'desc', query: '', channelFilter: null, topicFilter: null, topicView: 'subject', creatorTagFilter: null, creatorBlockFilter: null, creatorTagView: 'tags', creatorTagsShown: 500, formatFilter: 'long', adOnly: false, renamedOnly: false, density: 'detailed', longShown: VIDEO_BATCH, shortShown: VIDEO_BATCH };
   window.__windowListState = windowListState;
-  // Top-of-page alert: any channel in the network losing a video to a copyright
-  // claim or a Community Guidelines strike in the last 24 hours.
+  // Top-of-page alert: any channel in the network losing videos in the last 24
+  // hours, whether to a copyright claim, a Community Guidelines strike, or his
+  // own deleting and privating.
   //
   // The clock is `unavailableSince`, which is when the scan first FOUND the video
   // gone, not when YouTube pulled it. Scans run hourly, so the lag is under an
@@ -10186,26 +10187,41 @@ function niceDurationAxis(minSec, maxSec) {
     const box = document.getElementById('strikeBanner');
     if (!box) return;
     const ds = (typeof ANALYTICS_DATASET !== 'undefined') ? ANALYTICS_DATASET : null;
-    const reasons = window.__removedReasons;
-    if (!ds || !ds.videos || !reasons) { box.hidden = true; return; }
+    // The reasons side-file only decorates: it supplies each removal's label and
+    // severity. The count comes from data.json, so a removal the resolver has
+    // not reached yet is still counted. The resolver works through a backlog at
+    // roughly 180 videos a run, and on 2026-12-07 he deleted 2,628 Shorts in one
+    // night: counting only the labelled ones had the banner reading "404" for
+    // most of a day.
+    const reasons = window.__removedReasons || {};
+    if (!ds || !ds.videos) { box.hidden = true; return; }
+    const PENDING = { label: '', headline: '', rank: 9, strike: false };
+    // The table entry for a resolved reason, PENDING while unresolved, or null
+    // for a resolved reason outside the table (e.g. 'unlisted'), which is not a
+    // removal and stays out of the banner as before.
+    const reasonOf = v => { const r = reasons[v.id]; return r ? (STRIKE_REASONS[r.reason] || null) : PENDING; };
 
     const cutoff = Date.now() - 24 * 3600 * 1000;
     const hits = ds.videos.filter(v => {
-      if (!v || !v.unavailable || !v.unavailableSince) return false;
-      const r = reasons[v.id];
-      if (!r || !STRIKE_REASONS[r.reason]) return false;
+      if (!v || !v.unavailable || !v.unavailableSince || !reasonOf(v)) return false;
       const t = Date.parse(v.unavailableSince);
       return Number.isFinite(t) && t >= cutoff;
     }).sort((a, b) => {
-      const ra = STRIKE_REASONS[reasons[a.id].reason].rank;
-      const rb = STRIKE_REASONS[reasons[b.id].reason].rank;
+      const ra = reasonOf(a).rank, rb = reasonOf(b).rank;
       if (ra !== rb) return ra - rb;                       // strikes first, so the cap keeps them
       return String(b.unavailableSince).localeCompare(String(a.unavailableSince));
     });
 
     if (!hits.length) { box.hidden = true; box.innerHTML = ''; return; }
 
-    const key = 'jdStrikeSeen:' + hits.map(v => v.id).sort().join(',');
+    // Keyed by the set of ids, hashed: a bulk removal puts thousands of ids in
+    // the window and a 30 KB localStorage key helps nobody. Labels arriving
+    // later do not change the set, so a dismissed banner stays dismissed until
+    // something new goes missing.
+    const idList = hits.map(v => v.id).sort().join(',');
+    let hash = 2166136261;
+    for (let i = 0; i < idList.length; i++) { hash ^= idList.charCodeAt(i); hash = Math.imul(hash, 16777619) >>> 0; }
+    const key = 'jdStrikeSeen:' + hits.length + ':' + hash.toString(16);
     try { if (localStorage.getItem(key)) { box.hidden = true; return; } } catch (e) {}
 
     const chans = ds.channels || {};
@@ -10227,7 +10243,7 @@ function niceDurationAxis(minSec, maxSec) {
     const TERM_MIN = 5;
     const termCount = {};
     for (const v of hits) {
-      if (reasons[v.id].reason === 'terminated') termCount[v.channelId] = (termCount[v.channelId] || 0) + 1;
+      if ((reasons[v.id] || {}).reason === 'terminated') termCount[v.channelId] = (termCount[v.channelId] || 0) + 1;
     }
     for (const cid of Object.keys(termCount)) if (termCount[cid] < TERM_MIN) delete termCount[cid];
     const termChannels = Object.keys(termCount);
@@ -10242,7 +10258,7 @@ function niceDurationAxis(minSec, maxSec) {
     // Only drop the ones already covered by a collapsed channel line. A
     // sub-threshold `terminated` video still gets listed individually rather than
     // disappearing from the alert entirely.
-    const rest = hits.filter(v => !(reasons[v.id].reason === 'terminated' && termCount[v.channelId]));
+    const rest = hits.filter(v => !((reasons[v.id] || {}).reason === 'terminated' && termCount[v.channelId]));
     const restRoom = Math.max(0, MAX_LIST - termChannels.length);
     const shown = rest.slice(0, restRoom);
     // A batch is usually one video, or several taken the same way. When the reason
@@ -10254,7 +10270,9 @@ function niceDurationAxis(minSec, maxSec) {
       ? (STRIKE_REASONS[[...reasonSet][0]] || {}).headline || '' : '';
     const items = termItems + shown.map(v => {
       const ch = chans[v.channelId] || {};
-      const why = (STRIKE_REASONS[(reasons[v.id] || {}).reason] || {}).label || 'removal';
+      // No tag at all while the reason is still unresolved, rather than a vague
+      // "removal" sitting next to rows that do know.
+      const why = reasons[v.id] ? ((STRIKE_REASONS[reasons[v.id].reason] || {}).label || 'removal') : '';
       // Shorts titles are mostly hashtags and they drown the title in a one-line
       // banner. Stripped wherever they sit, not just at the end: some titles have
       // trailing junk after the tags ("…#Viral mp4") which defeats an end anchor.
@@ -10269,7 +10287,7 @@ function niceDurationAxis(minSec, maxSec) {
       // made two separate-looking events out of a single sequence.
       const wasMarked = !!originalTitleIfMarker(v);
       const tag = wasMarked
-        ? (soleHeadline ? 'retitled “DELETE” first' : 'retitled “DELETE”, then ' + why)
+        ? (soleHeadline || !why ? 'retitled “DELETE” first' : 'retitled “DELETE”, then ' + why)
         : (soleHeadline ? '' : why);
       return `<li><b>${escapeHtml(ch.handle || ch.title || 'Unknown channel')}</b>` +
         `<span class="strike-dash" aria-hidden="true">&nbsp;—&nbsp;</span>` +
@@ -10280,7 +10298,7 @@ function niceDurationAxis(minSec, maxSec) {
     // An enforcement action and the creator privating his own uploads are not the
     // same event and shouldn't look the same. Red only when something was taken
     // out of his hands; amber when he did it himself.
-    const anyStrike = hits.some(v => STRIKE_REASONS[reasons[v.id].reason].strike);
+    const anyStrike = hits.some(v => reasonOf(v).strike);
     box.classList.toggle('strike-soft', !anyStrike);
     // A termination is the headline, not a video count — say so plainly and name
     // the channel, because that is the event the whole site exists to catch.
@@ -10289,9 +10307,9 @@ function niceDurationAxis(minSec, maxSec) {
           ? `${(chans[termChannels[0]] || {}).handle || 'A channel'} has been terminated`
           : `${termChannels.length} channels have been terminated`)
       : anyStrike
-        ? (n === 1 ? 'A video was removed' : n + ' videos were removed') +
+        ? (n === 1 ? 'A video was removed' : n.toLocaleString() + ' videos were removed') +
           (soleHeadline ? ' ' + soleHeadline : '')
-        : (n === 1 ? 'A video is no longer public' : n + ' videos are no longer public');
+        : (n === 1 ? 'A video is no longer public' : n.toLocaleString() + ' videos are no longer public');
 
     box.innerHTML =
       `<span class="strike-icon" aria-hidden="true">${anyStrike ? '⚠' : '👁'}</span>` +
@@ -10354,7 +10372,7 @@ function niceDurationAxis(minSec, maxSec) {
       fetch('title-history.json').then(async r => { if (r.ok){ const raw = await r.json(); titleHistoryData = raw.videos || raw.titles || raw; if (typeof window.renderStrikeAlert === 'function') { try { window.renderStrikeAlert(); } catch(e){} } } }).catch(e => console.warn('title-history', e)),
       fetch('counting-change.json').then(async r => { if (r.ok){ window.__countingChange = await r.json(); if (typeof window.renderAnalysisChart === 'function' && typeof chartMetricIsCC === 'function' && chartMetricIsCC()) { try { window.renderAnalysisChart(); } catch(e){} } } }).catch(e => console.warn('counting-change', e)),
       fetch('reposts.json').then(async r => { if (r.ok){ window.__repostsData = await r.json(); if (typeof window.__updateVtabBadges === 'function') window.__updateVtabBadges(); } }).catch(e => console.warn('reposts', e)),
-      fetch('removed-reasons.json').then(async r => { if (r.ok){ const j = await r.json(); window.__removedReasons = (j && j.reasons) || {}; if (typeof renderRemoved === 'function') renderRemoved(); } }).catch(e => console.warn('removed-reasons', e)),
+      fetch('removed-reasons.json').then(async r => { if (r.ok){ const j = await r.json(); window.__removedReasons = (j && j.reasons) || {}; if (typeof renderRemoved === 'function') renderRemoved(); if (typeof window.renderStrikeAlert === 'function') { try { window.renderStrikeAlert(); } catch(e){} } } }).catch(e => console.warn('removed-reasons', e)),
       fetch('ad-campaigns.json').then(async r => { if (r.ok){ window.__adCampaigns = await r.json(); if (typeof renderAdPanel === 'function') { try { renderAdPanel(); } catch(e){} } } }).catch(e => console.warn('ad-campaigns', e)),
       fetch('ad-yield.json').then(async r => { if (r.ok){ window.__adYield = await r.json(); if (typeof renderAdPanel === 'function') { try { renderAdPanel(); } catch(e){} } } }).catch(e => console.warn('ad-yield', e)),
       fetch('month-to-date.json').then(async r => { if (r.ok){ window.__mtd = await r.json(); if (typeof ovCurrent !== 'undefined' && ovCurrent === CURRENT_MONTH_KEY && typeof window.__ovRerender === 'function') window.__ovRerender(); } }).catch(e => console.warn('month-to-date', e)),
