@@ -1,4 +1,4 @@
-# Topic candidates — 2026-11-10
+# Topic candidates — 2026-12-07
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,219 +6,171 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 26 recent videos, 133 baseline videos
+Pool: 20 recent videos, 159 baseline videos
 
-### Cluster 1: `trump`
+### Cluster 1: `check`
 
-- **Recent saturation:** 16/26 videos (**62%**)
-- **Baseline saturation:** 16/133 videos (12%)
-- **Spike ratio:** 5.0x
-- **Related terms:** `trump`, `midterm`, `republican`, `democrats`, `republicans`
+- **Recent saturation:** 14/20 videos (**70%**)
+- **Baseline saturation:** 19/159 videos (12%)
+- **Spike ratio:** 5.7x
+- **Related terms:** `check`, `brand`, `out`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
 - **Sample recent videos:**
-  - 2026-11-10 — _Donald Trump SNAPS Over Impeachment & TORCHES CNN In Hilarious Fashion Over Amnesty LIES_  
-    Donald Trump ruthlessly roasted CNN over some lies and the impeachment of Pete Hegseth
-  - 2026-11-09 — _Trump Shares BOMBSHELL Evidence On Midterm Elections & The Left Is FREAKING OUT!_  
-    Trump Shares EXPLOSIVE 15% Election Pattern! Something Is Very Wrong
-  - 2026-11-07 — _Election FLIPS Republican After MISSING MEMORY CARD Located!_  
-    They Found 388 Missing Votes! Memory Card Changes Election Lead
-  - 2026-11-07 — _MASSIVE BOMBSHELL BREAK!_  
-    Trump Sounds The Alarm Over Shocking 20 MILLION Vote Surge!
-  - 2026-11-06 — _Donald Trump FIRES Chief Of Staff As DARK SECRETS Reveal Her Evil!_  
-    Heads are rolling in the Trump Administration and it turns out Susie Wiles was behind so much bad stuff
+  - 2026-12-04 — _TRUMP IS CELEBRATING!_  
+    John Bolton Is Going To PRISON! Trump Declares VICTORY
+  - 2026-12-03 — _THOUSANDS OF AIRCRAFT GROUNDED!_  
+    America’s Air Travel COLLAPSES After FAA System Failure!
+  - 2026-12-02 — _THIS IS REALLY BAD!_  
+    Massive Walmart Boycott ERUPTS Over Halal Meat!
+  - 2026-12-02 — _IT'S ALL FALLING APART!_  
+    Amazon DOUBLES DOWN On Rings Of Power After BRUTAL Ratings Drop!
+  - 2026-12-02 — _TWICH CEO FIRED! DAN CLANCY OUT!_  
+    Twitch CEO Dan Clancy Is OUT After Years Of INSANE Controversy!
 
-### Cluster 2: `election`
+### Cluster 2: `coffee's cyber`
 
-- **Recent saturation:** 7/26 videos (**27%**)
-- **Baseline saturation:** 1/133 videos (1%)
-- **Spike ratio:** 24.1x
-- **Related terms:** `election`, `county`, `election day`
+- **Recent saturation:** 3/20 videos (**15%**)
+- **Baseline saturation:** 9/159 videos (6%)
+- **Spike ratio:** 2.5x
+- **Related terms:** `monday`, `cyber`, `deals`, `coffee's`, `coffee's cyber`, `cyber monday`, `monday deals`, `brand coffee's`
 - **Sample recent videos:**
-  - 2026-11-09 — _Trump Shares BOMBSHELL Evidence On Midterm Elections & The Left Is FREAKING OUT!_  
-    Trump Shares EXPLOSIVE 15% Election Pattern! Something Is Very Wrong
-  - 2026-11-09 — _Another Election FLIP Found Over Missing Memory Card & Photo Copied Ballots! Democrats DENY Fraud!_  
-    They Said A Memory Card Was Missing—Now Officials DENY It!
-  - 2026-11-07 — _Election FLIPS Republican After MISSING MEMORY CARD Located!_  
-    They Found 388 Missing Votes! Memory Card Changes Election Lead
-  - 2026-11-04 — _Midterm SCANDAL Explodes! Caught On Tape As MSM PANICS!_  
-    Somali Election Video Under FEDERAL REVIEW! Shocking Lewiston Connection
-  - 2026-11-04 — _Midterm CHAOS As Voters TURNED AWAY, Poll Watchers BANNED & THREATS Called In_  
-    Election Day descended into chaos as voting-machine failures, reports of people being told to return later and a fight o
+  - 2026-11-30 — _This Is Pathetic!_  
+    Black Fragility MELTDOWN Over White Woman’s Mac And Cheese!
+  - 2026-11-30 — _HE'S GONE INSANE!_  
+    Dave Chappelle Finally Responds To Charlie Kirk Joke Backlash!
+  - 2026-11-30 — _THIS IS BRUTAL!_  
+    Ilhan Omar FREAKS Over BRUTAL New Update—Indictment Coming?!
 
-### Cluster 3: `state`
+### Cluster 3: `surrounding`
 
-- **Recent saturation:** 5/26 videos (**19%**)
-- **Baseline saturation:** 0/133 videos (0%)
-- **Spike ratio:** 51.5x
-- **Related terms:** `state`, `result`
+- **Recent saturation:** 3/20 videos (**15%**)
+- **Baseline saturation:** 4/159 videos (3%)
+- **Spike ratio:** 5.3x
+- **Related terms:** `surrounding`
 - **Sample recent videos:**
-  - 2026-11-09 — _Another Election FLIP Found Over Missing Memory Card & Photo Copied Ballots! Democrats DENY Fraud!_  
-    They Said A Memory Card Was Missing—Now Officials DENY It!
-  - 2026-11-07 — _Election FLIPS Republican After MISSING MEMORY CARD Located!_  
-    They Found 388 Missing Votes! Memory Card Changes Election Lead
-  - 2026-11-05 — _Republicans SHOCK Move To BLOCK Democrats From Power After Midterms!_  
-    Blood In The Water! Ron DeSantis DECLARES GOP Extinction Event
-  - 2026-11-04 — _THERE'S NO COMING BACK!_  
-    TOTAL MUSLIM VICTORY! Ilhan Wins As Her Ally Takes Senate
-  - 2026-11-04 — _WE'RE DOOMED NOW!_  
-    Texas Just Turned BLUE! The GOP Refuses To Admit What Happened
+  - 2026-12-04 — _AN EXPLOSIVE TURN!_  
+    Ilhan Omar PANICS As Hidden IRS Criminal Investigation Is Revealed!
+  - 2026-12-01 — _THIS BACKLASH IS INSANE!_  
+    Netflix Faces MASSIVE BOYCOTT As Ms. Rachel Controversy EXPLODES!
+  - 2026-11-30 — _HE'S GONE INSANE!_  
+    Dave Chappelle Finally Responds To Charlie Kirk Joke Backlash!
 
-### Cluster 4: `votes`
+### Cluster 4: `enormous`
 
-- **Recent saturation:** 5/26 videos (**19%**)
-- **Baseline saturation:** 2/133 videos (2%)
-- **Spike ratio:** 10.3x
-- **Related terms:** `votes`, `million`
+- **Recent saturation:** 3/20 videos (**15%**)
+- **Baseline saturation:** 4/159 videos (3%)
+- **Spike ratio:** 5.3x
+- **Related terms:** `enormous`
 - **Sample recent videos:**
-  - 2026-11-09 — _SHE'S PANICKING NOW!_  
-    Jennifer Welch PANICS After Losing $8 MILLION In Sponsors?!
-  - 2026-11-09 — _Another Election FLIP Found Over Missing Memory Card & Photo Copied Ballots! Democrats DENY Fraud!_  
-    They Said A Memory Card Was Missing—Now Officials DENY It!
-  - 2026-11-07 — _Election FLIPS Republican After MISSING MEMORY CARD Located!_  
-    They Found 388 Missing Votes! Memory Card Changes Election Lead
-  - 2026-11-07 — _MASSIVE BOMBSHELL BREAK!_  
-    Trump Sounds The Alarm Over Shocking 20 MILLION Vote Surge!
-  - 2026-11-06 — _Midterm BOMBSHELL 20 MILLION Democrat Votes Questioned!_  
-    Where Did 20 MILLION Votes Come From?! Midterm Numbers Spark Fury
+  - 2026-12-03 — _THIS IS DISGRACEFUL!_  
+    Viral Video EXPOSES Foreign EBT Scam Robbing American Taxpayers!
+  - 2026-12-01 — _THE END IS HERE!_  
+    AI Just KILLED The Internet—They’re MELTING DOWN!
+  - 2026-11-30 — _HE'S GONE INSANE!_  
+    Dave Chappelle Finally Responds To Charlie Kirk Joke Backlash!
 
-### Cluster 5: `across`
+### Cluster 5: `its`
 
-- **Recent saturation:** 8/26 videos (**31%**)
-- **Baseline saturation:** 10/133 videos (8%)
-- **Spike ratio:** 3.9x
-- **Related terms:** `across`, `ballot`, `chaos`, `claim`, `york`
+- **Recent saturation:** 3/20 videos (**15%**)
+- **Baseline saturation:** 5/159 videos (3%)
+- **Spike ratio:** 4.4x
+- **Related terms:** `its`
 - **Sample recent videos:**
-  - 2026-11-09 — _Trump Shares BOMBSHELL Evidence On Midterm Elections & The Left Is FREAKING OUT!_  
-    Trump Shares EXPLOSIVE 15% Election Pattern! Something Is Very Wrong
-  - 2026-11-06 — _Midterm BOMBSHELL 20 MILLION Democrat Votes Questioned!_  
-    Where Did 20 MILLION Votes Come From?! Midterm Numbers Spark Fury
-  - 2026-11-06 — _Ilhan Omar SECRET FAMILY Revealed As PANIC Over Midterms Set In!_  
-    New Ilhan Omar FAMILY BOMBSHELL! Alleged London Siblings Exposed
-  - 2026-11-05 — _THE PURGE BEGINS!_  
-    Trump Team In CHAOS! Senior Official OUT After Midterm Disaster
-  - 2026-11-05 — _Republicans SHOCK Move To BLOCK Democrats From Power After Midterms!_  
-    Blood In The Water! Ron DeSantis DECLARES GOP Extinction Event
-
-### Cluster 6: `gop`
-
-- **Recent saturation:** 5/26 videos (**19%**)
-- **Baseline saturation:** 0/133 videos (0%)
-- **Spike ratio:** 51.5x
-- **Related terms:** `gop`, `congress`
-- **Sample recent videos:**
-  - 2026-11-05 — _Republicans SHOCK Move To BLOCK Democrats From Power After Midterms!_  
-    Blood In The Water! Ron DeSantis DECLARES GOP Extinction Event
-  - 2026-11-04 — _THERE'S NO COMING BACK!_  
-    TOTAL MUSLIM VICTORY! Ilhan Wins As Her Ally Takes Senate
-  - 2026-11-04 — _WE'RE DOOMED NOW!_  
-    Texas Just Turned BLUE! The GOP Refuses To Admit What Happened
-  - 2026-11-04 — _JD Vance Just WENT NUCLEAR Over Midterms & Changed EVERYTHING!_  
-    Vance BLAMES Iran War For GOP Wipeout! “Everyone Knows Why We Lost”
-  - 2026-11-03 — _Democrats FREAK OUT As Midterm RED WAVE Hits & Polling All Wrong_  
-    CNN Board SHOCKS Democrats! GOP Could KEEP The Senate
+  - 2026-12-04 — _THE LIBERALS ARE RAGING!_  
+    Hasan Piker Is COOKED! Twitch’s New CEO Has The Left MELTING DOWN
+  - 2026-12-04 — _THIS IS INSANITY!_  
+    YouTube TV Hits $90 A Month—Customers Have Had ENOUGH!
+  - 2026-12-02 — _IT'S ALL FALLING APART!_  
+    Amazon DOUBLES DOWN On Rings Of Power After BRUTAL Ratings Drop!
 
 ## @JeremyHambly
 
-Pool: 19 recent videos, 83 baseline videos
+Pool: 15 recent videos, 96 baseline videos
 
-### Cluster 1: `election`
+### Cluster 1: `check`
 
-- **Recent saturation:** 10/19 videos (**53%**)
-- **Baseline saturation:** 5/83 videos (6%)
-- **Spike ratio:** 8.0x
-- **Related terms:** `election`, `night`, `republican`, `trump`, `votes`, `election night`
+- **Recent saturation:** 10/15 videos (**67%**)
+- **Baseline saturation:** 14/96 videos (15%)
+- **Spike ratio:** 4.5x
+- **Related terms:** `check`, `out`, `brand`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
 - **Sample recent videos:**
-  - 2026-11-07 — _THEY'RE ALWAYS CHEATING!_  
-    You Won’t BELIEVE This! Daycare Boss With 16 Violations WINS Election
-  - 2026-11-07 — _Tucker Carlson INSANE Attack On The Right BACKFIRES!_  
-    Tucker Turns On Scott Presler! MAGA Is FURIOUS
-  - 2026-11-05 — _Russell Brand GUILTY Faces LIFE In Prison!_  
-    Russell Brand Court Bombshell! What The Jury Just Heard
-  - 2026-11-05 — _Tim Pool Hosts Midterm BLOWOUT Stream Where MTG Gloats!_  
-    Tim Pool’s Election Stream ERUPTS! MTG Says Trump Betrayed MAGA
-  - 2026-11-04 — _HE COMPLETELY SNAPPED!_  
-    Matt Walsh TURNS On Trump! “We Have To Move On” After GOP Wipeout
+  - 2026-12-03 — _THEY'RE IN SERIOUS TROUBLE!_  
+    YouTuber SUED For $200 MILLION After DESTROYING Failed GTA 6 Rival!
+  - 2026-12-02 — _SHE'S PANICKING NOW!_  
+    Candace Owens PANICS & Acts SUPER Suspicious!
+  - 2026-12-02 — _Hasan Piker HUMILIATED In New Interview_  
+    Hasan Piker Claims He “RESHAPED” American Politics! This Is Hilarious
+  - 2026-12-01 — _THEY'RE ABSOLUTELY RAGING!_  
+    Hasan & QTCinderella MELT DOWN Over GTA 6 Violence!
+  - 2026-12-01 — _UNHINGED SOCIAL WORKER GOES BERSERK_  
+    Unhinged Karen Gets ARRESTED After Harassing Power Crews!
 
-### Cluster 2: `turns`
+### Cluster 2: `coffee's cyber`
 
-- **Recent saturation:** 6/19 videos (**32%**)
-- **Baseline saturation:** 5/83 videos (6%)
-- **Spike ratio:** 4.8x
-- **Related terms:** `turns`, `party`, `meltdown`
+- **Recent saturation:** 4/15 videos (**27%**)
+- **Baseline saturation:** 5/96 videos (5%)
+- **Spike ratio:** 4.7x
+- **Related terms:** `cyber`, `monday`, `coffee's`, `deals`, `coffee's cyber`, `cyber monday`, `monday deals`, `brand coffee's`
 - **Sample recent videos:**
-  - 2026-11-09 — _Dave Chappelle Own Fans TURN ON HIM Very Publicly With Some SURPRISING Statements_  
-    Dave Chappelle Hits ROCK BOTTOM! Everyone Turns On Him
-  - 2026-11-07 — _Tucker Carlson INSANE Attack On The Right BACKFIRES!_  
-    Tucker Turns On Scott Presler! MAGA Is FURIOUS
-  - 2026-11-05 — _The View Hits ROCK BOTTOM With INSANE Interview_  
-    Whoopi Goldberg FLIRTS With El-Sayed?! This Is Embarrassing
-  - 2026-11-04 — _HE COMPLETELY SNAPPED!_  
-    Matt Walsh TURNS On Trump! “We Have To Move On” After GOP Wipeout
-  - 2026-11-03 — _Midterm INSANITY Democrats DESPERATLY Disavow Woke Candidates_  
-    DEMS PANIC Over Midterm Count! “Red Mirage” Meltdown Begins
+  - 2026-11-30 — _HE'S GETTING DESTROYED!_  
+    Asmongold TORCHES Hasan For Targeting Streamers Who Disagree!
+  - 2026-11-30 — _THIS IS ABSOLUTELY BRUTAL!_  
+    Mamdani CAUGHT RED HANDED Giving His Staff Nearly $1 MILLION!
+  - 2026-11-30 — _Candace Owens BUSTED By Tim Pool!_  
+    Tim Pool Says He Has The VIDEO—Candace Owens ERUPTS!
+  - 2026-11-30 — _THIS IS DISGUSTING!_  
+    Macy’s Parade Star Calls Americans “LOSERS” After Woke Backlash!
 
-### Cluster 3: `maga`
+### Cluster 3: `million`
 
-- **Recent saturation:** 3/19 videos (**16%**)
-- **Baseline saturation:** 0/83 videos (0%)
-- **Spike ratio:** 26.5x
-- **Related terms:** `maga`
+- **Recent saturation:** 3/15 videos (**20%**)
+- **Baseline saturation:** 1/96 videos (1%)
+- **Spike ratio:** 12.9x
+- **Related terms:** `million`
 - **Sample recent videos:**
-  - 2026-11-07 — _Tucker Carlson INSANE Attack On The Right BACKFIRES!_  
-    Tucker Turns On Scott Presler! MAGA Is FURIOUS
-  - 2026-11-07 — _Instant Regret! Vile Leftists Loses ALL SPONSORS After UNHINGED Charlie Kirk Comments!_  
-    Her Charlie Kirk Joke Backfired INSTANTLY! Sponsors Flee Jennifer Welch
-  - 2026-11-05 — _Tim Pool Hosts Midterm BLOWOUT Stream Where MTG Gloats!_  
-    Tim Pool’s Election Stream ERUPTS! MTG Says Trump Betrayed MAGA
+  - 2026-12-04 — _THEY LOST 300 MILLION!_  
+    Disney PANICS As $200 MILLION Woke Movie Becomes MASSIVE BOMB!
+  - 2026-12-03 — _THEY'RE IN SERIOUS TROUBLE!_  
+    YouTuber SUED For $200 MILLION After DESTROYING Failed GTA 6 Rival!
+  - 2026-11-30 — _THIS IS ABSOLUTELY BRUTAL!_  
+    Mamdani CAUGHT RED HANDED Giving His Staff Nearly $1 MILLION!
 
-### Cluster 4: `midterm`
+### Cluster 4: `piker`
 
-- **Recent saturation:** 6/19 videos (**32%**)
-- **Baseline saturation:** 1/83 videos (1%)
-- **Spike ratio:** 17.7x
-- **Related terms:** `midterm`, `warned`
+- **Recent saturation:** 4/15 videos (**27%**)
+- **Baseline saturation:** 8/96 videos (8%)
+- **Spike ratio:** 3.0x
+- **Related terms:** `piker`, `hasan piker`
 - **Sample recent videos:**
-  - 2026-11-07 — _Tucker Carlson INSANE Attack On The Right BACKFIRES!_  
-    Tucker Turns On Scott Presler! MAGA Is FURIOUS
-  - 2026-11-05 — _The View Hits ROCK BOTTOM With INSANE Interview_  
-    Whoopi Goldberg FLIRTS With El-Sayed?! This Is Embarrassing
-  - 2026-11-05 — _Tim Pool Hosts Midterm BLOWOUT Stream Where MTG Gloats!_  
-    Tim Pool’s Election Stream ERUPTS! MTG Says Trump Betrayed MAGA
-  - 2026-11-04 — _Hasan Piker MELTDOWN Over Asmongold! He Humilated Himself_  
-    Hasan Piker EXPLODES! Wants Asmongold Thrown In Prison
-  - 2026-11-04 — _HE KNOWS NOTHING!_  
-    Joe Rogan Sounds The Alarm On Terrifying Iran Rumors!
+  - 2026-12-03 — _HE'S GETTING BANNED!_  
+    Hasan FREAKS As Twitch’s New CEO Changes EVERYTHING!
+  - 2026-12-02 — _Hasan Piker HUMILIATED In New Interview_  
+    Hasan Piker Claims He “RESHAPED” American Politics! This Is Hilarious
+  - 2026-12-01 — _THEY'RE ABSOLUTELY RAGING!_  
+    Hasan & QTCinderella MELT DOWN Over GTA 6 Violence!
+  - 2026-11-30 — _HE'S GETTING DESTROYED!_  
+    Asmongold TORCHES Hasan For Targeting Streamers Who Disagree!
 
-### Cluster 5: `him`
+## @QuarteringLive
 
-- **Recent saturation:** 5/19 videos (**26%**)
-- **Baseline saturation:** 3/83 videos (4%)
-- **Spike ratio:** 6.3x
-- **Related terms:** `him`
+Pool: 5 recent videos, 20 baseline videos
+
+### Cluster 1: `brand`
+
+- **Recent saturation:** 5/5 videos (**100%**)
+- **Baseline saturation:** 4/20 videos (20%)
+- **Spike ratio:** 4.7x
+- **Related terms:** `brand`, `check`, `coffee`, `out`, `check out`, `out coffee`, `coffee brand`
 - **Sample recent videos:**
-  - 2026-11-09 — _Dave Chappelle Own Fans TURN ON HIM Very Publicly With Some SURPRISING Statements_  
-    Dave Chappelle Hits ROCK BOTTOM! Everyone Turns On Him
-  - 2026-11-09 — _Russell Brand Gets 10 YEARS In Prison With ZERO Evidence! This Is Unjust!_  
-    Russell Brand Gets 10 YEARS! His Stunning Downfall Is Complete
-  - 2026-11-05 — _The View Hits ROCK BOTTOM With INSANE Interview_  
-    Whoopi Goldberg FLIRTS With El-Sayed?! This Is Embarrassing
-  - 2026-11-05 — _Tim Pool Hosts Midterm BLOWOUT Stream Where MTG Gloats!_  
-    Tim Pool’s Election Stream ERUPTS! MTG Says Trump Betrayed MAGA
-  - 2026-11-04 — _Hasan Piker MELTDOWN Over Asmongold! He Humilated Himself_  
-    Hasan Piker EXPLODES! Wants Asmongold Thrown In Prison
-
-### Cluster 6: `michigan`
-
-- **Recent saturation:** 3/19 videos (**16%**)
-- **Baseline saturation:** 2/83 videos (2%)
-- **Spike ratio:** 5.3x
-- **Related terms:** `michigan`
-- **Sample recent videos:**
-  - 2026-11-05 — _The View Hits ROCK BOTTOM With INSANE Interview_  
-    Whoopi Goldberg FLIRTS With El-Sayed?! This Is Embarrassing
-  - 2026-11-03 — _Midterm INSANITY Democrats DESPERATLY Disavow Woke Candidates_  
-    DEMS PANIC Over Midterm Count! “Red Mirage” Meltdown Begins
-  - 2026-11-03 — _Megyn Kelly Goes FULL MASK OFF & Hates America_  
-    Megyn Kelly Turns On Conservatives! Election Day Meltdown Explodes
+  - 2026-12-03 — _VICTORIA'S SECRET SHUTDOWN!?_  
+    Victoria’s Secret SHUTS DOWN Plus-Size Brand After $400 MILLION Bet!
+  - 2026-12-01 — _CAUGHT RED HANDED!_  
+    UPS Worker Arrested After Stealing $48,000 In Rare Pokémon Cards!
+  - 2026-12-01 — _IT'S ALL FALLING APART!_  
+    America’s Fast Food COLLAPSE! 700 Restaurants File For Bankruptcy
+  - 2026-11-30 — _THIS IS OUTRAGEOUS!_  
+    Woke Activists Attack NFL Star For Feeding Starving Children!
+  - 2026-11-30 — _SNL PULLS Insane Ad!_  
+    SNL Airs Anti-Israel Ad—NBC PANICS And Pulls It!
 
 ---
 

@@ -1,95 +1,67 @@
 {
-  "lastUpdated": "2026-11-10T12:51:41.917Z",
+  "lastUpdated": "2026-12-07T15:56:41.880Z",
   "trackers": [
     {
       "channelHandle": "@TheQuartering",
-      "termId": "trump",
+      "termId": "check",
       "keywords": [
-        "midterm",
-        "republican",
-        "democrats",
-        "republicans",
-        "trump"
+        "brand coffee",
+        "check",
+        "check out",
+        "out coffee",
+        "coffee brand",
+        "brand",
+        "out"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.6154,
-        "baselineSaturation": 0.1231,
-        "spikeRatio": 5,
-        "recentVideoCount": 16,
-        "baselineVideoCount": 16,
-        "detectedAt": "2026-11-10T12:51:41.917Z"
-      }
-    },
-    {
-      "channelHandle": "@TheQuartering",
-      "termId": "across",
-      "keywords": [
-        "across",
-        "ballot",
-        "chaos",
-        "claim",
-        "york"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3077,
-        "baselineSaturation": 0.0784,
-        "spikeRatio": 3.93,
-        "recentVideoCount": 8,
-        "baselineVideoCount": 10,
-        "detectedAt": "2026-11-10T12:51:41.917Z"
+        "recentSaturation": 0.7,
+        "baselineSaturation": 0.1219,
+        "spikeRatio": 5.74,
+        "recentVideoCount": 14,
+        "baselineVideoCount": 19,
+        "detectedAt": "2026-12-07T15:56:41.880Z"
       }
     },
     {
       "channelHandle": "@JeremyHambly",
-      "termId": "election",
+      "termId": "check",
       "keywords": [
-        "election",
-        "night",
-        "votes",
-        "election night",
-        "republican",
-        "trump"
+        "brand coffee",
+        "check",
+        "check out",
+        "out coffee",
+        "coffee brand",
+        "out",
+        "brand"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.5263,
-        "baselineSaturation": 0.0655,
-        "spikeRatio": 8.04,
+        "recentSaturation": 0.6667,
+        "baselineSaturation": 0.1495,
+        "spikeRatio": 4.46,
         "recentVideoCount": 10,
-        "baselineVideoCount": 5,
-        "detectedAt": "2026-11-10T12:51:41.917Z"
+        "baselineVideoCount": 14,
+        "detectedAt": "2026-12-07T15:56:41.880Z"
       }
     },
     {
-      "channelHandle": "@JeremyHambly",
-      "termId": "turns",
+      "channelHandle": "@QuarteringLive",
+      "termId": "brand",
       "keywords": [
-        "turns",
-        "meltdown",
-        "party"
+        "brand",
+        "check",
+        "coffee",
+        "check out",
+        "out coffee",
+        "coffee brand",
+        "out"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.3158,
-        "baselineSaturation": 0.0655,
-        "spikeRatio": 4.82,
-        "recentVideoCount": 6,
-        "baselineVideoCount": 5,
-        "detectedAt": "2026-11-10T12:51:41.917Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "midterm",
-      "keywords": [
-        "warned",
-        "midterm"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3158,
-        "baselineSaturation": 0.0179,
-        "spikeRatio": 17.68,
-        "recentVideoCount": 6,
-        "baselineVideoCount": 1,
-        "detectedAt": "2026-11-10T12:51:41.917Z"
+        "recentSaturation": 1,
+        "baselineSaturation": 0.2143,
+        "spikeRatio": 4.67,
+        "recentVideoCount": 5,
+        "baselineVideoCount": 4,
+        "detectedAt": "2026-12-07T15:56:41.880Z"
       }
     }
   ]
