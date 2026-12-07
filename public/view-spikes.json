@@ -2,8 +2,8 @@
   "_note": "Anomalous view-velocity spikes on aged long-form videos NOT in ad-videos.json. A spike is an anomaly (possible undisclosed ad, off-platform promotion, or news/viral resurface), NOT a confirmed paid ad.",
   "window": {
     "from": "2026-06-11-PM",
-    "to": "2026-12-06-PM",
-    "snapshots": 351
+    "to": "2026-12-07-AM",
+    "snapshots": 352
   },
   "params": {
     "MIN_AGE_DAYS": 7,
@@ -40,7 +40,7 @@
     {
       "id": "FiLs5ovIfts",
       "title": "Walmart ABANDONS Middle Class & Opens \"Dark Stores\" You Can't Even Enter!",
-      "estPromotedViews": 3228,
+      "estPromotedViews": 9054,
       "spikeStartDate": "2026-12-06-AM"
     },
     {
@@ -1477,6 +1477,10 @@
         [
           "2026-12-06-PM",
           258459
+        ],
+        [
+          "2026-12-07-AM",
+          258505
         ]
       ]
     },
@@ -2339,6 +2343,10 @@
         ],
         [
           "2026-12-06-PM",
+          34477
+        ],
+        [
+          "2026-12-07-AM",
           34477
         ]
       ]
@@ -3763,6 +3771,10 @@
         [
           "2026-12-06-PM",
           139521
+        ],
+        [
+          "2026-12-07-AM",
+          139524
         ]
       ]
     },
@@ -4817,6 +4829,10 @@
         ],
         [
           "2026-12-06-PM",
+          32214
+        ],
+        [
+          "2026-12-07-AM",
           32214
         ]
       ]
@@ -6241,6 +6257,10 @@
         [
           "2026-12-06-PM",
           231084
+        ],
+        [
+          "2026-12-07-AM",
+          231107
         ]
       ]
     },
@@ -6999,6 +7019,10 @@
         ],
         [
           "2026-12-06-PM",
+          173416
+        ],
+        [
+          "2026-12-07-AM",
           173416
         ]
       ]
@@ -8039,6 +8063,10 @@
         [
           "2026-12-06-PM",
           72801
+        ],
+        [
+          "2026-12-07-AM",
+          72801
         ]
       ]
     },
@@ -8053,9 +8081,9 @@
       "peakPerDay": 1084,
       "ratio": 1084,
       "spikeStartDate": "2026-12-04-PM",
-      "elevatedSnapshots": 4,
+      "elevatedSnapshots": 5,
       "status": "sustained",
-      "estPromotedViews": 1371,
+      "estPromotedViews": 1724,
       "topic": null,
       "newsLikely": false,
       "series": [
@@ -9462,6 +9490,10 @@
         [
           "2026-12-06-PM",
           123415
+        ],
+        [
+          "2026-12-07-AM",
+          123768
         ]
       ]
     },
@@ -10133,6 +10165,10 @@
         [
           "2026-12-06-PM",
           215491
+        ],
+        [
+          "2026-12-07-AM",
+          215492
         ]
       ]
     },
@@ -10143,13 +10179,13 @@
       "channel": "QuarteringLive",
       "publishedAt": "2026-11-10T21:00:25.000Z",
       "ageDaysAtSpike": 15.5,
-      "baselinePerDay": 59,
+      "baselinePerDay": 51,
       "peakPerDay": 1238,
-      "ratio": 21,
+      "ratio": 24.3,
       "spikeStartDate": "2026-11-25-PM",
       "elevatedSnapshots": 3,
       "status": "sustained",
-      "estPromotedViews": 1001,
+      "estPromotedViews": 1013,
       "topic": null,
       "newsLikely": false,
       "series": [
@@ -10348,6 +10384,10 @@
         [
           "2026-12-06-PM",
           28100
+        ],
+        [
+          "2026-12-07-AM",
+          28102
         ]
       ]
     },
@@ -11178,6 +11218,10 @@
         ],
         [
           "2026-12-06-PM",
+          53789
+        ],
+        [
+          "2026-12-07-AM",
           53789
         ]
       ]
@@ -12162,6 +12206,10 @@
         [
           "2026-12-06-PM",
           103441
+        ],
+        [
+          "2026-12-07-AM",
+          103441
         ]
       ]
     },
@@ -12800,6 +12848,10 @@
         ],
         [
           "2026-12-06-PM",
+          134447
+        ],
+        [
+          "2026-12-07-AM",
           134447
         ]
       ]

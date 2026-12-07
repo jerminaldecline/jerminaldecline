@@ -1,22 +1,22 @@
 {
  "_note": "Measured yield of paid promotion: how many views one campaign-day actually buys. Derived by comparing view counts across a known campaign window against the video's own dormant baseline, for campaigns inside the snapshot era on videos at least 14 days old (younger than that, launch traffic and paid traffic cannot be separated). Replaces pricing \"excess views over the month's median\", which credited organic outperformance to advertising and overstated the total several-fold.",
- "_generated": "2026-12-06",
+ "_generated": "2026-12-07",
  "method": "view gain across the campaign window plus a 2-day tail (clamped so it cannot reach the next campaign), minus the video's dormant baseline; divided by the campaign's own length, so the rate is per day of advertising",
  "tailDays": 2,
  "snapshotEra": {
   "from": "2026-06-11",
-  "to": "2026-12-06",
-  "snapshots": 351
+  "to": "2026-12-07",
+  "snapshots": 352
  },
  "ageMinDays": 14,
  "sample": {
   "campaigns": 13,
-  "campaignDays": 51,
-  "adViews": 280470
+  "campaignDays": 52,
+  "adViews": 286296
  },
  "viewsPerCampaignDay": {
   "low": 1367,
-  "central": 5499,
+  "central": 5506,
   "high": 11127
  },
  "cpvUSD": {
@@ -40,7 +40,7 @@
   "xXVaYfbSwgA": 4,
   "ylmhShFD48Q": 4,
   "Sr0WmHdxJvs": 54,
-  "FiLs5ovIfts": 64,
+  "FiLs5ovIfts": 65,
   "5CwhyEC_nz0": 16,
   "kT0UsZpuKaU": 17,
   "O_LjCrLlUAw": 7,
@@ -314,14 +314,14 @@
    "id": "FiLs5ovIfts",
    "title": "Walmart ABANDONS Middle Class & Opens \"Dark Stores\" You Can't Even Enter!",
    "from": "2026-12-05",
-   "to": "2026-12-05",
-   "days": 1,
-   "observedTo": "2026-12-06",
-   "observedDays": 2,
-   "gain": 3350,
+   "to": "2026-12-06",
+   "days": 2,
+   "observedTo": "2026-12-07",
+   "observedDays": 3,
+   "gain": 9176,
    "baselinePerDay": 0,
-   "adViews": 3350,
-   "perDay": 3350
+   "adViews": 9176,
+   "perDay": 4588
   }
  ]
 }
