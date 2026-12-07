@@ -90,19 +90,25 @@ function main() {
   const dates = [...byDate.keys()].sort();
   if (dates.length < 2) { console.error('Need at least two daily snapshots.'); process.exit(1); }
 
-  // Videos that are currently unavailable (privatised / deleted). The rest of the
-  // site excludes these everywhere, so the main buckets do too — their view gains
-  // are tallied separately into `removed` so the panel can note how many views
-  // came from since-removed videos.
-  const unavailableIds = new Set();
+  // Videos that are currently unavailable (privatised / deleted), keyed to the
+  // Central-time date each was FOUND gone. A video's gains on days it was still
+  // live are real views that happened, and they stay in the main buckets; only
+  // gains from the day it vanished onward go to `removed`. Until 2026-12-07 this
+  // excluded a since-removed video from the whole history, which was invisible
+  // while removals were a handful and wiped the Shorts line back to June when
+  // 2,628 Shorts were deleted in one night. `removedLive` keeps a per-day tally
+  // of the while-live gains of since-removed videos, so the panel can say how
+  // much of a day belonged to videos that no longer exist.
+  const goneOn = new Map();
   try {
     const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'data.json'), 'utf8'));
-    for (const v of (data.videos || [])) if (v.unavailable) unavailableIds.add(v.id);
-    console.log('unavailable videos excluded from main counts: ' + unavailableIds.size);
+    for (const v of (data.videos || [])) if (v.unavailable) goneOn.set(v.id, pubDateCT(v.unavailableSince) || '0000-00-00');
+    console.log('unavailable videos: ' + goneOn.size + ' (views count up to the day each was found gone)');
   } catch (e) { console.warn('Could not load data.json for the unavailable filter — nothing excluded:', e.message); }
 
   const days = {};
-  const removed = {};                       // [newShort, newLong, oldShort, oldLong] of since-removed videos' gains
+  const removed = {};                       // [newShort, newLong, oldShort, oldLong] gains of removed videos from the day found gone
+  const removedLive = {};                   // same shape: gains of since-removed videos on days they were still live
   const perMonth = {};                      // YYYY-MM -> { days: { date: { channelId: { top, rest } } } }
   const channelTitles = {};
   let prev = loadSnap(byDate.get(dates[0]).file);
@@ -124,6 +130,7 @@ function main() {
     const prevTime = prev.at || Date.parse(dates[i - 1] + 'T00:00:00Z');
     const perCh = {};
     const remCh = {};
+    const remLiveCh = {};
     const listCh = {};                            // channelId -> [[videoId, gain, isShort, isNew], ...]
     for (const [id, v] of cur.videos) {
       const before = prev.videos.get(id);
@@ -144,13 +151,20 @@ function main() {
         if (gain <= 0) continue;
       }
       const isNew = pubMonthCT(v.publishedAt) === dayMonth;
-      // Since-removed video: tally into `removed`, keep out of the main buckets.
-      if (unavailableIds.has(id)) {
-        const rarr = remCh[v.channelId] || (remCh[v.channelId] = [0, 0, 0, 0]);
-        rarr[(isNew ? 0 : 2) + (v.isShort ? 0 : 1)] += gain;
-        continue;
-      }
       const idx = (isNew ? 0 : 2) + (v.isShort ? 0 : 1);
+      // Since-removed video: from the day it was found gone its gains go to
+      // `removed` and stay out of the main buckets. Before that day they count
+      // like any other video's, and are also noted in `removedLive`.
+      const gone = goneOn.get(id);
+      if (gone !== undefined) {
+        if (labelDate >= gone) {
+          const rarr = remCh[v.channelId] || (remCh[v.channelId] = [0, 0, 0, 0]);
+          rarr[idx] += gain;
+          continue;
+        }
+        const larr = remLiveCh[v.channelId] || (remLiveCh[v.channelId] = [0, 0, 0, 0]);
+        larr[idx] += gain;
+      }
       const arr = perCh[v.channelId] || (perCh[v.channelId] = [0, 0, 0, 0, 0, 0]);
       arr[idx] += gain;
       (listCh[v.channelId] || (listCh[v.channelId] = [])).push([id, Math.round(gain), v.isShort ? 1 : 0, isNew ? 1 : 0]);
@@ -183,18 +197,22 @@ function main() {
     const remRec = {};
     for (const [id, arr] of Object.entries(remCh)) { if (arr.some(n => n)) remRec[id] = arr.map(n => Math.round(n)); }
     if (Object.keys(remRec).length) removed[labelDate] = remRec;
+    const remLiveRec = {};
+    for (const [id, arr] of Object.entries(remLiveCh)) { if (arr.some(n => n)) remLiveRec[id] = arr.map(n => Math.round(n)); }
+    if (Object.keys(remLiveRec).length) removedLive[labelDate] = remLiveRec;
     prev = cur;
   }
 
   const out = {
-    _note: 'Daily view gains across the network, split by format (Shorts/long-form) and content age (this-month vs previous-months uploads), per channel. Value arrays are [newShort, newLong, oldShort, oldLong, prevWeekShort, prevWeekLong] — the last two are a recency subset of the old buckets: views on uploads from the final 7 days of the previous calendar month. Currently-unavailable (privatised/deleted) videos are excluded from `days` and tallied separately in `removed` ([newShort, newLong, oldShort, oldLong]).',
+    _note: 'Daily view gains across the network, split by format (Shorts/long-form) and content age (this-month vs previous-months uploads), per channel. Value arrays are [newShort, newLong, oldShort, oldLong, prevWeekShort, prevWeekLong] — the last two are a recency subset of the old buckets: views on uploads from the final 7 days of the previous calendar month. A since-removed (privatised/deleted) video counts in `days` up to the day it was found gone; from that day its gains are kept out and tallied in `removed` ([newShort, newLong, oldShort, oldLong]). `removedLive` (same shape) notes how much of each day came from videos that have since been removed.',
     _pw: true,
-    _method: 'consecutive daily snapshot diffs (jerminaldecline-snapshots); a new upload\'s full view count is counted on first appearance (debut burst), reappearances of old videos are ignored, negative deltas clamped to 0; since-removed videos excluded from days (tallied in removed); days labelled in Central Time (Wisconsin)',
+    _method: 'consecutive daily snapshot diffs (jerminaldecline-snapshots); a new upload\'s full view count is counted on first appearance (debut burst), reappearances of old videos are ignored, negative deltas clamped to 0; since-removed videos counted while live and excluded from the day they were found gone (tallied in removed); days labelled in Central Time (Wisconsin)',
     _generated: new Date().toISOString().slice(0, 10),
     _range: { from: dates[0], to: dates[dates.length - 2] },
     _channels: channelTitles,
     days,
     removed,
+    removedLive,
   };
   fs.writeFileSync(OUT, JSON.stringify(out));
   fs.mkdirSync(VID_DIR, { recursive: true });
