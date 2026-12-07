@@ -10196,14 +10196,16 @@ function niceDurationAxis(minSec, maxSec) {
     const reasons = window.__removedReasons || {};
     if (!ds || !ds.videos) { box.hidden = true; return; }
     const PENDING = { label: '', headline: '', rank: 9, strike: false };
-    // The table entry for a resolved reason, PENDING while unresolved, or null
-    // for a resolved reason outside the table (e.g. 'unlisted'), which is not a
-    // removal and stays out of the banner as before.
-    const reasonOf = v => { const r = reasons[v.id]; return r ? (STRIKE_REASONS[r.reason] || null) : PENDING; };
+    // The table entry for a resolved reason, PENDING otherwise. A label outside
+    // the table (the resolver occasionally reads 'unlisted' off a watch page for
+    // a video the API no longer returns at all) is treated as not yet known
+    // rather than as grounds to leave the video out: the count is every video
+    // found gone, and the label only decorates.
+    const reasonOf = v => { const r = reasons[v.id]; return (r && STRIKE_REASONS[r.reason]) || PENDING; };
 
     const cutoff = Date.now() - 24 * 3600 * 1000;
     const hits = ds.videos.filter(v => {
-      if (!v || !v.unavailable || !v.unavailableSince || !reasonOf(v)) return false;
+      if (!v || !v.unavailable || !v.unavailableSince) return false;
       const t = Date.parse(v.unavailableSince);
       return Number.isFinite(t) && t >= cutoff;
     }).sort((a, b) => {
@@ -10272,7 +10274,7 @@ function niceDurationAxis(minSec, maxSec) {
       const ch = chans[v.channelId] || {};
       // No tag at all while the reason is still unresolved, rather than a vague
       // "removal" sitting next to rows that do know.
-      const why = reasons[v.id] ? ((STRIKE_REASONS[reasons[v.id].reason] || {}).label || 'removal') : '';
+      const why = reasonOf(v).label;
       // Shorts titles are mostly hashtags and they drown the title in a one-line
       // banner. Stripped wherever they sit, not just at the end: some titles have
       // trailing junk after the tags ("…#Viral mp4") which defeats an end anchor.
