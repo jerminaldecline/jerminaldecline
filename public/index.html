@@ -234,7 +234,7 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
    (partial vs full months) would mislead — so they're hidden and this says why. */
 .partial-banner{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--accent-2);border-radius:8px;padding:0.55rem 0.85rem;margin-bottom:1rem;font-size:0.82rem;color:var(--text-muted);line-height:1.45}
 .partial-banner strong{color:var(--text)}
-/* Top-of-page alert for a copyright/guidelines removal detected in the last 24h.
+/* Top-of-page alert for a copyright/guidelines removal detected in the last 48h.
    Hidden entirely when there's nothing to report — this is rare (7 such removals
    across the whole archive), so it must read as an event, not as furniture. */
 .strike-banner{display:flex;align-items:flex-start;gap:0.7rem;background:var(--down-bg);
@@ -2795,7 +2795,7 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
 <!-- Mood controls (floating bottom-right) -->
 <div class="wrap">
   <!-- Populated by renderStrikeAlert(); stays hidden unless a video was found
-       gone (claim, strike, deleted or made private) in the last 24 hours. -->
+       gone (claim, strike, deleted or made private) in the last 48 hours. -->
   <div class="strike-banner" id="strikeBanner" role="status" aria-live="polite" hidden></div>
   <div class="sticky-head" id="stickyHead">
   <div class="util-bar">
@@ -10169,13 +10169,13 @@ function niceDurationAxis(minSec, maxSec) {
   const VIDEO_BATCH = 50; // initial + per-click row count for incremental loading
   const windowListState = { sortBy: 'date', sortDir: 'desc', query: '', channelFilter: null, topicFilter: null, topicView: 'subject', creatorTagFilter: null, creatorBlockFilter: null, creatorTagView: 'tags', creatorTagsShown: 500, formatFilter: 'long', adOnly: false, renamedOnly: false, density: 'detailed', longShown: VIDEO_BATCH, shortShown: VIDEO_BATCH };
   window.__windowListState = windowListState;
-  // Top-of-page alert: any channel in the network losing videos in the last 24
+  // Top-of-page alert: any channel in the network losing videos in the last 48
   // hours, whether to a copyright claim, a Community Guidelines strike, or his
   // own deleting and privating.
   //
   // The clock is `unavailableSince`, which is when the scan first FOUND the video
   // gone, not when YouTube pulled it. Scans run hourly, so the lag is under an
-  // hour — fine for a 24h window, but it is why the wording says "detected".
+  // hour — fine for a 48h window, but it is why the wording says "detected".
   //
   // Dismissal is keyed by the set of video ids, so dismissing today's alert does
   // not suppress tomorrow's: a new removal produces a new key and shows again.
@@ -10214,7 +10214,7 @@ function niceDurationAxis(minSec, maxSec) {
     // found gone, and the label only decorates.
     const reasonOf = v => { const r = reasons[v.id]; return (r && STRIKE_REASONS[r.reason]) || PENDING; };
 
-    const cutoff = Date.now() - 24 * 3600 * 1000;
+    const cutoff = Date.now() - 48 * 3600 * 1000;
     const hits = ds.videos.filter(v => {
       if (!v || !v.unavailable || !v.unavailableSince) return false;
       const t = Date.parse(v.unavailableSince);
@@ -10327,7 +10327,7 @@ function niceDurationAxis(minSec, maxSec) {
     box.innerHTML =
       `<span class="strike-icon" aria-hidden="true">${anyStrike ? '⚠' : '👁'}</span>` +
       `<div class="strike-body">` +
-        `<div class="strike-head">${head}<span class="strike-when"> · last 24h</span></div>` +
+        `<div class="strike-head">${head}<span class="strike-when"> · last 48h</span></div>` +
         `<ul class="strike-list">${items}` +
           (rest.length > shown.length
             ? `<li class="strike-more">…and ${(rest.length - shown.length).toLocaleString()} more</li>` : '') +
