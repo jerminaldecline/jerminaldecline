@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-06
+# Topic candidates — 2026-12-07
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,13 +6,13 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 21 recent videos, 161 baseline videos
+Pool: 20 recent videos, 159 baseline videos
 
 ### Cluster 1: `check`
 
-- **Recent saturation:** 15/21 videos (**71%**)
-- **Baseline saturation:** 18/161 videos (11%)
-- **Spike ratio:** 6.3x
+- **Recent saturation:** 14/20 videos (**70%**)
+- **Baseline saturation:** 19/159 videos (12%)
+- **Spike ratio:** 5.7x
 - **Related terms:** `check`, `brand`, `out`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
 - **Sample recent videos:**
   - 2026-12-04 — _TRUMP IS CELEBRATING!_  
@@ -28,9 +28,9 @@ Pool: 21 recent videos, 161 baseline videos
 
 ### Cluster 2: `coffee's cyber`
 
-- **Recent saturation:** 4/21 videos (**19%**)
-- **Baseline saturation:** 8/161 videos (5%)
-- **Spike ratio:** 3.6x
+- **Recent saturation:** 3/20 videos (**15%**)
+- **Baseline saturation:** 9/159 videos (6%)
+- **Spike ratio:** 2.5x
 - **Related terms:** `monday`, `cyber`, `deals`, `coffee's`, `coffee's cyber`, `cyber monday`, `monday deals`, `brand coffee's`
 - **Sample recent videos:**
   - 2026-11-30 — _This Is Pathetic!_  
@@ -39,14 +39,12 @@ Pool: 21 recent videos, 161 baseline videos
     Dave Chappelle Finally Responds To Charlie Kirk Joke Backlash!
   - 2026-11-30 — _THIS IS BRUTAL!_  
     Ilhan Omar FREAKS Over BRUTAL New Update—Indictment Coming?!
-  - 2026-11-30 — _America ATTACKED! This Is WILD!_  
-    America ATTACKED! Elon Musk Goes NUCLEAR Over Starlink
 
 ### Cluster 3: `surrounding`
 
-- **Recent saturation:** 3/21 videos (**14%**)
-- **Baseline saturation:** 4/161 videos (2%)
-- **Spike ratio:** 5.1x
+- **Recent saturation:** 3/20 videos (**15%**)
+- **Baseline saturation:** 4/159 videos (3%)
+- **Spike ratio:** 5.3x
 - **Related terms:** `surrounding`
 - **Sample recent videos:**
   - 2026-12-04 — _AN EXPLOSIVE TURN!_  
@@ -58,9 +56,9 @@ Pool: 21 recent videos, 161 baseline videos
 
 ### Cluster 4: `enormous`
 
-- **Recent saturation:** 3/21 videos (**14%**)
-- **Baseline saturation:** 4/161 videos (2%)
-- **Spike ratio:** 5.1x
+- **Recent saturation:** 3/20 videos (**15%**)
+- **Baseline saturation:** 4/159 videos (3%)
+- **Spike ratio:** 5.3x
 - **Related terms:** `enormous`
 - **Sample recent videos:**
   - 2026-12-03 — _THIS IS DISGRACEFUL!_  
@@ -72,9 +70,9 @@ Pool: 21 recent videos, 161 baseline videos
 
 ### Cluster 5: `its`
 
-- **Recent saturation:** 3/21 videos (**14%**)
-- **Baseline saturation:** 5/161 videos (3%)
-- **Spike ratio:** 4.2x
+- **Recent saturation:** 3/20 videos (**15%**)
+- **Baseline saturation:** 5/159 videos (3%)
+- **Spike ratio:** 4.4x
 - **Related terms:** `its`
 - **Sample recent videos:**
   - 2026-12-04 — _THE LIBERALS ARE RAGING!_  
@@ -84,29 +82,15 @@ Pool: 21 recent videos, 161 baseline videos
   - 2026-12-02 — _IT'S ALL FALLING APART!_  
     Amazon DOUBLES DOWN On Rings Of Power After BRUTAL Ratings Drop!
 
-### Cluster 6: `explosive`
-
-- **Recent saturation:** 3/21 videos (**14%**)
-- **Baseline saturation:** 7/161 videos (4%)
-- **Spike ratio:** 3.1x
-- **Related terms:** `explosive`
-- **Sample recent videos:**
-  - 2026-12-01 — _THIS BACKLASH IS INSANE!_  
-    Netflix Faces MASSIVE BOYCOTT As Ms. Rachel Controversy EXPLODES!
-  - 2026-12-01 — _THIS IS A DISGRACE!_  
-    Elon Musk EXPOSES $2.5 BILLION Taliban Bombshell! This Is TREASON
-  - 2026-11-30 — _America ATTACKED! This Is WILD!_  
-    America ATTACKED! Elon Musk Goes NUCLEAR Over Starlink
-
 ## @JeremyHambly
 
-Pool: 15 recent videos, 98 baseline videos
+Pool: 15 recent videos, 96 baseline videos
 
 ### Cluster 1: `check`
 
 - **Recent saturation:** 10/15 videos (**67%**)
-- **Baseline saturation:** 14/98 videos (14%)
-- **Spike ratio:** 4.6x
+- **Baseline saturation:** 14/96 videos (15%)
+- **Spike ratio:** 4.5x
 - **Related terms:** `check`, `out`, `brand`, `check out`, `out coffee`, `coffee brand`, `brand coffee`
 - **Sample recent videos:**
   - 2026-12-03 — _THEY'RE IN SERIOUS TROUBLE!_  
@@ -123,8 +107,8 @@ Pool: 15 recent videos, 98 baseline videos
 ### Cluster 2: `coffee's cyber`
 
 - **Recent saturation:** 4/15 videos (**27%**)
-- **Baseline saturation:** 5/98 videos (5%)
-- **Spike ratio:** 4.8x
+- **Baseline saturation:** 5/96 videos (5%)
+- **Spike ratio:** 4.7x
 - **Related terms:** `cyber`, `monday`, `coffee's`, `deals`, `coffee's cyber`, `cyber monday`, `monday deals`, `brand coffee's`
 - **Sample recent videos:**
   - 2026-11-30 — _HE'S GETTING DESTROYED!_  
@@ -139,8 +123,8 @@ Pool: 15 recent videos, 98 baseline videos
 ### Cluster 3: `million`
 
 - **Recent saturation:** 3/15 videos (**20%**)
-- **Baseline saturation:** 1/98 videos (1%)
-- **Spike ratio:** 13.2x
+- **Baseline saturation:** 1/96 videos (1%)
+- **Spike ratio:** 12.9x
 - **Related terms:** `million`
 - **Sample recent videos:**
   - 2026-12-04 — _THEY LOST 300 MILLION!_  
@@ -153,8 +137,8 @@ Pool: 15 recent videos, 98 baseline videos
 ### Cluster 4: `piker`
 
 - **Recent saturation:** 4/15 videos (**27%**)
-- **Baseline saturation:** 8/98 videos (8%)
-- **Spike ratio:** 3.1x
+- **Baseline saturation:** 8/96 videos (8%)
+- **Spike ratio:** 3.0x
 - **Related terms:** `piker`, `hasan piker`
 - **Sample recent videos:**
   - 2026-12-03 — _HE'S GETTING BANNED!_  
@@ -168,14 +152,14 @@ Pool: 15 recent videos, 98 baseline videos
 
 ## @QuarteringLive
 
-Pool: 6 recent videos, 19 baseline videos
+Pool: 5 recent videos, 20 baseline videos
 
 ### Cluster 1: `brand`
 
-- **Recent saturation:** 6/6 videos (**100%**)
-- **Baseline saturation:** 3/19 videos (16%)
-- **Spike ratio:** 5.7x
-- **Related terms:** `brand`, `check`, `coffee`, `out`, `cyber`, `monday`, `coffee's`, `deals`
+- **Recent saturation:** 5/5 videos (**100%**)
+- **Baseline saturation:** 4/20 videos (20%)
+- **Spike ratio:** 4.7x
+- **Related terms:** `brand`, `check`, `coffee`, `out`, `check out`, `out coffee`, `coffee brand`
 - **Sample recent videos:**
   - 2026-12-03 — _VICTORIA'S SECRET SHUTDOWN!?_  
     Victoria’s Secret SHUTS DOWN Plus-Size Brand After $400 MILLION Bet!
