@@ -4683,7 +4683,7 @@ function render(m){
       <div class="hero-card">
         <div class="hero-label">Uploads ${mForLinks ? `<button type="button" class="hero-chart-link" data-goto-videos="long" data-vid-month="${mForLinks}">see all ${MONTHS[parseInt(mForLinks.split('-')[1],10)-1]}'s videos →</button>` : ''}</div>
         <div class="hero-num">${d.n||0}</div>
-        <div class="hero-sub">long-form videos${d.gone&&d.gone.n?` · ${d.gone.n} since removed`:''}</div>
+        <div class="hero-sub">long-form videos${d.gone&&d.gone.n?` · ${d.gone.n===d.n?'all':d.gone.n} since removed`:''}</div>
         ${heroDeltas(d.n,p&&p.n,y&&y.n,{unit:'',dec:0})}
       </div>
       <div class="hero-card">
@@ -4698,7 +4698,7 @@ function render(m){
       <div class="hero-card">
         <div class="hero-label">Total views</div>
         <div class="hero-num" title="${fmtFull(SD.v)} views">${fmt(SD.v)}</div>
-        ${SD.gone&&SD.gone.n?`<div class="hero-sub">includes ${fmt(SD.gone.v)} on ${SD.gone.n} Short${SD.gone.n===1?'':'s'} since removed</div>`:''}
+        ${SD.gone&&SD.gone.n?`<div class="hero-sub">${SD.gone.n===SD.n?`all ${SD.n} Short${SD.n===1?'':'s'} since removed`:`includes ${fmt(SD.gone.v)} on ${SD.gone.n} Short${SD.gone.n===1?'':'s'} since removed`}</div>`:''}
         ${heroDeltas(SD.v,p&&p.shorts&&p.shorts.v,y&&y.shorts&&y.shorts.v)}
       </div>
       <div class="hero-card avg-card">
@@ -4712,7 +4712,7 @@ function render(m){
       <div class="hero-card">
         <div class="hero-label">Uploads ${mForLinks ? `<button type="button" class="hero-chart-link" data-goto-videos="short" data-vid-month="${mForLinks}">see all ${MONTHS[parseInt(mForLinks.split('-')[1],10)-1]}'s videos →</button>` : ''}</div>
         <div class="hero-num">${SD.n}</div>
-        <div class="hero-sub">Shorts${SD.gone&&SD.gone.n?` · ${SD.gone.n} since removed`:''}</div>
+        <div class="hero-sub">Shorts${SD.gone&&SD.gone.n?` · ${SD.gone.n===SD.n?'all':SD.gone.n} since removed`:''}</div>
         ${heroDeltas(SD.n,p&&p.shorts&&p.shorts.n,y&&y.shorts&&y.shorts.n,{unit:'',dec:0})}
       </div>
       <div class="hero-card">
