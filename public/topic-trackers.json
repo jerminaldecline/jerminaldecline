@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-12-07T15:56:41.880Z",
+  "lastUpdated": "2026-12-08T15:45:48.552Z",
   "trackers": [
     {
       "channelHandle": "@TheQuartering",
-      "termId": "check",
+      "termId": "brand coffee",
       "keywords": [
         "brand coffee",
         "check",
@@ -14,17 +14,17 @@
         "out"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.7,
-        "baselineSaturation": 0.1219,
-        "spikeRatio": 5.74,
-        "recentVideoCount": 14,
-        "baselineVideoCount": 19,
-        "detectedAt": "2026-12-07T15:56:41.880Z"
+        "recentSaturation": 0.4762,
+        "baselineSaturation": 0.1469,
+        "spikeRatio": 3.24,
+        "recentVideoCount": 10,
+        "baselineVideoCount": 23,
+        "detectedAt": "2026-12-08T15:45:48.552Z"
       }
     },
     {
       "channelHandle": "@JeremyHambly",
-      "termId": "check",
+      "termId": "out",
       "keywords": [
         "brand coffee",
         "check",
@@ -35,33 +35,27 @@
         "brand"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.6667,
-        "baselineSaturation": 0.1495,
-        "spikeRatio": 4.46,
-        "recentVideoCount": 10,
-        "baselineVideoCount": 14,
-        "detectedAt": "2026-12-07T15:56:41.880Z"
+        "recentSaturation": 0.5,
+        "baselineSaturation": 0.185,
+        "spikeRatio": 2.7,
+        "recentVideoCount": 7,
+        "baselineVideoCount": 18,
+        "detectedAt": "2026-12-08T15:45:48.552Z"
       }
     },
     {
       "channelHandle": "@QuarteringLive",
       "termId": "brand",
       "keywords": [
-        "brand",
-        "check",
-        "coffee",
-        "check out",
-        "out coffee",
-        "coffee brand",
-        "out"
+        "brand"
       ],
       "detectorMeta": {
-        "recentSaturation": 1,
-        "baselineSaturation": 0.2143,
-        "spikeRatio": 4.67,
-        "recentVideoCount": 5,
+        "recentSaturation": 0.75,
+        "baselineSaturation": 0.1957,
+        "spikeRatio": 3.83,
+        "recentVideoCount": 3,
         "baselineVideoCount": 4,
-        "detectedAt": "2026-12-07T15:56:41.880Z"
+        "detectedAt": "2026-12-08T15:45:48.552Z"
       }
     }
   ]
