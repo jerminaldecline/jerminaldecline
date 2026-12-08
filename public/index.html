@@ -10167,7 +10167,7 @@ function niceDurationAxis(minSec, maxSec) {
   // titleHistoryData, so share the resolver rather than duplicating the rule.
   window.__displayTitle = displayTitle;
   const VIDEO_BATCH = 50; // initial + per-click row count for incremental loading
-  const windowListState = { sortBy: 'date', sortDir: 'desc', query: '', channelFilter: null, topicFilter: null, topicView: 'subject', creatorTagFilter: null, creatorBlockFilter: null, creatorTagView: 'tags', creatorTagsShown: 500, formatFilter: 'long', adOnly: false, renamedOnly: false, density: 'detailed', longShown: VIDEO_BATCH, shortShown: VIDEO_BATCH };
+  const windowListState = { sortBy: 'date', sortDir: 'desc', query: '', channelFilter: null, topicFilter: null, topicView: 'subject', creatorTagFilter: null, creatorBlockFilter: null, creatorTagView: 'tags', creatorTagsShown: 500, formatFilter: 'long', adOnly: false, renamedOnly: false, hideRemoved: false, density: 'detailed', longShown: VIDEO_BATCH, shortShown: VIDEO_BATCH };
   window.__windowListState = windowListState;
   // Top-of-page alert: any channel in the network losing videos in the last 48
   // hours, whether to a copyright claim, a Community Guidelines strike, or his
@@ -11324,6 +11324,16 @@ function renderWindowList(startDate, endDate) {
       return th && th.changes && th.changes.length > 0;
     });
   }
+  // Hide-removed filter — drop videos that have since been deleted or made
+  // private, so the handful still live aren't buried under thousands of
+  // removed rows (3,134 Shorts went on 6-8 Dec 2026). The button is only
+  // offered when the window actually holds removed videos.
+  const removedInList = scopedVideos.some(v => v.unavailable);
+  const hiddenRemoved = { long: 0, short: 0 };
+  if (windowListState.hideRemoved) {
+    for (const v of scopedVideos) if (v.unavailable) hiddenRemoved[v.isShort ? 'short' : 'long']++;
+    scopedVideos = scopedVideos.filter(v => !v.unavailable);
+  }
   // Apply topic-chip filter (subject / theme / mode), set by clicking a chip.
   if (windowListState.topicFilter) {
     const { kind, id } = windowListState.topicFilter;
@@ -11392,10 +11402,12 @@ function renderWindowList(startDate, endDate) {
   const shortViewsTotal = shortSorted.reduce((s, v) => s + (v.views || 0), 0);
 
   function group(label, videos, totalViews, key) {
-    if (videos.length === 0 && !windowListState.query) {
+    const hid = windowListState.hideRemoved ? hiddenRemoved[key] : 0;
+    if (videos.length === 0 && !windowListState.query && !hid) {
       // Skip empty groups entirely when no search is active.
       // (When a search IS active, we still show "no matches" so the user
-      // doesn't think their search broke the page.)
+      // doesn't think their search broke the page. Likewise when "Hide removed"
+      // emptied the group: say so, or the list just looks broken.)
       return '';
     }
     const shownKey = key === 'long' ? 'longShown' : 'shortShown';
@@ -11409,7 +11421,7 @@ function renderWindowList(startDate, endDate) {
     return `
       <div class="window-list-group">
         ${bothFormats ? `<div class="window-list-group-header"><span class="window-list-group-label">${label}</span></div>` : ''}
-        ${renderVideoRows(visible, windowListState.query ? `No ${label.toLowerCase()} match your search` : `No ${label.toLowerCase()} in this range`)}
+        ${renderVideoRows(visible, windowListState.query ? `No ${label.toLowerCase()} match your search` : hid ? `No ${label.toLowerCase()} still live in this range — all ${fmt(hid)} have since been removed` : `No ${label.toLowerCase()} in this range`)}
         ${moreBtn}
       </div>
     `;
@@ -11454,7 +11466,8 @@ function renderWindowList(startDate, endDate) {
       </div>
       ${adDataAvailable ? `<button type="button" class="promo-only-btn${windowListState.adOnly?' active':''}" id="promoOnlyBtn" aria-pressed="${windowListState.adOnly}">📣 Ads only</button>` : ''}
       ${renamedDataAvailable ? `<button type="button" class="promo-only-btn${windowListState.renamedOnly?' active':''}" id="renamedOnlyBtn" aria-pressed="${windowListState.renamedOnly}">✎ Renamed</button>` : ''}
-      ${(windowListState.topicFilter || windowListState.creatorTagFilter || windowListState.creatorBlockFilter || windowListState.adOnly || windowListState.renamedOnly || windowListState.query) ? `<button type="button" class="clear-filters-btn" id="clearFiltersBtn">Clear filters ✕</button>` : ''}
+      ${(removedInList || windowListState.hideRemoved) ? `<button type="button" class="promo-only-btn${windowListState.hideRemoved?' active':''}" id="hideRemovedBtn" aria-pressed="${windowListState.hideRemoved}" title="Hide videos that have since been deleted or made private">⊘ Hide removed</button>` : ''}
+      ${(windowListState.topicFilter || windowListState.creatorTagFilter || windowListState.creatorBlockFilter || windowListState.adOnly || windowListState.renamedOnly || windowListState.hideRemoved || windowListState.query) ? `<button type="button" class="clear-filters-btn" id="clearFiltersBtn">Clear filters ✕</button>` : ''}
       <button type="button" class="promo-only-btn wl-compact${windowListState.density==='compact'?' active':''}" id="densityBtn" aria-pressed="${windowListState.density==='compact'}" title="Compact list — hide the AI summary and topic chips">≡ Compact list</button>
       <label class="window-sort-wrap" for="windowSortSelect"><span class="window-sort-lbl">Sort</span>
         <select id="windowSortSelect" class="an-mobile-sel" aria-label="Sort videos">
@@ -11890,6 +11903,14 @@ function renderWindowList(startDate, endDate) {
       const sd=document.getElementById('startDate').value, ed=document.getElementById('endDate').value;
       if (sd && ed) renderWindowList(sd, ed); return;
     }
+    // Hide-removed filter — drop videos that have since been deleted or privated.
+    const hideBtn = e.target.closest('#hideRemovedBtn');
+    if (hideBtn && document.getElementById('windowList')?.contains(hideBtn)) {
+      windowListState.hideRemoved = !windowListState.hideRemoved;
+      resetVideoBatches();
+      const sd=document.getElementById('startDate').value, ed=document.getElementById('endDate').value;
+      if (sd && ed) renderWindowList(sd, ed); return;
+    }
     // Density toggle — compact hides the per-video summary + topic chips. No batch
     // reset needed: it changes how rows render, not which videos are shown.
     const densBtn = e.target.closest('#densityBtn');
@@ -11906,6 +11927,7 @@ function renderWindowList(startDate, endDate) {
       windowListState.creatorBlockFilter = null;
       windowListState.adOnly = false;
       windowListState.renamedOnly = false;
+      windowListState.hideRemoved = false;
       windowListState.query = '';
       resetVideoBatches();
       const sd=document.getElementById('startDate').value, ed=document.getElementById('endDate').value;
