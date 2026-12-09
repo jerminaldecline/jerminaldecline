@@ -1,18 +1,18 @@
 {
  "_note": "Measured yield of paid promotion: how many views one campaign-day actually buys. Derived by comparing view counts across a known campaign window against the video's own dormant baseline, for campaigns inside the snapshot era on videos at least 14 days old (younger than that, launch traffic and paid traffic cannot be separated). Replaces pricing \"excess views over the month's median\", which credited organic outperformance to advertising and overstated the total several-fold.",
- "_generated": "2026-12-08",
+ "_generated": "2026-12-09",
  "method": "view gain across the campaign window plus a 2-day tail (clamped so it cannot reach the next campaign), minus the video's dormant baseline; divided by the campaign's own length, so the rate is per day of advertising",
  "tailDays": 2,
  "snapshotEra": {
   "from": "2026-06-11",
-  "to": "2026-12-08",
-  "snapshots": 354
+  "to": "2026-12-09",
+  "snapshots": 356
  },
  "ageMinDays": 14,
  "sample": {
   "campaigns": 13,
   "campaignDays": 52,
-  "adViews": 286325
+  "adViews": 286333
  },
  "viewsPerCampaignDay": {
   "low": 1367,
@@ -318,10 +318,10 @@
    "days": 2,
    "observedTo": "2026-12-08",
    "observedDays": 4,
-   "gain": 9205,
+   "gain": 9213,
    "baselinePerDay": 0,
-   "adViews": 9205,
-   "perDay": 4603
+   "adViews": 9213,
+   "perDay": 4607
   }
  ]
 }
