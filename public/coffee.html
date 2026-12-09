@@ -144,7 +144,7 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .lowempty{color:var(--text-dim);font-size:0.8rem}
 
 /* On sale now: one row per listing — usual vs current price, % off, and units in stock. */
-.sale-grid{display:grid;grid-template-columns:minmax(130px,1fr) auto auto minmax(130px,1fr) auto auto;gap:0.5rem 1.5rem;align-items:center;font-size:0.82rem}
+.sale-grid{display:grid;grid-template-columns:fit-content(16rem) auto auto;gap:0.45rem 1.1rem;align-items:center;font-size:0.82rem}
 .sale-row{display:contents;cursor:pointer}
 .sale-name{min-width:0;line-height:1.25}
 .sale-name small{color:var(--text-dim);font-size:0.7rem;margin-left:0.3rem}
@@ -158,8 +158,8 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .sale-info .pill{font-size:0.7rem;font-weight:800;color:#fff;background:var(--down);border-radius:6px;padding:0.1rem 0.4rem;margin-left:0.45rem}
 .sale-info .flat{font-size:0.7rem;color:var(--text-dim);margin-left:0.45rem}
 .sale-divider{grid-column:1/-1;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);border-top:1px solid var(--border);padding-top:0.55rem;margin-top:0.35rem}
-@media (max-width:860px){.sale-grid{grid-template-columns:minmax(140px,1fr) auto auto;gap:0.4rem 0.9rem}}
-@media (max-width:560px){.sale-grid{grid-template-columns:minmax(104px,1fr) auto auto;gap:0.35rem 0.5rem;font-size:0.8rem}.sale-info s{display:none}.sale-stock small{display:none}}
+@media (max-width:700px){.sale-grid{grid-template-columns:minmax(120px,1fr) auto auto;gap:0.4rem 0.9rem}}
+@media (max-width:560px){.sale-grid{grid-template-columns:minmax(90px,1fr) auto auto;gap:0.35rem 0.5rem;font-size:0.8rem}.sale-info s{display:none}.sale-stock small{display:none}}
 .sale-head{font-size:0.95rem;color:var(--text-muted);margin:0.1rem 0 1rem;line-height:1.5}
 .sale-head:empty{display:none}
 .sale-head b{color:var(--text);font-weight:800}
