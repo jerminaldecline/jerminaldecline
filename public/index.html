@@ -2923,7 +2923,7 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
       <div class="trend-legend-row">
         <div class="trend-legend" id="trendLegend"></div>
         <div class="chart-controls-overlay">
-          <button type="button" class="chart-ctrl-btn" id="prevYearControl" aria-pressed="true" hidden title="Show or hide the previous-year comparison line"><span class="chart-ctrl-swatch prev"></span>Previous year</button>
+          <button type="button" class="chart-ctrl-btn" id="prevYearControl" aria-pressed="false" hidden title="Show or hide the previous-year comparison line"><span class="chart-ctrl-swatch prev"></span>Previous year</button>
           <!-- Long-form / Shorts / Both. Replaces the old "Include Shorts"
                toggle, which could only add Shorts to long-form and gave no way
                to see the Shorts trend on its own — the thing @QuarteringLive is
@@ -4269,6 +4269,14 @@ window.__setViewBasis = function(useEngaged){
   if (typeof window.renderAnalysisChart === 'function') { try { window.renderAnalysisChart(); } catch (e) {} }
   window.__syncBasisButtons();
 };
+// What the Analysis charts treat as the live basis. The site keeps ONE basis
+// (window.__viewEngaged), but it is unset until someone clicks a Reported/
+// Engaged control. The Overview cards and Daily views read unset as Reported,
+// the headline numbers as YouTube gives them; the charts read unset as
+// Engaged, so the month lines open comparable across the 27 Aug counting
+// change instead of showing the step. The first click on any basis control
+// defines the flag and every tab follows it from then on.
+window.__chartEngaged = function(){ return window.__viewEngaged === undefined ? true : !!window.__viewEngaged; };
 function render(m){
   ovCurrent = m;
   const D=SCOPES[scope];
@@ -5698,7 +5706,7 @@ function buildMonthlyData(scope){
     if (!summary) return null;
     // Long-form only - Shorts are never deflated, so a combined total deflates
     // its long-form half and leaves the Shorts half alone.
-    const _eng = !!window.__viewEngaged && vccBasisApplies();
+    const _eng = window.__chartEngaged() && vccBasisApplies();
     const _lv = _eng ? (summary.longViewsEngaged != null ? summary.longViewsEngaged : summary.longViews) : summary.longViews;
     const _la = _eng ? (summary.longAvgEngaged != null ? summary.longAvgEngaged : summary.longAvg) : summary.longAvg;
     // The engaged range for the month: null unless the engaged basis is on and
@@ -5858,7 +5866,10 @@ function buildMonthlyData(scope){
   let likeRateBaselines = new Map();
   // analytics-local chart state
   let chartMetric = 'views';
-  let showPrevYear = true;
+  // Off by default: the dashed year-ago line doubled the ink on a chart that
+  // already carries the counting-change rule and the in-progress point, and
+  // the comparison is one click away.
+  let showPrevYear = false;
   let viewMode = 'long';
   let includeShorts = false; // Views metric only: fold Shorts into the series
   let monthlyData = [];
@@ -6034,7 +6045,7 @@ function renderTrendChart(yoy) {
       const spans = chartData.some(m => m.key >= VCC_BREAK_MONTH)
         || !!(inProgressMonth && inProgressMonth.key >= VCC_BREAK_MONTH);
       basisCtrl.hidden = !(vccBasisApplies() && spans && viewMode !== 'short');
-      const on = !!window.__viewEngaged;
+      const on = window.__chartEngaged();
       for (const b of basisCtrl.querySelectorAll('.chart-ctrl-btn.seg')) {
         b.setAttribute('aria-pressed', String((b.dataset.basis === 'engaged') === on));
       }
@@ -7405,7 +7416,7 @@ const MEDIAN_VIEWS_SPEC = {
   // Median per upload on whichever basis is live. Falls back to the reported
   // figure if the engaged twin is missing, so an older cached dataset still
   // renders rather than plotting undefined.
-  valueOf: sm => (window.__viewEngaged && sm.longViewsMedianEngaged != null) ? sm.longViewsMedianEngaged : sm.longViewsMedian,
+  valueOf: sm => (window.__chartEngaged() && sm.longViewsMedianEngaged != null) ? sm.longViewsMedianEngaged : sm.longViewsMedian,
   fmt: v => fmtCompact(v), fmtTip: v => fmt(v),
   legend: 'Average long-form views per upload', tipLabel: 'average views',
   breakRule: true,            // views count differently either side of 27 Aug 2026
