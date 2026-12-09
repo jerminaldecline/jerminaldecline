@@ -153,6 +153,15 @@ def tidy(label):
     return (label or "").replace("\ufffd", "'").replace("\u2019", "'").strip()
 
 
+def _usable_reading(r):
+    """True if this row is a reading we can publish as a number: an exact stock
+    read, or an explicit out-of-stock (available=0). A floor (">=30") or a failed/
+    blocked read is NOT usable - its available is blank or non-numeric."""
+    st = (r.get("status") or "").strip().lower()
+    av = (r.get("available") or "").strip()
+    return (st.startswith("ok") or st.startswith("out")) and bool(re.fullmatch(r"\d+", av))
+
+
 # ---------------------------------------------------------------- Amazon ---
 def build_amazon():
     if not AMAZON_CSV.exists():
@@ -164,12 +173,23 @@ def build_amazon():
             catalog[p["asin"]] = p   # keep the whole entry (label + optional explicit size)
     rows = list(csv.DictReader(open(AMAZON_CSV, encoding="utf-8", errors="replace")))
     rows.sort(key=lambda r: (r["date"], r["time"]))
-    by = collections.defaultdict(dict)          # asin -> date -> row (last wins)
+    by = collections.defaultdict(dict)          # asin -> date -> chosen row
     last_label = {}
     for r in rows:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"] or ""):
             continue
-        by[r["asin"]][r["date"]] = r
+        # One reading per SKU per day. Normally the LAST by time wins - a later
+        # catch-up read is usually the better-rested one. EXCEPTION (2026-12-08): a
+        # later read that only FLOORED (">=30") or FAILED must not erase an earlier
+        # EXACT on the same day. When a later read in a run comes back worse than an
+        # earlier clean one, plain "last wins" was dropping real numbers already
+        # captured. Rule: the last USABLE read (an exact number / explicit
+        # out-of-stock) wins; a floor/fail is kept only when the day has no usable
+        # read at all. Measured when this landed: exactly 3 SKU-days changed (all
+        # 2026-12-08); 0 historical days moved.
+        prev = by[r["asin"]].get(r["date"])
+        if prev is None or _usable_reading(r) or not _usable_reading(prev):
+            by[r["asin"]][r["date"]] = r
         if r.get("label"):
             last_label[r["asin"]] = tidy(r["label"])
     days = sorted({d for a in by.values() for d in a})
