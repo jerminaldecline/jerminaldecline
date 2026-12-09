@@ -143,6 +143,26 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .lowrow .v small{color:var(--subtext);font-variant-numeric:normal}
 .lowempty{color:var(--text-dim);font-size:0.8rem}
 
+/* On sale now: one row per listing, a bar showing how far current price is below usual. */
+.sale-grid{display:grid;grid-template-columns:minmax(140px,1.6fr) minmax(70px,3fr) auto;gap:0.4rem 0.9rem;align-items:center;font-size:0.82rem}
+.sale-row{display:contents;cursor:pointer}
+.sale-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sale-name small{color:var(--text-dim);font-size:0.7rem;margin-left:0.3rem}
+.sale-row:hover .sale-name{color:var(--accent)}
+.sale-bar{height:12px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.sale-bar i{display:block;height:100%;border-radius:6px;min-width:0}
+.sale-info{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sale-info s{color:var(--text-dim);margin-right:0.35rem}
+.sale-info b{font-weight:800}
+.sale-info .pill{font-size:0.7rem;font-weight:800;color:#fff;background:var(--down);border-radius:6px;padding:0.1rem 0.4rem;margin-left:0.45rem}
+.sale-info .flat{font-size:0.7rem;color:var(--text-dim);margin-left:0.45rem}
+.sale-divider{grid-column:1/-1;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);border-top:1px solid var(--border);padding-top:0.55rem;margin-top:0.35rem}
+@media (max-width:560px){.sale-grid{grid-template-columns:minmax(110px,1fr) 1.2fr auto;gap:0.35rem 0.6rem}.sale-name{white-space:normal;line-height:1.2}.sale-info s{display:none}}
+.sale-head{font-size:0.95rem;color:var(--text-muted);margin:0.1rem 0 1rem;line-height:1.5}
+.sale-head:empty{display:none}
+.sale-head b{color:var(--text);font-weight:800}
+.sale-head .big{color:var(--accent-2-text);font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums}
+
 .filters{display:flex;flex-wrap:wrap;gap:0.5rem 0.9rem;align-items:center;margin:0.1rem 0 0.7rem}
 .chips{display:flex;flex-wrap:wrap;gap:0.35rem}
 .chips button{appearance:none;background:var(--surface-2);border:1px solid var(--border);color:var(--label);font:inherit;font-size:0.74rem;font-weight:700;padding:0.25rem 0.65rem;border-radius:999px;cursor:pointer}
@@ -297,6 +317,14 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
       <div><div class="lowhead">Slowest movers</div><div class="panel-sub" id="slowSub"></div><div class="lowlist" id="slow"></div></div>
       <div><div class="lowhead">Most overstocked</div><div class="panel-sub" id="overSub"></div><div class="lowlist" id="over"></div></div>
     </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div><div class="panel-title">On sale now</div><div class="panel-sub" id="saleSub"></div></div>
+    </div>
+    <div class="sale-head" id="saleHead"></div>
+    <div class="sale-grid" id="saleList"></div>
   </div>
 
   <div class="panel">
@@ -808,6 +836,50 @@ function renderPriceLog(c){
   el.innerHTML=out.slice(0,60).map(e=>`<li><span class="d">${fmtDY(e.d)}</span><span class="n" title="${esc(e.s.name)}">${esc(e.s.name)}${e.s.variant?' · '+esc(e.s.variant):''} <small>${esc([e.s.variant?null:e.s.family, e.s.variant?null:e.s.size].filter(Boolean).join(' · '))}</small></span><span class="p ${e.to<e.from?'dn':'upp'}">${fmtP(e.from)} → ${fmtP(e.to)}${e.sale?'<span class="sale">sale</span>':''}</span></li>`).join('');
 }
 
+// --- On sale now ----------------------------------------------------------------
+// "Usual" is the modal in-stock price the rest of the page already uses; "now" is
+// the most recent in-stock reading, skipping the 5 lb-variant price that surfaces
+// while the default size is out of stock (the same guard the price log uses). % off
+// is how far below usual the current price sits. A snapshot - the period controls
+// above don't change it.
+function currentPrice(s){
+  const bulkCut=Math.max(55,(s.price||0)*1.5);
+  for(let i=s.prices.length-1;i>=0;i--){ const p=s.prices[i];
+    if(p==null||p>bulkCut) continue; if(s.channel==='amazon'&&!(s.stock[i]>0)) continue; return p; }
+  for(let i=s.prices.length-1;i>=0;i--){ const p=s.prices[i]; if(p!=null&&p<=bulkCut) return p; }
+  return s.price;
+}
+function renderSale(c){
+  const rows=c.skus.filter(s=>s.price!=null).map(s=>{
+    const usual=s.price, now=currentPrice(s);
+    const pct=(now!=null&&now<usual)?(usual-now)/usual*100:0;
+    return {s,name:s.name,fam:s.family,size:s.size,usual,now,pct};
+  });
+  const onSale=rows.filter(r=>r.pct>=1).sort((a,b)=>b.pct-a.pct||a.name.localeCompare(b.name));
+  const rest=rows.filter(r=>r.pct<1).sort((a,b)=>a.name.localeCompare(b.name));
+  // Share of in-stock inventory VOLUME on discounted listings. Weighted by units, not
+  // listings: the discounted lines tend to be the high-stock ones, so this sits well
+  // above the simple count of listings on sale.
+  let unitsAll=0, unitsSale=0;
+  for(const r of rows){ const st=lastKnown(r.s.stock); if(st==null) continue; unitsAll+=st; if(r.pct>=1) unitsSale+=st; }
+  const volPct=unitsAll>0?Math.round(100*unitsSale/unitsAll):0;
+  document.getElementById('saleHead').innerHTML=onSale.length
+    ? `<span class="big">${volPct}%</span> of units in stock are on discounted listings right now — <b>${fmtU(unitsSale)}</b> of <b>${fmtU(unitsAll)}</b> units in stock, across <b>${onSale.length}</b> of ${rows.length} listings.`
+    : '';
+  document.getElementById('saleSub').textContent=onSale.length
+    ? `Each listing's current price against its usual (most common in-stock) price — biggest discount first; the bar shows how far below usual. Listings at their usual price follow.`
+    : `Nothing is below its usual price right now (of ${rows.length} listings).`;
+  const row=r=>`<div class="sale-row" role="button" tabindex="0" data-id="${esc(r.s.channel+'|'+r.s.id)}">
+    <div class="sale-name"><span class="fam" style="background:${famColor(r.fam)}"></span>${esc(r.name)}<small>${esc(r.fam)}${r.size?' · '+esc(r.size):''}</small></div>
+    <div class="sale-bar"><i style="width:${r.pct>=1?Math.max(3,Math.round(r.pct)):0}%;background:${famColor(r.fam)}"></i></div>
+    <div class="sale-info">${r.pct>=1?`<s>${fmtP(r.usual)}</s>`:''}<b>${fmtP(r.now)}</b>${r.pct>=1?`<span class="pill">−${Math.round(r.pct)}%</span>`:'<span class="flat">usual</span>'}</div>
+  </div>`;
+  const el=document.getElementById('saleList');
+  el.innerHTML=(onSale.map(row).join('')
+    +(rest.length?`<div class="sale-divider">At usual price · ${rest.length}</div>`+rest.map(row).join(''):''))
+    || '<div class="empty">No listings.</div>';
+}
+
 function render(){
   const c=cur(); if(!c){ document.getElementById('kpis').innerHTML='<div class="empty">No data for this channel.</div>'; return; }
   const win=windowFor(c), A=aggregate(c,win), pw=prevWindow(c,win[0]), P=pw?aggregate(c,pw):null, S=series(A);
@@ -820,6 +892,7 @@ function render(){
   document.getElementById('revChart').innerHTML=revenueChart(S);
   renderDayView(c,A,S);
   renderTop(c,A);
+  renderSale(c);
   document.getElementById('ohSub').textContent='What each listing reports as available, added up by type. The legend shows the latest day.';
   document.getElementById('ohChart').innerHTML=onHandChart(A);
   renderTable(c,A);
@@ -861,6 +934,9 @@ function wire(){
     el.addEventListener('click',e=>{ const row=e.target.closest('.lowrow'); if(row) select(row.dataset.id); });
     el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ const row=e.target.closest('.lowrow'); if(row){ e.preventDefault(); select(row.dataset.id); } } });
   });
+  const saleList=document.getElementById('saleList');
+  saleList.addEventListener('click',e=>{ const row=e.target.closest('.sale-row'); if(row) select(row.dataset.id); });
+  saleList.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ const row=e.target.closest('.sale-row'); if(row){ e.preventDefault(); select(row.dataset.id); } } });
   // tooltip: hover on pointer devices, tap on touch
   const tip=document.getElementById('tip');
   const show=e=>{ const t=e.target.closest&&e.target.closest('[data-tip]'); if(!t){ tip.style.display='none'; return; }
