@@ -143,21 +143,22 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .lowrow .v small{color:var(--subtext);font-variant-numeric:normal}
 .lowempty{color:var(--text-dim);font-size:0.8rem}
 
-/* On sale now: one row per listing, a bar showing how far current price is below usual. */
-.sale-grid{display:grid;grid-template-columns:minmax(140px,1.6fr) minmax(70px,3fr) auto;gap:0.4rem 0.9rem;align-items:center;font-size:0.82rem}
+/* On sale now: one row per listing — usual vs current price, % off, and units in stock. */
+.sale-grid{display:grid;grid-template-columns:minmax(140px,2fr) auto auto;gap:0.4rem 0.9rem;align-items:center;font-size:0.82rem}
 .sale-row{display:contents;cursor:pointer}
 .sale-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sale-name small{color:var(--text-dim);font-size:0.7rem;margin-left:0.3rem}
 .sale-row:hover .sale-name{color:var(--accent)}
-.sale-bar{height:12px;background:var(--surface-2);border-radius:6px;overflow:hidden}
-.sale-bar i{display:block;height:100%;border-radius:6px;min-width:0}
+.sale-stock{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text);font-weight:700}
+.sale-stock small{color:var(--text-dim);font-weight:600;font-size:0.7rem;margin-left:0.25rem}
+.sale-stock.none{color:var(--text-dim);font-weight:600}
 .sale-info{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sale-info s{color:var(--text-dim);margin-right:0.35rem}
 .sale-info b{font-weight:800}
 .sale-info .pill{font-size:0.7rem;font-weight:800;color:#fff;background:var(--down);border-radius:6px;padding:0.1rem 0.4rem;margin-left:0.45rem}
 .sale-info .flat{font-size:0.7rem;color:var(--text-dim);margin-left:0.45rem}
 .sale-divider{grid-column:1/-1;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);border-top:1px solid var(--border);padding-top:0.55rem;margin-top:0.35rem}
-@media (max-width:560px){.sale-grid{grid-template-columns:minmax(110px,1fr) 1.2fr auto;gap:0.35rem 0.6rem}.sale-name{white-space:normal;line-height:1.2}.sale-info s{display:none}}
+@media (max-width:560px){.sale-grid{grid-template-columns:minmax(104px,1fr) auto auto;gap:0.35rem 0.5rem;font-size:0.8rem}.sale-name{white-space:normal;line-height:1.2}.sale-info s{display:none}.sale-stock small{display:none}}
 .sale-head{font-size:0.95rem;color:var(--text-muted);margin:0.1rem 0 1rem;line-height:1.5}
 .sale-head:empty{display:none}
 .sale-head b{color:var(--text);font-weight:800}
@@ -853,7 +854,7 @@ function renderSale(c){
   const rows=c.skus.filter(s=>s.price!=null).map(s=>{
     const usual=s.price, now=currentPrice(s);
     const pct=(now!=null&&now<usual)?(usual-now)/usual*100:0;
-    return {s,name:s.name,fam:s.family,size:s.size,usual,now,pct};
+    return {s,name:s.name,fam:s.family,size:s.size,usual,now,pct,st:lastKnown(s.stock)};
   });
   const onSale=rows.filter(r=>r.pct>=1).sort((a,b)=>b.pct-a.pct||a.name.localeCompare(b.name));
   const rest=rows.filter(r=>r.pct<1).sort((a,b)=>a.name.localeCompare(b.name));
@@ -867,11 +868,11 @@ function renderSale(c){
     ? `<span class="big">${volPct}%</span> of units in stock are on discounted listings right now — <b>${fmtU(unitsSale)}</b> of <b>${fmtU(unitsAll)}</b> units in stock, across <b>${onSale.length}</b> of ${rows.length} listings.`
     : '';
   document.getElementById('saleSub').textContent=onSale.length
-    ? `Each listing's current price against its usual (most common in-stock) price — biggest discount first; the bar shows how far below usual. Listings at their usual price follow.`
+    ? `Each listing's current price against its usual (most common in-stock) price, with units in stock — biggest discount first. Listings at their usual price follow.`
     : `Nothing is below its usual price right now (of ${rows.length} listings).`;
   const row=r=>`<div class="sale-row" role="button" tabindex="0" data-id="${esc(r.s.channel+'|'+r.s.id)}">
     <div class="sale-name"><span class="fam" style="background:${famColor(r.fam)}"></span>${esc(r.name)}<small>${esc(r.fam)}${r.size?' · '+esc(r.size):''}</small></div>
-    <div class="sale-bar"><i style="width:${r.pct>=1?Math.max(3,Math.round(r.pct)):0}%;background:${famColor(r.fam)}"></i></div>
+    <div class="sale-stock${(r.st==null||r.st===0)?' none':''}">${r.st==null?'—':r.st===0?'sold out':`${fmtU(r.st)}<small>in stock</small>`}</div>
     <div class="sale-info">${r.pct>=1?`<s>${fmtP(r.usual)}</s>`:''}<b>${fmtP(r.now)}</b>${r.pct>=1?`<span class="pill">−${Math.round(r.pct)}%</span>`:'<span class="flat">usual</span>'}</div>
   </div>`;
   const el=document.getElementById('saleList');
