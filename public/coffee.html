@@ -306,8 +306,8 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
 
   <div class="panel">
     <div class="panel-head">
-      <div><div class="panel-title">Estimated sales value and profit</div><div class="panel-sub" id="revSub"></div><div class="panel-sub">Click a bar to see which products moved that day.</div></div>
-      <div class="legend"><span><i style="background:var(--brand);opacity:0.35"></i>Sales value</span><span><i style="background:var(--up)"></i><span id="revNetLeg">Profit</span></span></div>
+      <div><div class="panel-title">Estimated gross sales and profit</div><div class="panel-sub" id="revSub"></div><div class="panel-sub">Click a bar to see which products moved that day.</div></div>
+      <div class="legend"><span><i style="background:var(--brand);opacity:0.35"></i>Gross sales</span><span><i style="background:var(--up)"></i><span id="revNetLeg">Profit</span></span></div>
     </div>
     <div id="revChart"></div>
   </div>
@@ -375,7 +375,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
       <li><b>Stock</b> is how many units a listing has available, recorded once a day.</li>
       <li><b>Units sold</b> is stock going down a few units at a time between two readings. When 40 or more units — and at least half of a listing — vanish in a single day, that is too big and sudden to read as everyday sales: it may be a single bulk order, or it may be stock moved elsewhere, and the count can't tell which. We show those drops separately in amber as <b>left in one go</b>, and keep them out of sales unless you tick the box.</li>
       <li><b>Stock that leaves and comes back</b> is left out of everything. A count can collapse one day and rebuild over the following weeks — for example when Amazon moves stock between its warehouses. When a listing's stock climbs back within four weeks of a big drop, neither the drop nor the return is counted.</li>
-      <li><b>Sales value</b> is units sold multiplied by the price each one actually sold for — a clearance that held for a few days counts at the clearance price, while a one-day price blip is ignored. <b>Profit</b> is just that sales value times the margin you pick above, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the sales value is an actual figure from the business.</li>
+      <li><b>Gross sales</b> is units sold multiplied by the price each one actually sold for — a clearance that held for a few days counts at the clearance price, while a one-day price blip is ignored. <b>Profit</b> is just that gross sales figure times the margin you pick above, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the gross sales figure is an actual figure from the business.</li>
       <li><b>vs prior</b> compares the period with the same number of days immediately before it, when enough readings exist.</li>
       <li><b>Sales and a delivery on the same day net off.</b> Stock is counted once a day, so we see only the day's net change, not the separate movements inside it. If 10 units sell and 20 arrive, the count rises by 10, so we record a delivery of 10 and no sale — the 10 sales are hidden inside the restock. <b>Units sold</b> and <b>stock delivered in</b> are therefore minimums, higher than shown on any day where selling and restocking both happen.</li>
       <li>Days with no usable reading are skipped, and a fall across a gap is booked on the day the next reading landed. Weekly bars group days by the week starting Monday.</li>
@@ -598,7 +598,7 @@ function revenueChart(S){
     const xl=(x(i)-bw/2).toFixed(1), w=bw.toFixed(1), gv=gross[i], nv=netOf(gv,units[i]);
     if(gv>0){ bars+=`<rect x="${xl}" y="${(y0-gv*sc).toFixed(1)}" width="${w}" height="${(gv*sc).toFixed(1)}" rx="1.5" fill="var(--brand)" opacity="0.35"/>`;
       if(nv>0) bars+=`<rect x="${xl}" y="${(y0-nv*sc).toFixed(1)}" width="${w}" height="${(nv*sc).toFixed(1)}" rx="1.5" fill="var(--up)"/>`; }
-    bars+=`<rect class="hit${picked(S,i)}" data-key="${S.days[i]}" x="${(pl+i*step).toFixed(1)}" y="${pt}" width="${step.toFixed(1)}" height="${ih}" data-tip="${esc(`${when(S,i)}\nSales value: ${fmtM(gv)}\nProfit ${netLabel()}: ${fmtM(nv)}`)}"/>`;
+    bars+=`<rect class="hit${picked(S,i)}" data-key="${S.days[i]}" x="${(pl+i*step).toFixed(1)}" y="${pt}" width="${step.toFixed(1)}" height="${ih}" data-tip="${esc(`${when(S,i)}\nGross sales: ${fmtM(gv)}\nProfit ${netLabel()}: ${fmtM(nv)}`)}"/>`;
   }
   return frame(W,H)+hgrid(M,4,pl,W,pr,y0,sc,fmtM)+`<line class="axis" x1="${pl}" x2="${W-pr}" y1="${y0}" y2="${y0}"/>`+bars+xLabels(S.days,x,W,H-8)+'</svg>';
 }
@@ -665,17 +665,17 @@ function renderKpis(c,A,P){
   const moved=A.bulkU;
   // Stock value: tabs switch the price basis; the line under them states the gap to the other basis.
   const valNow=state.val==='now', gap=A.onHandVal-A.onHandValNow, gapAbs=Math.abs(gap), gapPct=A.onHandVal>0?Math.round(gapAbs/A.onHandVal*100):0;
-  const valTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Stock value price basis"><button type="button" data-val="usual" aria-pressed="${!valNow}">Usual</button><button type="button" data-val="now" aria-pressed="${valNow}">Current</button></span><span class="word">price</span></div>`;
+  const valTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Asking price basis"><button type="button" data-val="usual" aria-pressed="${!valNow}">Usual</button><button type="button" data-val="now" aria-pressed="${valNow}">Current</button></span><span class="word">price</span></div>`;
   const valNote=gapAbs<0.5 ? (valNow?'the same as at usual price':'the same as at current prices')
     : valNow ? `${fmtM(gapAbs)} (${gapPct}%) ${gap>0?'less':'more'} than at usual price`
     : `${fmtM(gapAbs)} ${gap>0?'more':'less'} than at current prices`;
   const tiles=[
     [`Units sold <i class="info" data-tip="An estimate, not confirmed sales. The business doesn't report sales — we read each listing's stock once a day and count a fall as units sold, so it is inferred from net stock movements. A sale and a restock on the same day cancel out, so treat it as a floor. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units), state.bulk?`includes ${fmtU(moved)} that left in one go`:(moved?`another ${fmtU(moved)} left in one go, not counted`:''))],
-    [`Sales value <i class="info" data-tip="An estimate, not a figure from the business — estimated units sold (inferred from daily stock falls; see Units sold) × the price each one sold at.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/nd)} a day`:'', P&&deltaHtml(gross,P.grossAll))],
-    ['Profit '+netLabel(), fmtM(net), j(state.mode==='bag'?(state.bag===1?'his claim: $1 for every unit sold':'$'+state.bag+' for every unit sold'):`if he keeps ${state.margin}% of the sales value`, state.mode==='bag'&&nd>1?`≈ ${fmtM(net/nd)} a day`:'', P&&deltaHtml(net,netOf(P.grossAll,P.units))), 'net'],
+    [`Estimated gross sales <i class="info" data-tip="An estimate, not a figure from the business — estimated units sold (inferred from daily stock falls; see Units sold) × the price each one sold at.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/nd)} a day`:'', P&&deltaHtml(gross,P.grossAll))],
+    ['Profit '+netLabel(), fmtM(net), j(state.mode==='bag'?(state.bag===1?'his claim: $1 for every unit sold':'$'+state.bag+' for every unit sold'):`if he keeps ${state.margin}% of gross sales`, state.mode==='bag'&&nd>1?`≈ ${fmtM(net/nd)} a day`:'', P&&deltaHtml(net,netOf(P.grossAll,P.units))), 'net'],
     ['Stock delivered in', fmtU(A.restU), j('units', P&&deltaHtml(A.restU,P.restU), A.retU?`${fmtU(A.retU)} that left and came back not counted`:'')],
     ['Units in stock now', oh, A.ohDelta?`<b>${A.ohDelta>0?'▲':'▼'} ${fmtU(Math.abs(A.ohDelta))}</b> over the period`:''],
-    [`Stock value <i class="info" data-tip="Units in stock now × a price for each listing. Usual: its most common in-stock price — what the inventory would be worth at the normal shelf price. Current: the latest price seen on the listing while in stock, so discounts running now are counted. Neither is what it has sold for. On-hand stock only; it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(valNow?A.onHandValNow:A.onHandVal), valTabs+valNote],
+    [`Stock at his asking price <i class="info" data-tip="Units in stock now × the price he asks for each listing — a total at his own prices, not what the stock cost him, is worth, or has sold for. Usual: the listing's most common in-stock price. Current: the latest price seen on it while in stock, so discounts running now are counted. On-hand stock only; it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(valNow?A.onHandValNow:A.onHandVal), valTabs+valNote],
     [`Current est. storage / mo <i class="info" data-tip="Rough Amazon FBA storage cost: units on hand × each listing's size in cubic feet × Amazon's published monthly rate (standard-size $0.78/cu ft Jan–Sep, $2.40 Oct–Dec). Cubic feet come from the listings' stated package dimensions — the K-cup box, 12 oz and 5 lb bags measured, the 24-pack and 7 oz estimated. Base rate only: the utilization and aged-inventory surcharges are extra, so treat it as a floor. It is a monthly figure for the stock on hand right now — it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(storeCost), j('Amazon FBA · '+(state.store==='peak'?'Oct–Dec peak':'Jan–Sep')+' rate', `${fmtU(A.onHandCuft)} cu ft × $${storeRate.toFixed(2)}/cu ft`)],
     ['Listings in stock', String(A.inStock), j(`of ${A.inStock+A.oos+A.unknown}`, `${A.oos} out of stock`, A.unknown?`${A.unknown} never read`:'')],
   ];
@@ -811,7 +811,7 @@ function renderDetail(c,A){
   const s=r.s, days=A.days, cap=capOf(s);
   el.hidden=false;
   el.innerHTML=`<div class="detail-head"><div><div class="panel-title">${esc(s.name)}${s.variant?' · '+esc(s.variant):''}</div>
-      <div class="detail-stats">${esc(s.family)}${s.size?' · '+esc(s.size):''} · usual price <b>${fmtP(s.price)}</b> · period: sold <b>${fmtU(r.sold)}</b>${r.bulk&&!state.bulk?`, left in one go <b>${fmtU(r.bulk)}</b>`:''}, added <b>${fmtU(r.rest)}</b> · sales value <b>${fmtM(r.gross)}</b>, profit ${netLabel()} <b>${fmtM(netOf(r.gross,r.sold))}</b> · <a href="${esc(s.url)}" target="_blank" rel="noopener">listing ↗</a></div></div>
+      <div class="detail-stats">${esc(s.family)}${s.size?' · '+esc(s.size):''} · usual price <b>${fmtP(s.price)}</b> · period: sold <b>${fmtU(r.sold)}</b>${r.bulk&&!state.bulk?`, left in one go <b>${fmtU(r.bulk)}</b>`:''}, added <b>${fmtU(r.rest)}</b> · gross sales <b>${fmtM(r.gross)}</b>, profit ${netLabel()} <b>${fmtM(netOf(r.gross,r.sold))}</b> · <a href="${esc(s.url)}" target="_blank" rel="noopener">listing ↗</a></div></div>
       <button type="button" class="detail-close" id="detailClose">Close</button></div>
     <div class="two"><div><div class="panel-sub">Stock on hand</div>${lineChart(days,s.stock.slice(A.i0,A.i1+1),{color:'var(--brand)',label:'Stock',cap})}</div>
       <div><div class="panel-sub">Price as read</div>${lineChart(days,s.prices.slice(A.i0,A.i1+1),{color:'var(--accent-2)',label:'Price',money:true})}</div></div>`;
