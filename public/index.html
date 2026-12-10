@@ -703,6 +703,13 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
     border-radius: 2px;
     background: var(--accent);}
 .chart-vcc-break {stroke: var(--accent-2); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.7;}
+/* Caption on the rule, same hue, haloed like the point labels so it stays
+   legible over gridlines. Sits in the top padding, outside the plot. */
+.chart-vcc-label {fill: var(--accent-2); font-size: 10px; font-family: inherit; font-weight: 700; letter-spacing: 0.01em;
+  paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round;}
+/* The SVG scales to the card, so on a phone 10 user units is about 5px. The
+   caption is the one label that has to stay readable there. */
+@media(max-width:680px){.chart-vcc-label{font-size:16px}}
 /* Range whisker on an engaged month: same hue as the line it belongs to, lighter. */
 .chart-range line {stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; opacity: 0.6;}
 .trend-legend-swatch.range {width: 9px; height: 13px; background: none; border-radius: 0; opacity: 0.6;
@@ -5294,14 +5301,25 @@ function vccNote(kind, hasRule){
 // since Mar 2025, so the change never touched them (the trend chart skips it).
 const VCC_BREAK_MONTH = '2026-08';
 function vccHasBreak(chartData){ return chartData.some(m => m.key === VCC_BREAK_MONTH); }
+// The dashed rule at the counting-change month, captioned so the line says
+// what it is without a trip to the notice above. The caption sits in the top
+// padding beside the rule and swaps sides when the rule is in the right part
+// of the window, so it never runs off the edge on long ranges. The <title>
+// gives the one-line explanation on hover.
 function vccBreakRule(chartData, xFor, P, innerH){
   const i = chartData.findIndex(m => m.key === VCC_BREAK_MONTH);
   if (i < 0) return '';
   const x = xFor(i);
-  return `<line class="chart-vcc-break" x1="${x}" y1="${P.top}" x2="${x}" y2="${P.top + innerH}" />`;
+  const x0 = xFor(0), x1 = xFor(chartData.length - 1);
+  const flip = x > x0 + (x1 - x0) * 0.6;
+  return `<g class="chart-vcc-mark"><title>${VCC_BREAK_TITLE}</title>
+    <line class="chart-vcc-break" x1="${x}" y1="${P.top}" x2="${x}" y2="${P.top + innerH}" />
+    <text class="chart-vcc-label" x="${flip ? x - 5 : x + 5}" y="${P.top - 6}" text-anchor="${flip ? 'end' : 'start'}">YouTube counting change</text>
+  </g>`;
 }
+const VCC_BREAK_TITLE = 'From 27 Aug 2026 YouTube counts a view from the first frame rather than after about 30 seconds, so months either side of this line are not directly comparable.';
 const VCC_BREAK_LEGEND =
-  '<span class="trend-legend-item"><span class="trend-legend-swatch vcc-break"></span> Counting change (27 Aug 2026)</span>';
+  '<span class="trend-legend-item"><span class="trend-legend-swatch vcc-break"></span> YouTube counting change (27 Aug 2026)</span>';
 
 function anMonthKey(iso){ return ctMonth(iso); }   // Central-time month, matching the report cards + charts
 // Build the monthlyData[] array the old charts/video code expects, for a
@@ -6227,6 +6245,7 @@ function renderTrendChart(yoy) {
     ${effectiveYoy ? '<span class="trend-legend-item"><span class="trend-legend-swatch prev"></span> Previous year</span>' : ''}
     ${showDuration ? '<span class="trend-legend-item"><span class="trend-legend-swatch duration"></span> Average length</span>' : ''}
     ${showUploads ? '<span class="trend-legend-item"><span class="trend-legend-swatch uploads"></span> ' + (upMode === 'short' ? 'Shorts posted' : 'Uploads') + '</span>' : ''}
+    ${(vccHasBreak(chartData) && !(viewMode === 'short' && !includeShorts)) ? VCC_BREAK_LEGEND : ''}
   `;
 
   // Layout — taller to accommodate annotation, more left padding for Y labels.
@@ -7439,6 +7458,7 @@ function renderMedianViewsChart(chartData, inProgressMonth, spec) {
   legend.innerHTML = `
     <span class="trend-legend-item"><span class="trend-legend-swatch"></span> ${spec.legend}</span>
     ${showPrevYear ? '<span class="trend-legend-item"><span class="trend-legend-swatch prev"></span> Previous year</span>' : ''}
+    ${(spec.breakRule && vccHasBreak(chartData)) ? VCC_BREAK_LEGEND : ''}
   `;
 
   const W = 720, H = 280;
@@ -7639,6 +7659,7 @@ function renderViewsLikesChart(chartData, inProgressMonth) {
   legend.innerHTML = `
     <span class="trend-legend-item"><span class="trend-legend-swatch"></span> Long-form views (left axis)</span>
     <span class="trend-legend-item"><span class="trend-legend-swatch likerate"></span> Like rate (right axis, %)</span>
+    ${vccHasBreak(chartData) ? VCC_BREAK_LEGEND : ''}
   `;
 
   // Layout — both axes need label space, so increase the right padding to
@@ -8291,6 +8312,7 @@ function renderEngagementVarianceChart(chartData, inProgressMonth) {
             aria-label="About top-tier engagement"
             data-popover="${escapeHtml(popoverText)}">ⓘ</span>
     </span>
+    ${vccHasBreak(chartData) ? VCC_BREAK_LEGEND : ''}
   `;
 
   // Compute per-month {qualifying count, above-p90 count, pct}
