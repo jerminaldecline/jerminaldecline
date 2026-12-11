@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T19:59:02.138Z",
+  "lastUpdated": "2026-12-11T21:12:01.236Z",
   "trackers": [
     {
       "channelHandle": "@TheQuartering",
@@ -19,12 +19,54 @@
         "clearance sale"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.3684,
-        "baselineSaturation": 0.122,
-        "spikeRatio": 3.02,
-        "recentVideoCount": 7,
-        "baselineVideoCount": 20,
-        "detectedAt": "2026-12-10T19:59:02.138Z"
+        "recentSaturation": 0.4,
+        "baselineSaturation": 0.1265,
+        "spikeRatio": 3.16,
+        "recentVideoCount": 8,
+        "baselineVideoCount": 21,
+        "detectedAt": "2026-12-11T21:12:01.236Z"
+      }
+    },
+    {
+      "channelHandle": "@JeremyHambly",
+      "termId": "holiday",
+      "keywords": [
+        "holiday",
+        "clearance",
+        "sale",
+        "savings",
+        "plus",
+        "your",
+        "christmas",
+        "gift",
+        "mystery",
+        "coffee's holiday",
+        "holiday clearance",
+        "clearance sale"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.3846,
+        "baselineSaturation": 0.1667,
+        "spikeRatio": 2.31,
+        "recentVideoCount": 5,
+        "baselineVideoCount": 18,
+        "detectedAt": "2026-12-11T21:12:01.236Z"
+      }
+    },
+    {
+      "channelHandle": "@JeremyHambly",
+      "termId": "unleashed",
+      "keywords": [
+        "unleashed",
+        "erupts"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.3077,
+        "baselineSaturation": 0.0676,
+        "spikeRatio": 4.55,
+        "recentVideoCount": 4,
+        "baselineVideoCount": 7,
+        "detectedAt": "2026-12-11T21:12:01.236Z"
       }
     }
   ]
