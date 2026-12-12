@@ -1,14 +1,14 @@
 {
  "_note": "Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, so the Overview can compare like with like while a month is still running. prev is recomputed from the snapshot dump nearest to one calendar month before the live reading, with the page's own formulas; yoy has no dump and carries only the publish-date and duration figures. Built by scripts/build-month-to-date.js.",
- "generated": "2026-12-12T01:26:14.994Z",
+ "generated": "2026-12-12T04:05:59.388Z",
  "month": "2026-12",
  "dom": 11,
- "liveAt": "2026-12-12T01:24:42.988Z",
+ "liveAt": "2026-12-12T04:04:39.995Z",
  "prev": {
   "month": "2026-11",
   "asOf": "2026-11-11T01:51:24.276Z",
   "dump": "2026-11-11-AM.json.gz",
-  "offsetHours": 0.5
+  "offsetHours": 2.2
  },
  "yoy": {
   "month": "2025-12",
@@ -52,7 +52,7 @@
     "srevlo": null,
     "srevhi": null,
     "shorts": {
-     "n": 2,
+     "n": 4,
      "v": null,
      "med": null
     }
@@ -94,7 +94,7 @@
     "srevlo": null,
     "srevhi": null,
     "shorts": {
-     "n": 1,
+     "n": 2,
      "v": null,
      "med": null
     }
@@ -136,7 +136,7 @@
     "srevlo": null,
     "srevhi": null,
     "shorts": {
-     "n": 1,
+     "n": 2,
      "v": null,
      "med": null
     }
