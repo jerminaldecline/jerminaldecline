@@ -1,6 +1,26 @@
 {
-  "lastUpdated": "2026-12-11T21:12:01.236Z",
+  "lastUpdated": "2026-12-12T19:56:09.625Z",
   "trackers": [
+    {
+      "channelHandle": "@TheQuartering",
+      "termId": "liang",
+      "keywords": [
+        "liang",
+        "jacky",
+        "jacky liang",
+        "subway",
+        "killing",
+        "attack"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.3636,
+        "baselineSaturation": 0.0207,
+        "spikeRatio": 17.56,
+        "recentVideoCount": 8,
+        "baselineVideoCount": 3,
+        "detectedAt": "2026-12-12T19:56:09.625Z"
+      }
+    },
     {
       "channelHandle": "@TheQuartering",
       "termId": "your",
@@ -19,12 +39,33 @@
         "clearance sale"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.4,
-        "baselineSaturation": 0.1265,
-        "spikeRatio": 3.16,
-        "recentVideoCount": 8,
-        "baselineVideoCount": 21,
-        "detectedAt": "2026-12-11T21:12:01.236Z"
+        "recentSaturation": 0.4091,
+        "baselineSaturation": 0.1331,
+        "spikeRatio": 3.07,
+        "recentVideoCount": 9,
+        "baselineVideoCount": 22,
+        "detectedAt": "2026-12-12T19:56:09.625Z"
+      }
+    },
+    {
+      "channelHandle": "@TheQuartering",
+      "termId": "york",
+      "keywords": [
+        "nyc",
+        "city",
+        "york city",
+        "police",
+        "year old",
+        "old",
+        "york"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.3182,
+        "baselineSaturation": 0.068,
+        "spikeRatio": 4.68,
+        "recentVideoCount": 7,
+        "baselineVideoCount": 11,
+        "detectedAt": "2026-12-12T19:56:09.625Z"
       }
     },
     {
@@ -45,28 +86,28 @@
         "clearance sale"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.3846,
-        "baselineSaturation": 0.1667,
-        "spikeRatio": 2.31,
+        "recentSaturation": 0.3125,
+        "baselineSaturation": 0.1697,
+        "spikeRatio": 1.84,
         "recentVideoCount": 5,
         "baselineVideoCount": 18,
-        "detectedAt": "2026-12-11T21:12:01.236Z"
+        "detectedAt": "2026-12-12T19:56:09.625Z"
       }
     },
     {
       "channelHandle": "@JeremyHambly",
-      "termId": "unleashed",
+      "termId": "erupts",
       "keywords": [
         "unleashed",
         "erupts"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.3077,
-        "baselineSaturation": 0.0676,
-        "spikeRatio": 4.55,
-        "recentVideoCount": 4,
+        "recentSaturation": 0.3125,
+        "baselineSaturation": 0.0688,
+        "spikeRatio": 4.54,
+        "recentVideoCount": 5,
         "baselineVideoCount": 7,
-        "detectedAt": "2026-12-11T21:12:01.236Z"
+        "detectedAt": "2026-12-12T19:56:09.625Z"
       }
     }
   ]
