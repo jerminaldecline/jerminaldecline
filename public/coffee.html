@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coffee Brand Coffee tracker · Jerminal Decline</title>
-<meta name="description" content="Daily stock, prices and estimated sales for Coffee Brand Coffee on Amazon.">
+<meta name="description" content="Stock, prices and estimated sales for Coffee Brand Coffee on Amazon.">
 <link rel="icon" href="logo.png" type="image/png">
 <script>
 // Theme, applied before paint. Same key as the main site so the choice carries over.
@@ -257,9 +257,9 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
   </nav>
 
   <h1>Coffee Brand Coffee</h1>
-  <p class="sub">Stock, prices and estimated sales for Coffee Brand Coffee, tracked daily on Amazon.</p>
+  <p class="sub">Stock, prices and estimated sales for Coffee Brand Coffee, tracked on Amazon every few days.</p>
   <p class="fresh" id="fresh">Loading…</p>
-  <p class="intro">Once a day we record how much stock each listing has. When that number falls, stock has left the listing; when it rises, new stock has arrived. Everything below is built from those daily readings.</p>
+  <p class="intro">Every few days we record how much stock each listing has. When that number falls, stock has left the listing; when it rises, new stock has arrived. Everything below is built from those readings.</p>
 
   <div class="controls" id="controls">
     <div class="ctl"><span class="ctl-label">Period</span>
@@ -291,7 +291,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
         <button type="button" data-store="base" aria-pressed="false">Jan–Sep</button>
         <button type="button" data-store="peak" aria-pressed="false">Oct–Dec</button>
       </div></div>
-    <label class="check"><input type="checkbox" id="bulkChk"> Count big one-day drops as sales <small>(large amounts of one item leaving at once)</small><i class="info" data-tip="Now and then 40 or more units of one item — at least half of what the listing had — disappear between one day's reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the delivery figures.">i</i></label>
+    <label class="check"><input type="checkbox" id="bulkChk"> Count big sudden drops as sales <small>(large amounts of one item leaving at once)</small><i class="info" data-tip="Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the delivery figures.">i</i></label>
   </div>
 
   <div class="kpis" id="kpis"></div>
@@ -299,7 +299,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
   <div class="panel">
     <div class="panel-head">
       <div><div class="panel-title">Units sold and stock movements</div><div class="panel-sub" id="movSub"></div><div class="panel-sub">Click a bar to see which products moved that day.</div></div>
-      <div class="legend"><span><i style="background:var(--brand)"></i>Sold</span><span><i style="background:var(--text-dim)"></i>Delivered in</span><span><i style="background:var(--accent-2)"></i>Left in one go<i class="info" data-tip="Now and then 40 or more units of one item — at least half of what the listing had — disappear between one day's reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the delivery figures.">i</i></span></div>
+      <div class="legend"><span><i style="background:var(--brand)"></i>Sold</span><span><i style="background:var(--text-dim)"></i>Delivered in</span><span><i style="background:var(--accent-2)"></i>Left in one go<i class="info" data-tip="Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the delivery figures.">i</i></span></div>
     </div>
     <div id="movChart"></div>
   </div>
@@ -372,13 +372,13 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
   <div class="panel notes">
     <div class="panel-title" style="color:var(--text)">How to read this</div>
     <ul>
-      <li><b>Stock</b> is how many units a listing has available, recorded once a day.</li>
+      <li><b>Stock</b> is how many units a listing has available, recorded every few days.</li>
       <li><b>Units sold</b> is stock going down a few units at a time between two readings. When 40 or more units — and at least half of a listing — vanish in a single day, that is too big and sudden to read as everyday sales: it may be a single bulk order, or it may be stock moved elsewhere, and the count can't tell which. We show those drops separately in amber as <b>left in one go</b>, and keep them out of sales unless you tick the box.</li>
       <li><b>Stock that leaves and comes back</b> is left out of everything. A count can collapse one day and rebuild over the following weeks — for example when Amazon moves stock between its warehouses. When a listing's stock climbs back within four weeks of a big drop, neither the drop nor the return is counted.</li>
-      <li><b>Gross sales</b> is units sold multiplied by the price each one actually sold for — a clearance that held for a few days counts at the clearance price, while a one-day price blip is ignored. <b>Profit</b> is just that gross sales figure times the margin you pick above, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the gross sales figure is an actual figure from the business.</li>
+      <li><b>Gross sales</b> is units sold multiplied by the price each one actually sold for — a clearance that held for a few days counts at the clearance price, while a one-off price blip is ignored. <b>Profit</b> is just that gross sales figure times the margin you pick above, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the gross sales figure is an actual figure from the business.</li>
       <li><b>vs prior</b> compares the period with the same number of days immediately before it, when enough readings exist.</li>
-      <li><b>Sales and a delivery on the same day net off.</b> Stock is counted once a day, so we see only the day's net change, not the separate movements inside it. If 10 units sell and 20 arrive, the count rises by 10, so we record a delivery of 10 and no sale — the 10 sales are hidden inside the restock. <b>Units sold</b> and <b>stock delivered in</b> are therefore minimums, higher than shown on any day where selling and restocking both happen.</li>
-      <li>Days with no usable reading are skipped, and a fall across a gap is booked on the day the next reading landed. Weekly bars group days by the week starting Monday.</li>
+      <li><b>Sales and a delivery between readings net off.</b> Stock is counted every few days, so we see only the net change from one reading to the next, not the separate movements inside it. If 10 units sell and 20 arrive, the count rises by 10, so we record a delivery of 10 and no sale — the 10 sales are hidden inside the restock. <b>Units sold</b> and <b>stock delivered in</b> are therefore minimums, higher than shown wherever selling and restocking both happen between two readings.</li>
+      <li>Bars appear only on days with a reading, and a fall since the previous reading is booked on the day the next reading landed. Daily rates are spread over calendar days, not readings. Weekly bars group days by the week starting Monday.</li>
       <li>Amazon lists each coffee once per size with the same name. Size is inferred from the usual price (5 lb bags around $85). Amazon often shows a different size's price while the default size is out of stock, so the <b>price log</b> only reports a change once the new price has held for three consecutive in-stock readings.</li>
     </ul>
   </div>
@@ -402,6 +402,9 @@ const fmtD=d=>{const p=d.split('-');return (+p[2])+' '+MONTHS[+p[1]-1]};
 const fmtDY=d=>{const p=d.split('-');return (+p[2])+' '+MONTHS[+p[1]-1]+' '+p[0]};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dayMs=864e5, toT=d=>Date.parse(d+'T00:00:00Z');
+// Calendar days covered by readings i0..i1: a fall booked on i0 happened since the reading
+// before it, so the span starts there. Scans are not daily, so never count readings as days.
+function calDays(days,i0,i1){ const from=i0>0?toT(days[i0-1]):toT(days[i0])-dayMs; return Math.max(1,Math.round((toT(days[i1])-from)/dayMs)); }
 const sum=a=>a.reduce((x,y)=>x+y,0);
 // Net is either a share of gross sales, or his own claim of a dollar a unit.
 const netOf=(gross,units)=>state.mode==='bag'?units*state.bag:gross*state.margin/100;
@@ -657,8 +660,8 @@ function deltaHtml(curV, prevV){
 }
 
 function renderKpis(c,A,P){
-  const nd=A.days.length, units=A.units, gross=A.grossAll, net=netOf(gross,units);
-  const rate=v=> nd>1?`≈ ${fmtU(v/nd)} a day`:'';
+  const nd=A.days.length, cd=calDays(c.days,A.i0,A.i1), units=A.units, gross=A.grossAll, net=netOf(gross,units);
+  const rate=v=> nd>1?`≈ ${fmtU(v/cd)} a day`:'';
   const j=(...xs)=>xs.filter(Boolean).join(' · ');
   const storeRate=STORE_RATE[state.store], storeCost=A.onHandCuft*storeRate;
   const oh=fmtU(A.onHand)+(A.capped?'+':'');
@@ -670,9 +673,9 @@ function renderKpis(c,A,P){
     : valNow ? `${fmtM(gapAbs)} (${gapPct}%) ${gap>0?'less':'more'} than at usual price`
     : `${fmtM(gapAbs)} ${gap>0?'more':'less'} than at current prices`;
   const tiles=[
-    [`Estimated units sold <i class="info" data-tip="An estimate, not confirmed sales. The business doesn't report sales — we read each listing's stock once a day and count a fall as units sold, so it is inferred from net stock movements. A sale and a restock on the same day cancel out, so treat it as a floor. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units), state.bulk?`includes ${fmtU(moved)} that left in one go`:(moved?`another ${fmtU(moved)} left in one go, not counted`:''))],
-    [`Estimated gross sales <i class="info" data-tip="An estimate, not a figure from the business — estimated units sold (inferred from daily stock falls; see Estimated units sold) × the price each one sold at.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/nd)} a day`:'', P&&deltaHtml(gross,P.grossAll))],
-    ['Profit '+netLabel(), fmtM(net), j(state.mode==='bag'?(state.bag===1?'his claim: $1 for every unit sold':'$'+state.bag+' for every unit sold'):`if he keeps ${state.margin}% of gross sales`, state.mode==='bag'&&nd>1?`≈ ${fmtM(net/nd)} a day`:'', P&&deltaHtml(net,netOf(P.grossAll,P.units))), 'net'],
+    [`Estimated units sold <i class="info" data-tip="An estimate, not confirmed sales. The business doesn't report sales — we read each listing's stock every few days and count a fall as units sold, so it is inferred from net stock movements. A sale and a restock between two readings cancel out, so treat it as a floor. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units), state.bulk?`includes ${fmtU(moved)} that left in one go`:(moved?`another ${fmtU(moved)} left in one go, not counted`:''))],
+    [`Estimated gross sales <i class="info" data-tip="An estimate, not a figure from the business — estimated units sold (inferred from falls in stock; see Estimated units sold) × the price each one sold at.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/cd)} a day`:'', P&&deltaHtml(gross,P.grossAll))],
+    ['Profit '+netLabel(), fmtM(net), j(state.mode==='bag'?(state.bag===1?'his claim: $1 for every unit sold':'$'+state.bag+' for every unit sold'):`if he keeps ${state.margin}% of gross sales`, state.mode==='bag'&&nd>1?`≈ ${fmtM(net/cd)} a day`:'', P&&deltaHtml(net,netOf(P.grossAll,P.units))), 'net'],
     ['Stock delivered in', fmtU(A.restU), j('units', P&&deltaHtml(A.restU,P.restU), A.retU?`${fmtU(A.retU)} that left and came back not counted`:'')],
     ['Units in stock now', oh, A.ohDelta?`<b>${A.ohDelta>0?'▲':'▼'} ${fmtU(Math.abs(A.ohDelta))}</b> over the period`:''],
     [`Stock value at his asking price <i class="info" data-tip="Units in stock now × the price he asks for each listing — a total at his own prices, not what the stock cost him, is worth, or has sold for. Usual: the listing's most common in-stock price. Current: the latest price seen on it while in stock, so discounts running now are counted. On-hand stock only; it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(valNow?A.onHandValNow:A.onHandVal), valTabs+valNote],
@@ -709,7 +712,7 @@ function renderDayView(c,A,S){
       <div class="panel-sub">Sold <b>${fmtU(tot.sold)}</b>${anyOut?` · left in one go <b>${fmtU(tot.bulk)}</b>`:''} · delivered in <b>${fmtU(tot.rest)}</b> · value <b>${fmtM(tot.val)}</b> · ${rows.length} listing${rows.length===1?'':'s'}. Click a heading to sort, or a product for its history.</div></div>
       <button type="button" class="detail-close" data-day-close>Close</button></div>
     <div class="tbl-wrap"><table class="daytbl"><thead><tr>${th}</tr></thead><tbody>${rows.map(r=>`<tr class="row" data-id="${esc(r.s.channel+'|'+r.s.id)}"><td class="name"><span class="fam" style="background:${famColor(r.s.family)}"></span>${esc(r.name)}<small>${small(r.s)}</small></td>${cols.slice(1).map(([key])=>`<td>${cell(r,key)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    ${anyRet?'<div class="tfoot">Came back is stock returning to a listing within four weeks of a big one-day drop. It is not counted as a delivery.</div>':''}`;
+    ${anyRet?'<div class="tfoot">Came back is stock returning to a listing within four weeks of a big sudden drop. It is not counted as a delivery.</div>':''}`;
   el.hidden=false;
 }
 
@@ -719,7 +722,7 @@ function renderTop(c,A){
   document.getElementById('share').innerHTML = total ? `<div class="share">${fams.map(f=>`<i style="width:${(A.famSold[f]/total*100).toFixed(2)}%;background:${famColor(f)}" data-tip="${esc(f+': '+fmtU(A.famSold[f])+' units ('+Math.round(A.famSold[f]/total*100)+'%)')}"></i>`).join('')}</div>
     <div class="share-legend">${fams.map(f=>`<span><i class="fam" style="background:${famColor(f)}"></i>${f} <b>${Math.round(A.famSold[f]/total*100)}%</b> · ${fmtU(A.famSold[f])}</span>`).join('')}</div>` : '';
   const list=A.rows.filter(r=>r.sold>0).sort((a,b)=>b.sold-a.sold).slice(0,10), max=list.length?list[0].sold:1;
-  document.getElementById('topSub').textContent = total ? `Share of units sold by type, then the ten best sellers in the period${state.bulk?' (big one-day drops counted as sold)':''}.` : 'No units sold in this period.';
+  document.getElementById('topSub').textContent = total ? `Share of units sold by type, then the ten best sellers in the period${state.bulk?' (big sudden drops counted as sold)':''}.` : 'No units sold in this period.';
   document.getElementById('top').innerHTML=list.map(r=>`<div class="top-row" data-id="${esc(r.s.channel+'|'+r.s.id)}" role="button" tabindex="0">
       <span class="top-name" title="${esc(r.name)}"><i class="fam" style="background:${famColor(r.fam)}"></i>${esc(r.name)}<small>${esc([r.s.variant?null:r.fam, r.size].filter(Boolean).join(' · '))}</small></span>
       <span class="top-bar"><i style="width:${(r.sold/max*100).toFixed(1)}%;background:${famColor(r.fam)}"></i></span>
@@ -732,7 +735,7 @@ function renderTop(c,A){
   const i0=A.i0, i1=A.i1;
   const slow=inStock.map(r=>{ const st=r.s.stock; let f=null;
       for(let i=i0;i<=i1;i++){ if(st[i]!=null){ f=i; break; } }
-      const wks=Math.max((i1-(f==null?i1:f)+1)/7, 1);
+      const wks=Math.max((f==null?7:calDays(c.days,f,i1))/7, 1);
       return {r, pace:r.sold/wks};
     }).sort((a,b)=>a.pace-b.pace).slice(0,10);
   document.getElementById('slowSub').textContent = slow.length?'In-stock listings with the slowest sales pace — units sold over the time each has been listed.':'';
@@ -743,7 +746,10 @@ function renderTop(c,A){
   // Most overstocked: listings NOT being restocked, by weeks of supply at the last 4 weeks' pace.
   // A recent (not lifetime) pace keeps new seasonal stock-ups from looking "overstocked", and we
   // skip any listing whose stock is still climbing — that is a deliberate build, not stuck stock.
-  const n=c.days.length, RW=Math.min(28,n), rwWk=RW/7, OVER_MIN=50;
+  const n=c.days.length, OVER_MIN=50;
+  // last four weeks by the calendar (scans are not daily): readings dated within 28 days of the newest
+  let w0=n-1; while(w0>0 && toT(c.days[n-1])-toT(c.days[w0-1])<28*dayMs) w0--;
+  const RW=n-w0, rwWk=calDays(c.days,w0,n-1)/7;
   const over=[];
   for(const r of inStock){
     if(r.stock<OVER_MIN) continue;
@@ -900,9 +906,9 @@ function render(){
   const win=windowFor(c), A=aggregate(c,win), pw=prevWindow(c,win[0]), P=pw?aggregate(c,pw):null, S=series(A);
   const eff=effGroup(A); document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===eff));
   renderKpis(c,A,P);
-  document.getElementById('movSub').textContent=periodLabel(A,S)+'. Both lanes share one scale, so a taller bar always means more units. Top: everyday sales, a few units at a time. Bottom: deliveries that arrived (grey) and any large one-day drops (amber) — amounts big enough that they might be bulk orders or stock being moved rather than ordinary sales.'+(A.retU?` ${fmtU(A.retU)} units that left and came back within four weeks are left out of both.`:'');
+  document.getElementById('movSub').textContent=periodLabel(A,S)+'. Both lanes share one scale, so a taller bar always means more units. Top: everyday sales, a few units at a time. Bottom: deliveries that arrived (grey) and any large sudden drops (amber) — amounts big enough that they might be bulk orders or stock being moved rather than ordinary sales.'+(A.retU?` ${fmtU(A.retU)} units that left and came back within four weeks are left out of both.`:'');
   document.getElementById('movChart').innerHTML=movementsChart(S);
-  document.getElementById('revSub').textContent=`Units sold × the price each one sold for. The solid part is the profit ${netLabel()}${state.mode==='bag'&&state.bag===1?', which is what he says he makes':''}${state.bulk?'; big one-day drops are counted as sold':''}${S.weekly?' · by week':''}.`;
+  document.getElementById('revSub').textContent=`Units sold × the price each one sold for. The solid part is the profit ${netLabel()}${state.mode==='bag'&&state.bag===1?', which is what he says he makes':''}${state.bulk?'; big sudden drops are counted as sold':''}${S.weekly?' · by week':''}.`;
   document.getElementById('revNetLeg').textContent='Profit '+netLabel();
   document.getElementById('revChart').innerHTML=revenueChart(S);
   renderDayView(c,A,S);
