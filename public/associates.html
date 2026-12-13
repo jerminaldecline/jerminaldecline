@@ -126,6 +126,7 @@ select{font:inherit;font-size:0.85rem;font-weight:700;color:var(--text);backgrou
 .chart .lane{font-size:12px;font-weight:800;letter-spacing:0.06em;fill:var(--label)}
 .chart .val{font-size:11.5px;font-weight:700;fill:var(--text)}
 .chart .val.now{fill:var(--now)}
+.chart .val.tag{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 .chart .grid{stroke:var(--grid);stroke-width:1;stroke-dasharray:4 4}
 .chart .rule{stroke:var(--accent-2);stroke-width:1.6;stroke-dasharray:5 5;opacity:0.85}
 .chart .rule-label{font-size:12px;font-weight:800;fill:var(--accent-2)}
@@ -195,6 +196,7 @@ const PEOPLE = [
   { slug: 'chrissie-mayr',      name: 'Chrissie Mayr',      handles: ['@ChrissieMayr'] },
   { slug: 'paramount-tactical', name: 'Paramount Tactical', handles: ['@paramounttactical'] },
   { slug: 'hannah-claire-b',    name: 'Hannah Claire B',    handles: ['@hannahclaireb'] },
+  { slug: 'styx',               name: 'Styxhexenhammer666', handles: ['@Styxhexenhammer666'] },
 ];
 const FORMATS = [
   { k: 'long',  name: 'Long-form',    plural: 'long-form uploads', c: 'var(--f-long)',  rule: true },
@@ -218,7 +220,7 @@ const ymLabel = (ym, withYear) => MON[+ym.slice(5,7)-1] + (withYear ? " '" + ym.
 const ymLong = ym => MON[+ym.slice(5,7)-1] + ' ' + ym.slice(0,4);
 const stepYM = (ym, n) => { let y = +ym.slice(0,4), m = +ym.slice(5,7) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + String(m+1).padStart(2,'0'); };
 const kindOf = v => v.isLive ? 'live' : (v.isShort ? 'short' : 'long');
-const daysAgo = iso => Math.max(0, Math.floor((NOW - new Date(iso)) / 864e5));
+const daysAgo = iso => Math.max(0, Math.round((Date.parse(NOW.toISOString().slice(0, 10)) - Date.parse(String(iso).slice(0, 10))) / 864e5));
 const agoText = d => d === 0 ? 'today' : d === 1 ? 'yesterday' : d < 60 ? d + ' days ago' : Math.round(d / 30.4) + ' months ago';
 const dateText = iso => { const d = new Date(iso); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
 
@@ -302,7 +304,7 @@ function chartSVG(months, d, color, rule) {
   const nice = max => { if (max <= 0) return [1, [0]]; const raw = max / 3.2, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => s >= raw); const top = Math.ceil(max * 1.12 / st) * st; const ticks = []; for (let t = 0; t <= top + 1e-9; t += st) ticks.push(t); return [top, ticks]; };
   const [vTop, vTicks] = nice(Math.max(...d.views)), [cTop, cTicksRaw] = nice(Math.max(...d.counts)); const cTicks = cTicksRaw.filter(t => Number.isInteger(t));
   const y1 = v => T + H1 - (v / vTop) * H1, y2 = v => T + H1 + G + H2 - (v / cTop) * H2;
-  const nowIdx = N - 1, showVals = N <= (mob ? 12 : 26), showCounts = N <= (mob ? 13 : 40), every = Math.ceil(N / (mob ? 6 : 14));
+  const nowIdx = N - 1, showVals = N <= (mob ? 12 : 26), showCounts = N <= (mob ? 13 : 40), every = Math.ceil(N / (mob ? 6 : 14)), yearAxis = N > 36, yStep = Math.max(1, Math.ceil(N / 12 / (mob ? 4 : 10)));
   let s = `<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img">`;
   s += `<text class="lane" x="${L}" y="${T - 12}">VIEWS</text><text class="lane" x="${L}" y="${T + H1 + G - 12}">UPLOADS</text>`;
   for (const t of vTicks) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y1(t)}" y2="${y1(t)}"/><text class="tick" x="${L - 8}" y="${y1(t) + 4}" text-anchor="end">${t ? compact(t) : 0}</text>`;
@@ -317,14 +319,15 @@ function chartSVG(months, d, color, rule) {
     if (d.views[i] > 0) { s += `<rect x="${cx(i) - bw / 2}" y="${y1(d.views[i])}" width="${bw}" height="${T + H1 - y1(d.views[i])}" rx="${Math.min(4, bw / 3)}" fill="${color}" opacity="${op}"/>`; if (showVals) s += `<text class="val${now}" x="${cx(i)}" y="${y1(d.views[i]) - 6}" text-anchor="middle">${compact(d.views[i])}</text>`; }
     if (d.counts[i] > 0) { s += `<rect x="${cx(i) - bw / 2}" y="${y2(d.counts[i])}" width="${bw}" height="${T + H1 + G + H2 - y2(d.counts[i])}" rx="${Math.min(3, bw / 3)}" fill="${color}" opacity="${op * 0.75}"/>`; if (showCounts) s += `<text class="val${now}" x="${cx(i)}" y="${y2(d.counts[i]) - 5}" text-anchor="middle">${d.counts[i]}</text>`; }
     const yr = months[i].slice(5) === '01' || i === 0;
-    if (i % every === 0 || yr && every === 1) s += `<text class="tick" x="${cx(i)}" y="${Hh - B + 18}" text-anchor="middle">${ymLabel(months[i], false)}</text>${yr ? `<text class="tick" x="${cx(i)}" y="${Hh - B + 33}" text-anchor="middle">'${months[i].slice(2, 4)}</text>` : ''}`;
+    if (yearAxis) { if (months[i].slice(5) === '01' && +months[i].slice(0, 4) % yStep === 0) s += `<text class="tick" x="${cx(i)}" y="${Hh - B + 18}" text-anchor="middle">${months[i].slice(0, 4)}</text>`; }
+    else if (i % every === 0 || yr && every === 1) s += `<text class="tick" x="${cx(i)}" y="${Hh - B + 18}" text-anchor="middle">${ymLabel(months[i], false)}</text>${yr ? `<text class="tick" x="${cx(i)}" y="${Hh - B + 33}" text-anchor="middle">'${months[i].slice(2, 4)}</text>` : ''}`;
     const tipTxt = d.counts[i] ? `${ymLong(months[i])}${i === nowIdx ? ' (to ' + dateText(DATA._generated).replace(/ \d{4}$/, '') + ')' : ''}\n${fmt(d.counts[i])} upload${d.counts[i] === 1 ? '' : 's'} · ${fmt(d.views[i])} views\nMedian ${fmt(d.medians[i])} views per upload` : `${ymLong(months[i])}\nNothing posted in this format`;
     s += `<rect class="hit" x="${L + band * i}" y="${T}" width="${band}" height="${H1 + G + H2}" data-tip="${esc(tipTxt)}"/>`;
   }
   // In-progress month: tag it "to 13 Dec" above its value label, or on the baseline if empty.
   const g = new Date(DATA._generated), tag = 'to ' + g.getUTCDate() + ' ' + MON[g.getUTCMonth()];
   const tagY = d.views[nowIdx] > 0 ? y1(d.views[nowIdx]) - (showVals ? 22 : 6) : T + H1 - 6;
-  s += `<text class="val now" x="${cx(nowIdx) + band * 0.45}" y="${Math.max(T + 12, tagY)}" text-anchor="end" style="font-weight:600">${tag}</text>`;
+  s += `<text class="val now tag" x="${cx(nowIdx) + band * 0.45}" y="${Math.max(T + 12, tagY)}" text-anchor="end" style="font-weight:600">${tag}</text>`;
   return s + '</svg>';
 }
 function renderPerson(person, st) {
