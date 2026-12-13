@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T19:56:09.625Z",
+  "lastUpdated": "2026-12-13T19:20:57.095Z",
   "trackers": [
     {
       "channelHandle": "@TheQuartering",
@@ -14,11 +14,11 @@
       ],
       "detectorMeta": {
         "recentSaturation": 0.3636,
-        "baselineSaturation": 0.0207,
-        "spikeRatio": 17.56,
+        "baselineSaturation": 0.0212,
+        "spikeRatio": 17.14,
         "recentVideoCount": 8,
         "baselineVideoCount": 3,
-        "detectedAt": "2026-12-12T19:56:09.625Z"
+        "detectedAt": "2026-12-13T19:20:57.095Z"
       }
     },
     {
@@ -40,11 +40,11 @@
       ],
       "detectorMeta": {
         "recentSaturation": 0.4091,
-        "baselineSaturation": 0.1331,
-        "spikeRatio": 3.07,
+        "baselineSaturation": 0.1303,
+        "spikeRatio": 3.14,
         "recentVideoCount": 9,
-        "baselineVideoCount": 22,
-        "detectedAt": "2026-12-12T19:56:09.625Z"
+        "baselineVideoCount": 21,
+        "detectedAt": "2026-12-13T19:20:57.095Z"
       }
     },
     {
@@ -61,53 +61,11 @@
       ],
       "detectorMeta": {
         "recentSaturation": 0.3182,
-        "baselineSaturation": 0.068,
-        "spikeRatio": 4.68,
+        "baselineSaturation": 0.0697,
+        "spikeRatio": 4.57,
         "recentVideoCount": 7,
         "baselineVideoCount": 11,
-        "detectedAt": "2026-12-12T19:56:09.625Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "holiday",
-      "keywords": [
-        "holiday",
-        "clearance",
-        "sale",
-        "savings",
-        "plus",
-        "your",
-        "christmas",
-        "gift",
-        "mystery",
-        "coffee's holiday",
-        "holiday clearance",
-        "clearance sale"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3125,
-        "baselineSaturation": 0.1697,
-        "spikeRatio": 1.84,
-        "recentVideoCount": 5,
-        "baselineVideoCount": 18,
-        "detectedAt": "2026-12-12T19:56:09.625Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "erupts",
-      "keywords": [
-        "unleashed",
-        "erupts"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3125,
-        "baselineSaturation": 0.0688,
-        "spikeRatio": 4.54,
-        "recentVideoCount": 5,
-        "baselineVideoCount": 7,
-        "detectedAt": "2026-12-12T19:56:09.625Z"
+        "detectedAt": "2026-12-13T19:20:57.095Z"
       }
     }
   ]
