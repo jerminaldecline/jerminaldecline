@@ -181,6 +181,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,
    page carries the same bar with Coffee selected and the other three linking back. */
 a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
 @media(max-width:680px){.ds-tabs{gap:0.2rem}.ds-tab{font-size:0.9rem;padding:0.55rem 0.7rem}}
+/* Five tabs on a phone (preview hosts only, while Associates is staging-only):
+   shorter 'Charts' label and tighter tabs so the bar fits 360px. */
+#associatesTab[hidden]{display:none}  /* a.ds-tab's display:inline-block would otherwise beat the hidden attribute */
+@media(max-width:560px){.ds-tabs.has-assoc .tab-x{display:none}}
+@media(max-width:430px){.ds-tabs.has-assoc{gap:0.15rem}.ds-tabs.has-assoc .ds-tab{font-size:0.82rem;padding:0.5rem 0.5rem}}
 .ds-tabpanel[hidden]{display:none}
 .tab-placeholder{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:3rem 2rem;text-align:center}
 .tab-placeholder h3{margin:0 0 0.75rem;font-size:1.2rem;font-weight:800;color:var(--text)}
@@ -2853,9 +2858,15 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
   <div class="tabbar-row">
   <nav class="ds-tabs" role="tablist" aria-label="Sections" id="dsTabs">
     <button class="ds-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-    <button class="ds-tab" role="tab" data-tab="analysis" aria-selected="false">Charts &amp; Analysis</button>
+    <button class="ds-tab" role="tab" data-tab="analysis" aria-selected="false">Charts<span class="tab-x"> &amp; Analysis</span></button>
     <button class="ds-tab" role="tab" data-tab="videos" aria-selected="false">Videos</button>
     <a class="ds-tab" role="tab" href="/coffee" title="Coffee Brand Coffee: stock, prices and estimated sales on Amazon, tracked daily">Coffee</a>
+    <!-- Associates: PREVIEW ONLY. Hidden on jerminaldecline.com so a promote can't
+         ship a link to a page that only exists on staging (associates.html is not
+         copied by promote-to-live.sh). To launch: put associates.html + the extended
+         fetcher on main, then delete the hidden attribute and this script. -->
+    <a class="ds-tab" role="tab" href="/associates" id="associatesTab" hidden title="Channels in Jeremy's orbit: uploads and views by month">Associates</a>
+    <script>(function(){var h=location.hostname;if(h!=='jerminaldecline.com'&&h!=='www.jerminaldecline.com'){var t=document.getElementById('associatesTab');if(t){t.hidden=false;t.parentNode.classList.add('has-assoc');}}})();</script>
   </nav>
   <div class="sticky-controls" id="stickyControls">
     <div class="bar-controls" data-for="overview" id="ovBarControls">

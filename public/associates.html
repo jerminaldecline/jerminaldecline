@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associates · Jerminal Decline</title>
+<meta name="description" content="Channels in Jeremy Hambly's orbit: uploads and views by month, checked at overview depth.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png" type="image/png">
+<script>
+// Theme, applied before paint. Same key as the main site so the choice carries over.
+(function(){ var k='jd-theme', c=null; try{ c=localStorage.getItem(k); }catch(e){}
+  if (c==='light'||c==='dark') document.documentElement.setAttribute('data-theme', c); })();
+</script>
+<style>
+:root{ color-scheme:light dark;
+  --brand:#6aa3ff;--bg:#0d1220;--surface:#161c2e;--surface-2:#1d2538;--border:#29314a;
+  --text:#ede8d8;--text-muted:#9aa0b3;--text-dim:#6c728a;--accent:var(--brand);--accent-fill:#2a5cbf;
+  --up:#4dd0a0;--down:#ff6b66;--label:#b9c0d0;--subtext:#8b93a8;
+  --accent-2:#e0a458;--accent-2-bg:rgba(224,164,88,0.14);--accent-2-text:#e0a458;
+  --f-long:#6aa3ff;--f-live:#4fd1b5;--f-short:#c9a6ff;--now:#dc3232;
+  --grid:rgba(255,255,255,0.07);--tip-bg:#0b0f1a }
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]):not([data-theme="light"]){
+  --brand:#1b4d9f;--bg:#f6f3ec;--surface:#ffffff;--surface-2:#efebe1;--border:#e3ddd0;--accent-fill:#1b4d9f;
+  --text:#1c1a14;--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
+  --up:#1d9e75;--down:#b8302b;--label:#534e44;--subtext:#736d5f;
+  --accent-2:#b07818;--accent-2-bg:rgba(176,120,24,0.12);--accent-2-text:#8a5c0e;
+  --f-long:#1b4d9f;--f-live:#0f8f7a;--f-short:#7c3aed;--now:#b8302b;
+  --grid:rgba(0,0,0,0.07);--tip-bg:#1c1a14 } }
+:root[data-theme="light"]{ color-scheme:light;
+  --brand:#1b4d9f;--bg:#f6f3ec;--surface:#ffffff;--surface-2:#efebe1;--border:#e3ddd0;--accent-fill:#1b4d9f;
+  --text:#1c1a14;--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
+  --up:#1d9e75;--down:#b8302b;--label:#534e44;--subtext:#736d5f;
+  --accent-2:#b07818;--accent-2-bg:rgba(176,120,24,0.12);--accent-2-text:#8a5c0e;
+  --f-long:#1b4d9f;--f-live:#0f8f7a;--f-short:#7c3aed;--now:#b8302b;
+  --grid:rgba(0,0,0,0.07);--tip-bg:#1c1a14 }
+:root[data-theme="dark"]{ color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:28px;line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto}
+a{color:var(--accent)}
+.util-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.9rem;flex-wrap:wrap}
+.util-brand{display:flex;align-items:center;gap:0.6rem;text-decoration:none;color:inherit}
+.brand-logo{width:34px;height:34px;flex:0 0 34px;border-radius:8px;object-fit:cover}
+.util-brand-name{font-size:1.02rem;font-weight:800;letter-spacing:-0.01em;line-height:1.15}
+.util-brand-tagline{font-size:0.78rem;font-weight:600;color:var(--subtext);line-height:1.2;margin-top:0.05rem}
+.util-cluster{display:flex;align-items:center;gap:0.5rem;margin-left:auto}
+.theme-seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:0.15rem;gap:0.1rem}
+.theme-seg-btn{display:inline-flex;align-items:center;gap:0.32rem;appearance:none;background:transparent;border:none;color:var(--subtext);font-family:inherit;font-size:0.74rem;font-weight:700;padding:0.3rem 0.55rem;border-radius:6px;cursor:pointer}
+.theme-seg-btn.active{background:var(--accent-fill);color:#fff}
+.theme-seg-btn:hover{color:var(--text)}
+.theme-seg-btn.active:hover{color:#fff}
+/* Section tabs, copied from the main site so this page reads as one of its tabs. */
+.ds-tabs{display:flex;gap:0.25rem;border-bottom:1px solid var(--border);margin:0 0 1.4rem}
+.ds-tab{appearance:none;display:inline-block;background:var(--surface);border:1px solid var(--border);border-bottom:2px solid transparent;color:var(--subtext);font-family:inherit;font-size:0.98rem;font-weight:700;line-height:normal;padding:0.6rem 1.15rem;cursor:pointer;margin-bottom:-1px;border-radius:9px 9px 0 0;text-decoration:none;transition:background .14s,color .14s}
+.ds-tab:hover{color:var(--text);background:var(--surface-2)}
+.ds-tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(106,163,255,0.28)}
+.ds-tab[aria-selected="true"]{color:var(--accent);background:var(--surface-2);border-bottom-color:var(--accent);border-bottom-width:3px;cursor:default}
+@media (max-width:680px){.ds-tabs{gap:0.2rem}.ds-tab{font-size:0.9rem;padding:0.55rem 0.7rem}}
+@media (max-width:560px){.tab-x{display:none}}
+@media (max-width:430px){.ds-tab{font-size:0.84rem;padding:0.5rem 0.55rem}}
+
+.preview-note{background:var(--accent-2-bg);border:1px solid var(--accent-2);color:var(--accent-2-text);border-radius:10px;padding:0.5rem 0.8rem;font-size:0.82rem;margin:0 0 1.1rem}
+h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;line-height:1.15;text-wrap:balance}
+.sub{color:var(--subtext);margin:0 0 0.2rem;font-size:0.95rem}
+.fresh{font-size:0.78rem;color:var(--text-dim);margin:0 0 1.2rem}
+
+/* Person tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0.9rem;margin-bottom:1.4rem}
+.tile{display:flex;flex-direction:column;gap:0.7rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;color:inherit;text-decoration:none;transition:border-color .14s,transform .08s}
+.tile:hover{border-color:var(--accent)}
+.tile:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(106,163,255,0.28)}
+.tile-head{display:flex;align-items:center;gap:0.75rem}
+.mono{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;background:var(--surface-2);border:1px solid var(--border);color:var(--accent)}
+.tile-name{font-size:1.12rem;font-weight:800;letter-spacing:-0.01em;line-height:1.2}
+.tile-chans{font-size:0.78rem;color:var(--subtext);line-height:1.35}
+.tile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.4rem}
+.ts-num{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.ts-label{font-size:0.66rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--label)}
+.spark{width:100%;height:46px;display:block}
+.tile-foot{display:flex;justify-content:space-between;gap:0.6rem;font-size:0.76rem;color:var(--text-dim)}
+.mix{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--surface-2);gap:2px}
+.mix span{display:block;height:100%}
+
+/* Person page */
+.back{display:inline-block;font-size:0.82rem;font-weight:700;text-decoration:none;color:var(--subtext);padding:0.3rem 0.6rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);margin-bottom:0.9rem}
+.back:hover{color:var(--text)}
+.controls{display:flex;flex-wrap:wrap;gap:0.7rem 1.4rem;align-items:flex-end;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.9rem 1.1rem;margin-bottom:1.2rem}
+.ctl{display:flex;flex-direction:column;gap:0.3rem}
+.ctl-label{font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--label)}
+select{font:inherit;font-size:0.85rem;font-weight:700;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:0.34rem 0.6rem;max-width:100%}
+.seg{display:inline-flex}
+.seg button{appearance:none;white-space:nowrap;background:var(--surface-2);border:1px solid var(--border);color:var(--label);font-family:inherit;font-size:0.8rem;font-weight:700;padding:0.36rem 0.8rem;cursor:pointer;margin-left:-1px;border-radius:0}
+.seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff;position:relative;z-index:1}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]:hover{color:#fff}
+.yt-link{font-size:0.8rem;font-weight:700;padding-bottom:0.35rem}
+
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:0.8rem;margin-bottom:0.8rem}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.95rem 1.1rem;min-width:0}
+.kpi-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--label);margin-bottom:0.35rem}
+.kpi-num{font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi-sub{font-size:0.76rem;color:var(--subtext);margin-top:0.35rem;line-height:1.35;overflow-wrap:anywhere}
+.fmts{display:grid;grid-template-columns:1fr;gap:0.8rem;margin-bottom:1.2rem}
+@media (min-width:760px){.fmts{grid-template-columns:repeat(var(--n,3),1fr)}}
+.fmt{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:14px;padding:0.85rem 1.1rem}
+.fmt-name{font-size:0.8rem;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.45rem}
+.fmt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.45rem 0.8rem}
+.fmt-num{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.fmt-label{font-size:0.66rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--label)}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.2rem}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:0.5rem}
+.panel-title{font-size:1.05rem;font-weight:800;letter-spacing:-0.01em;line-height:1.2}
+.panel-sub{font-size:0.82rem;color:var(--subtext);margin-top:0.2rem;line-height:1.35}
+.legend{display:flex;flex-wrap:wrap;gap:0.3rem 1rem;font-size:0.76rem;color:var(--text-muted);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:0.35rem;vertical-align:-2px}
+.legend .rule-key{display:inline-block;width:16px;height:0;border-top:2px dashed var(--accent-2);margin-right:0.35rem;vertical-align:3px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:inherit;fill:var(--text-muted)}
+.chart .tick{font-size:12px}
+.chart .lane{font-size:12px;font-weight:800;letter-spacing:0.06em;fill:var(--label)}
+.chart .val{font-size:11.5px;font-weight:700;fill:var(--text)}
+.chart .val.now{fill:var(--now)}
+.chart .grid{stroke:var(--grid);stroke-width:1;stroke-dasharray:4 4}
+.chart .rule{stroke:var(--accent-2);stroke-width:1.6;stroke-dasharray:5 5;opacity:0.85}
+.chart .rule-label{font-size:12px;font-weight:800;fill:var(--accent-2)}
+.chart .hit{fill:transparent}
+.chart .hit:hover{fill:var(--grid)}
+@media (max-width:680px){.chart .tick,.chart .lane{font-size:15px}.chart .rule-label{font-size:14px}.chart .val{font-size:13.5px}.panel{padding:0.95rem 0.8rem}}
+
+.top-list{display:flex;flex-direction:column}
+.top-row{display:grid;grid-template-columns:5.6rem 6.4rem 1fr auto;gap:0.3rem 0.8rem;align-items:baseline;padding:0.5rem 0;border-top:1px solid var(--border);font-size:0.86rem}
+.top-row:first-child{border-top:none}
+.top-date{color:var(--text-dim);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:0.05rem 0.45rem;white-space:nowrap}
+.top-title{min-width:0;overflow-wrap:anywhere}
+.top-title a{color:var(--text);text-decoration:none}
+.top-title a:hover{color:var(--accent);text-decoration:underline}
+.top-title small{display:block;color:var(--text-dim);font-size:0.74rem}
+.top-views{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:620px){.top-row{grid-template-columns:auto 1fr auto}.top-row .top-date{grid-column:1}.top-row .pill{grid-column:2;justify-self:start}.top-row .top-title{grid-column:1 / -1}.top-row .top-views{grid-column:3;grid-row:1}}
+
+.notes{font-size:0.84rem;color:var(--text-muted);line-height:1.5}
+.notes ul{margin:0.3rem 0 0;padding-left:1.1rem}
+.notes li{margin:0.25rem 0}
+.notes b{color:var(--text)}
+.empty{color:var(--text-dim);font-size:0.85rem;padding:1.2rem 0;text-align:center}
+#tip{position:fixed;z-index:100;pointer-events:none;background:var(--tip-bg);color:#fff;font-size:0.76rem;line-height:1.35;padding:0.4rem 0.6rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.35);max-width:280px;display:none;white-space:pre-line}
+@media (max-width:560px){body{padding:16px}.kpi-num{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="util-bar">
+    <a class="util-brand" href="/" title="Back to Jerminal Decline">
+      <img class="brand-logo" src="logo.png" alt="" width="34" height="34">
+      <span>
+        <span class="util-brand-name">Jerminal Decline</span>
+        <span class="util-brand-tagline" style="display:block">Associates</span>
+      </span>
+    </a>
+    <div class="util-cluster">
+      <div class="theme-seg" id="themeSeg" role="group" aria-label="Colour theme">
+        <button type="button" class="theme-seg-btn" data-theme-choice="system">System</button>
+        <button type="button" class="theme-seg-btn" data-theme-choice="light">Light</button>
+        <button type="button" class="theme-seg-btn" data-theme-choice="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+  <nav class="ds-tabs" role="tablist" aria-label="Sections">
+    <a class="ds-tab" role="tab" href="/">Overview</a>
+    <a class="ds-tab" role="tab" href="/?tab=analysis">Charts<span class="tab-x"> &amp; Analysis</span></a>
+    <a class="ds-tab" role="tab" href="/?tab=videos">Videos</a>
+    <a class="ds-tab" role="tab" href="/coffee">Coffee</a>
+    <span class="ds-tab" role="tab" aria-selected="true">Associates</span>
+  </nav>
+
+  <div class="preview-note" id="previewNote" hidden>Preview only. This page is not linked from the live site yet.</div>
+  <main id="app"><p class="empty">Loading…</p></main>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+// ---- who is on the page ------------------------------------------------------
+// One entry per person; a person with several channels gets a channel dropdown.
+// Handles must match the ASSOCIATES list in scripts/fetch-associates.js (any case).
+const PEOPLE = [
+  { slug: 'melonie-mac',        name: 'Melonie Mac',        handles: ['@MelonieMac', '@MelonieMacGoBoom', '@BibleTimeWithMelonieMac'] },
+  { slug: 'chrissie-mayr',      name: 'Chrissie Mayr',      handles: ['@ChrissieMayr'] },
+  { slug: 'paramount-tactical', name: 'Paramount Tactical', handles: ['@paramounttactical'] },
+  { slug: 'hannah-claire-b',    name: 'Hannah Claire B',    handles: ['@hannahclaireb'] },
+];
+const FORMATS = [
+  { k: 'long',  name: 'Long-form',    plural: 'long-form uploads', c: 'var(--f-long)',  rule: true },
+  { k: 'live',  name: 'Live streams', plural: 'live streams',      c: 'var(--f-live)',  rule: true },
+  { k: 'short', name: 'Shorts',       plural: 'Shorts',            c: 'var(--f-short)', rule: false },
+];
+const VCC_MONTH = '2026-08';   // YouTube's long-form counting change lands on 27 Aug 2026
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const host = location.hostname;
+if (host !== 'jerminaldecline.com' && host !== 'www.jerminaldecline.com') document.getElementById('previewNote').hidden = false;
+
+let DATA = null, NOW = null, CUR = null;
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('en-GB');
+const compact = v => v >= 1e7 ? (v/1e6).toFixed(0)+'M' : v >= 1e6 ? (v/1e6).toFixed(2).replace(/\.?0+$/,'')+'M' : v >= 1e4 ? (v/1e3).toFixed(0)+'K' : v >= 1e3 ? (v/1e3).toFixed(1).replace(/\.0$/,'')+'K' : String(Math.round(v));
+const median = xs => { if (!xs.length) return 0; const s = xs.slice().sort((a,b)=>a-b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1]+s[m])/2; };
+const ymOf = iso => iso.slice(0, 7);
+const ymLabel = (ym, withYear) => MON[+ym.slice(5,7)-1] + (withYear ? " '" + ym.slice(2,4) : '');
+const ymLong = ym => MON[+ym.slice(5,7)-1] + ' ' + ym.slice(0,4);
+const stepYM = (ym, n) => { let y = +ym.slice(0,4), m = +ym.slice(5,7) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + String(m+1).padStart(2,'0'); };
+const kindOf = v => v.isLive ? 'live' : (v.isShort ? 'short' : 'long');
+const daysAgo = iso => Math.max(0, Math.floor((NOW - new Date(iso)) / 864e5));
+const agoText = d => d === 0 ? 'today' : d === 1 ? 'yesterday' : d < 60 ? d + ' days ago' : Math.round(d / 30.4) + ' months ago';
+const dateText = iso => { const d = new Date(iso); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+
+function channelsFor(person) {
+  const want = person.handles.map(h => h.toLowerCase());
+  return Object.entries(DATA.channels).filter(([, c]) => want.includes((c.handle || '').toLowerCase()))
+    .sort((a, b) => want.indexOf(a[1].handle.toLowerCase()) - want.indexOf(b[1].handle.toLowerCase()))
+    .map(([id, c]) => Object.assign({ id }, c));
+}
+function videosFor(ids) { const set = new Set(ids); return DATA.videos.filter(v => set.has(v.channelId) && !v.unavailable); }
+function monthsFor(per, vids) {
+  const n = per === 'all' ? null : +per;
+  let first = n ? stepYM(CUR, -(n - 1)) : (vids.length ? vids.reduce((m, v) => ymOf(v.publishedAt) < m ? ymOf(v.publishedAt) : m, CUR) : CUR);
+  const out = []; for (let k = first; k <= CUR; k = stepYM(k, 1)) out.push(k); return out;
+}
+function byMonth(vids, months, kind) {
+  const idx = new Map(months.map((m, i) => [m, i]));
+  const views = months.map(() => 0), counts = months.map(() => 0), lists = months.map(() => []);
+  for (const v of vids) { if (kind && kindOf(v) !== kind) continue; const i = idx.get(ymOf(v.publishedAt)); if (i == null) continue; views[i] += v.views || 0; counts[i]++; lists[i].push(v.views || 0); }
+  return { views, counts, medians: lists.map(median) };
+}
+
+// ---- routing: #slug?ch=@handle&per=24 ---------------------------------------
+function readHash() {
+  const h = decodeURIComponent(location.hash.slice(1)); const [slug, q] = h.split('?'); const p = new URLSearchParams(q || '');
+  return { slug: slug || null, ch: p.get('ch') || 'all', per: p.get('per') || '12' };
+}
+function writeHash(s) {
+  const q = []; if (s.ch && s.ch !== 'all') q.push('ch=' + s.ch); if (s.per && s.per !== '12') q.push('per=' + s.per);
+  location.hash = s.slug ? s.slug + (q.length ? '?' + q.join('&') : '') : '';
+}
+
+// ---- landing: one tile per person -------------------------------------------
+function sparkSVG(values) {
+  const W = 300, H = 46, n = values.length, max = Math.max(1, ...values);
+  const x = i => n === 1 ? W / 2 : 2 + i * (W - 4) / (n - 1), y = v => H - 3 - (v / max) * (H - 8);
+  const pts = values.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="${x(0).toFixed(1)},${H} ${pts} ${x(n-1).toFixed(1)},${H}" fill="var(--accent)" opacity="0.14"/>
+    <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function renderGrid() {
+  document.title = 'Associates · Jerminal Decline';
+  const months = monthsFor('12', []);
+  const cards = PEOPLE.map(p => {
+    const chans = channelsFor(p); if (!chans.length) return null;
+    const vids = videosFor(chans.map(c => c.id));
+    const inWin = vids.filter(v => ymOf(v.publishedAt) >= months[0]);
+    const subs = chans.reduce((s, c) => s + (c.subscriberCount || 0), 0);
+    const views = inWin.reduce((s, v) => s + (v.views || 0), 0);
+    const last = vids.reduce((m, v) => v.publishedAt > m ? v.publishedAt : m, '');
+    const mix = FORMATS.map(f => ({ f, v: inWin.filter(v => kindOf(v) === f.k).reduce((s, v) => s + (v.views || 0), 0) })).filter(x => x.v > 0);
+    return { p, chans, subs, views, uploads: inWin.length, last, spark: byMonth(vids, months).views, mix };
+  }).filter(Boolean).sort((a, b) => b.subs - a.subs);
+  app.innerHTML = `
+    <h1>Associates</h1>
+    <p class="sub">Channels in Jeremy Hambly's orbit, checked at overview depth: uploads and views by month, split by format.</p>
+    <p class="fresh">Figures as of ${dateText(DATA._generated)}. Pick a person to see their channels.</p>
+    <div class="legend" style="margin:-0.6rem 0 0.9rem">Bar under each sparkline = share of views by format: ${FORMATS.map(f => `<span><i style="background:${f.c}"></i>${f.name}</span>`).join('')}</div>
+    <div class="tiles">${cards.map(c => `
+      <a class="tile" href="#${c.p.slug}" aria-label="${esc(c.p.name)}">
+        <div class="tile-head"><span class="mono" aria-hidden="true">${esc(c.p.name.split(/\s+/).map(w => w[0]).slice(0, 2).join(''))}</span>
+          <span><span class="tile-name">${esc(c.p.name)}</span><br><span class="tile-chans">${c.chans.length === 1 ? esc(c.chans[0].handle) : c.chans.length + ' channels: ' + c.chans.map(ch => esc(ch.title)).join(', ')}</span></span></div>
+        <div class="tile-stats">
+          <div><div class="ts-num">${compact(c.subs)}</div><div class="ts-label">Subscribers</div></div>
+          <div><div class="ts-num">${compact(c.views)}</div><div class="ts-label">Views, 12 mo</div></div>
+          <div><div class="ts-num">${fmt(c.uploads)}</div><div class="ts-label">Uploads, 12 mo</div></div>
+        </div>
+        ${sparkSVG(c.spark)}
+        <div class="mix" title="Share of the last 12 months' views by format">${c.mix.map(x => `<span style="flex:${x.v};background:${x.f.c}" title="${x.f.name}: ${fmt(x.v)} views"></span>`).join('')}</div>
+        <div class="tile-foot"><span>Views by month, last 12 months</span><span>${c.last ? 'Last upload ' + agoText(daysAgo(c.last)) : 'No uploads'}</span></div>
+      </a>`).join('')}</div>
+    ${notesHTML()}`;
+}
+
+// ---- person page ---------------------------------------------------------------
+function chartSVG(months, d, color, rule) {
+  const mob = window.innerWidth < 680;
+  const N = months.length, W = mob ? 560 : 1000, L = mob ? 50 : 58, R = 14, T = 30, H1 = 200, G = 44, H2 = 104, B = 38, Hh = T + H1 + G + H2 + B;
+  const band = (W - L - R) / N, bw = Math.max(2, band * 0.62), cx = i => L + band * (i + 0.5);
+  const nice = max => { if (max <= 0) return [1, [0]]; const raw = max / 3.2, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => s >= raw); const top = Math.ceil(max * 1.12 / st) * st; const ticks = []; for (let t = 0; t <= top + 1e-9; t += st) ticks.push(t); return [top, ticks]; };
+  const [vTop, vTicks] = nice(Math.max(...d.views)), [cTop, cTicksRaw] = nice(Math.max(...d.counts)); const cTicks = cTicksRaw.filter(t => Number.isInteger(t));
+  const y1 = v => T + H1 - (v / vTop) * H1, y2 = v => T + H1 + G + H2 - (v / cTop) * H2;
+  const nowIdx = N - 1, showVals = N <= (mob ? 12 : 26), showCounts = N <= (mob ? 13 : 40), every = Math.ceil(N / (mob ? 6 : 14));
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img">`;
+  s += `<text class="lane" x="${L}" y="${T - 12}">VIEWS</text><text class="lane" x="${L}" y="${T + H1 + G - 12}">UPLOADS</text>`;
+  for (const t of vTicks) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y1(t)}" y2="${y1(t)}"/><text class="tick" x="${L - 8}" y="${y1(t) + 4}" text-anchor="end">${t ? compact(t) : 0}</text>`;
+  for (const t of cTicks) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y2(t)}" y2="${y2(t)}"/><text class="tick" x="${L - 8}" y="${y2(t) + 4}" text-anchor="end">${t}</text>`;
+  const ri = rule ? months.indexOf(VCC_MONTH) : -1;
+  if (ri >= 0 && ri < N - 1) {
+    const rx = L + band * (ri + 1), flip = ri > N * 0.6;
+    s += `<line class="rule" x1="${rx}" x2="${rx}" y1="${T}" y2="${T + H1 + G + H2}"/><text class="rule-label" x="${flip ? rx - 6 : rx + 6}" y="${T + 13}" text-anchor="${flip ? 'end' : 'start'}">YouTube counting change</text>`;
+  }
+  for (let i = 0; i < N; i++) {
+    const op = i === nowIdx ? 0.55 : 1, now = i === nowIdx ? ' now' : '';
+    if (d.views[i] > 0) { s += `<rect x="${cx(i) - bw / 2}" y="${y1(d.views[i])}" width="${bw}" height="${T + H1 - y1(d.views[i])}" rx="${Math.min(4, bw / 3)}" fill="${color}" opacity="${op}"/>`; if (showVals) s += `<text class="val${now}" x="${cx(i)}" y="${y1(d.views[i]) - 6}" text-anchor="middle">${compact(d.views[i])}</text>`; }
+    if (d.counts[i] > 0) { s += `<rect x="${cx(i) - bw / 2}" y="${y2(d.counts[i])}" width="${bw}" height="${T + H1 + G + H2 - y2(d.counts[i])}" rx="${Math.min(3, bw / 3)}" fill="${color}" opacity="${op * 0.75}"/>`; if (showCounts) s += `<text class="val${now}" x="${cx(i)}" y="${y2(d.counts[i]) - 5}" text-anchor="middle">${d.counts[i]}</text>`; }
+    const yr = months[i].slice(5) === '01' || i === 0;
+    if (i % every === 0 || yr && every === 1) s += `<text class="tick" x="${cx(i)}" y="${Hh - B + 18}" text-anchor="middle">${ymLabel(months[i], false)}</text>${yr ? `<text class="tick" x="${cx(i)}" y="${Hh - B + 33}" text-anchor="middle">'${months[i].slice(2, 4)}</text>` : ''}`;
+    const tipTxt = d.counts[i] ? `${ymLong(months[i])}${i === nowIdx ? ' (to ' + dateText(DATA._generated).replace(/ \d{4}$/, '') + ')' : ''}\n${fmt(d.counts[i])} upload${d.counts[i] === 1 ? '' : 's'} · ${fmt(d.views[i])} views\nMedian ${fmt(d.medians[i])} views per upload` : `${ymLong(months[i])}\nNothing posted in this format`;
+    s += `<rect class="hit" x="${L + band * i}" y="${T}" width="${band}" height="${H1 + G + H2}" data-tip="${esc(tipTxt)}"/>`;
+  }
+  // In-progress month: tag it "to 13 Dec" above its value label, or on the baseline if empty.
+  const g = new Date(DATA._generated), tag = 'to ' + g.getUTCDate() + ' ' + MON[g.getUTCMonth()];
+  const tagY = d.views[nowIdx] > 0 ? y1(d.views[nowIdx]) - (showVals ? 22 : 6) : T + H1 - 6;
+  s += `<text class="val now" x="${cx(nowIdx) + band * 0.45}" y="${Math.max(T + 12, tagY)}" text-anchor="end" style="font-weight:600">${tag}</text>`;
+  return s + '</svg>';
+}
+function renderPerson(person, st) {
+  const chans = channelsFor(person); if (!chans.length) { app.innerHTML = `<a class="back" href="#">← All associates</a><p class="empty">No data for ${esc(person.name)} yet.</p>`; return; }
+  const sel = st.ch !== 'all' ? chans.filter(c => c.handle.toLowerCase() === st.ch.toLowerCase()) : chans;
+  const pick = sel.length ? sel : chans, chKey = sel.length && st.ch !== 'all' ? st.ch : 'all';
+  const all = videosFor(pick.map(c => c.id)), months = monthsFor(st.per, all);
+  const inWin = all.filter(v => ymOf(v.publishedAt) >= months[0]);
+  const subs = pick.reduce((s, c) => s + (c.subscriberCount || 0), 0);
+  const views = inWin.reduce((s, v) => s + (v.views || 0), 0);
+  const last = all.slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
+  const fullMonths = months.length - 1 || 1;
+  const perLabel = st.per === 'all' ? 'since ' + ymLong(months[0]) : 'in the last ' + st.per + ' months';
+  document.title = person.name + ' · Associates · Jerminal Decline';
+  const fmts = FORMATS.map(f => { const vs = inWin.filter(v => kindOf(v) === f.k); return { f, n: vs.length, views: vs.reduce((s, v) => s + (v.views || 0), 0), med: median(vs.map(v => v.views || 0)) }; }).filter(x => x.n > 0);
+  const charted = FORMATS.filter(f => inWin.some(v => kindOf(v) === f.k));
+  const top = inWin.slice().sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 8);
+  const chTitle = id => (DATA.channels[id] || {}).title || '';
+  app.innerHTML = `
+    <a class="back" href="#">← All associates</a>
+    <h1>${esc(person.name)}</h1>
+    <p class="sub">${pick.length === 1 ? esc(pick[0].title) + ' · ' + esc(pick[0].handle) : pick.length + ' channels combined'}</p>
+    <p class="fresh">Figures as of ${dateText(DATA._generated)}.</p>
+    <div class="controls">
+      ${chans.length > 1 ? `<label class="ctl"><span class="ctl-label">Channel</span><select id="chSel"><option value="all"${chKey === 'all' ? ' selected' : ''}>All channels</option>${chans.map(c => `<option value="${esc(c.handle)}"${chKey.toLowerCase() === c.handle.toLowerCase() ? ' selected' : ''}>${esc(c.title)}</option>`).join('')}</select></label>` : ''}
+      <div class="ctl"><span class="ctl-label">Period</span><div class="seg" role="group" aria-label="Period">
+        ${[['12', '12 months'], ['24', '24 months'], ['all', 'All time']].map(([k, l]) => `<button type="button" data-per="${k}" aria-pressed="${st.per === k}">${l}</button>`).join('')}</div></div>
+      ${pick.length === 1 ? `<a class="ctl yt-link" href="${esc(pick[0].url)}" target="_blank" rel="noopener">Open on YouTube ↗</a>` : ''}
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-label">Subscribers</div><div class="kpi-num">${compact(subs)}</div><div class="kpi-sub">${pick.length === 1 ? 'as YouTube rounds it' : 'across ' + pick.length + ' channels, as YouTube rounds them'}</div></div>
+      <div class="kpi"><div class="kpi-label">Views on uploads</div><div class="kpi-num">${compact(views)}</div><div class="kpi-sub">on videos posted ${perLabel}</div></div>
+      <div class="kpi"><div class="kpi-label">Uploads</div><div class="kpi-num">${fmt(inWin.length)}</div><div class="kpi-sub">about ${fmt(inWin.length / months.length)} a month ${perLabel}</div></div>
+      <div class="kpi"><div class="kpi-label">Last upload</div><div class="kpi-num">${last ? agoText(daysAgo(last.publishedAt)).replace(' ago', '') : '–'}</div><div class="kpi-sub">${last ? dateText(last.publishedAt) + (pick.length > 1 ? ' on ' + esc(chTitle(last.channelId)) : '') : ''}</div></div>
+    </div>
+    <div class="fmts" style="--n:${fmts.length || 1}">${fmts.map(x => `
+      <div class="fmt" style="--c:${x.f.c}"><div class="fmt-name">${x.f.name}</div><div class="fmt-grid">
+        <div><div class="fmt-num">${compact(x.views)}</div><div class="fmt-label">Views</div></div>
+        <div><div class="fmt-num">${fmt(x.n)}</div><div class="fmt-label">Uploads</div></div>
+        <div><div class="fmt-num">${compact(x.med)}</div><div class="fmt-label">Median per upload</div></div>
+        <div><div class="fmt-num">${views ? Math.round(100 * x.views / views) : 0}%</div><div class="fmt-label">Share of views</div></div>
+      </div></div>`).join('') || '<p class="empty">Nothing posted in this period.</p>'}</div>
+    ${charted.map(f => `
+      <section class="panel"><div class="panel-head"><div><div class="panel-title">${f.name}: views and uploads by month</div>
+        <div class="panel-sub">Top: lifetime views today on the ${f.plural} posted each month. Bottom: how many were posted. Hover a month for the detail.</div></div>
+        <div class="legend"><span><i style="background:${f.c}"></i>${f.name}</span>${f.rule && months.includes(VCC_MONTH) && months[months.length - 1] !== VCC_MONTH ? '<span><span class="rule-key"></span>YouTube counting change (27 Aug 2026)</span>' : ''}</div></div>
+        ${chartSVG(months, byMonth(inWin, months, f.k), f.c, f.rule)}</section>`).join('')}
+    ${top.length ? `<section class="panel"><div class="panel-head"><div><div class="panel-title">Most-viewed uploads</div><div class="panel-sub">The top ${top.length} videos posted ${perLabel}, all formats.</div></div></div>
+      <div class="top-list">${top.map(v => { const f = FORMATS.find(x => x.k === kindOf(v)); return `<div class="top-row"><span class="top-date">${dateText(v.publishedAt)}</span><span class="pill" style="--c:${f.c}">${f.name}</span><span class="top-title"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a>${pick.length > 1 ? `<small>${esc(chTitle(v.channelId))}</small>` : ''}</span><span class="top-views">${fmt(v.views || 0)}</span></div>`; }).join('')}</div></section>` : ''}
+    ${notesHTML()}`;
+  const cs = document.getElementById('chSel'); if (cs) cs.onchange = () => writeHash({ slug: person.slug, ch: cs.value, per: st.per });
+  app.querySelectorAll('[data-per]').forEach(b => b.onclick = () => writeHash({ slug: person.slug, ch: chKey, per: b.dataset.per }));
+}
+function notesHTML() {
+  return `<section class="panel notes"><div class="panel-title" style="margin-bottom:0.3rem">How these figures work</div><ul>
+    <li><b>Views by upload month.</b> Each month shows the views today on the videos posted that month, not the views the channel earned that month. Recent months are still collecting views.</li>
+    <li><b>Three formats.</b> Shorts are videos of 3 minutes or less. Live streams are the saved broadcasts, kept apart because a two-hour stream and a ten-minute upload behave very differently. Everything else is long-form.</li>
+    <li><b>The dashed line.</b> From 27 Aug 2026 YouTube counts a long-form or stream view from the first frame rather than after about 30 seconds, so months after it read higher. Shorts have counted that way since March 2025.</li>
+    <li><b>What is not here.</b> Members-only, private and deleted videos are invisible to us, so a gap can mean a break or removed videos.</li></ul></section>`;
+}
+
+function route(keepScroll) {
+  const st = readHash(), person = PEOPLE.find(p => p.slug === st.slug);
+  if (person) renderPerson(person, st); else renderGrid();
+  if (keepScroll !== true) window.scrollTo(0, 0);
+}
+
+// ---- tooltip + theme ---------------------------------------------------------
+const tip = document.getElementById('tip');
+const show = e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.getAttribute('data-tip'); tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14; tip.style.left = Math.max(4, x) + 'px'; tip.style.top = Math.max(4, y) + 'px'; };
+document.addEventListener('mousemove', show);
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') show(e); });
+document.addEventListener('scroll', () => { tip.style.display = 'none'; }, { passive: true });
+const KEY = 'jd-theme', root = document.documentElement;
+const stored = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+const apply = ch => { if (ch === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', ch); document.querySelectorAll('.theme-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.themeChoice === ch)); };
+apply(stored() || 'system');
+document.querySelectorAll('.theme-seg-btn').forEach(b => b.onclick = () => { const ch = b.dataset.themeChoice; try { if (ch === 'system') localStorage.removeItem(KEY); else localStorage.setItem(KEY, ch); } catch (e) {} apply(ch); });
+let rt = null; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (DATA) route(true); }, 200); });
+
+fetch('associates.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+  DATA = d; NOW = new Date(d._generated || Date.now()); CUR = NOW.toISOString().slice(0, 7);
+  addEventListener('hashchange', route); route();
+}).catch(e => { app.innerHTML = `<p class="empty">Could not load the associates data (${esc(e.message)}).</p>`; });
+})();
+</script>
+</body>
+</html>

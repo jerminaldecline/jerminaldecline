@@ -60,6 +60,11 @@ a{color:var(--accent)}
 .ds-tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(106,163,255,0.28)}
 .ds-tab[aria-selected="true"]{color:var(--accent);background:var(--surface-2);border-bottom-color:var(--accent);border-bottom-width:3px;cursor:default}
 @media (max-width:680px){.ds-tabs{gap:0.2rem}.ds-tab{font-size:0.9rem;padding:0.55rem 0.7rem}}
+/* Five tabs on a phone (preview hosts only, while Associates is staging-only):
+   shorter 'Charts' label and tighter tabs so the bar fits 360px. */
+#associatesTab[hidden]{display:none}  /* a.ds-tab's display:inline-block would otherwise beat the hidden attribute */
+@media(max-width:560px){.ds-tabs.has-assoc .tab-x{display:none}}
+@media(max-width:430px){.ds-tabs.has-assoc{gap:0.15rem}.ds-tabs.has-assoc .ds-tab{font-size:0.82rem;padding:0.5rem 0.5rem}}
 
 h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;line-height:1.15;text-wrap:balance}
 .sub{color:var(--subtext);margin:0 0 0.2rem;font-size:0.95rem}
@@ -251,9 +256,11 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
   </div>
   <nav class="ds-tabs" role="tablist" aria-label="Sections">
     <a class="ds-tab" role="tab" href="/">Overview</a>
-    <a class="ds-tab" role="tab" href="/?tab=analysis">Charts &amp; Analysis</a>
+    <a class="ds-tab" role="tab" href="/?tab=analysis">Charts<span class="tab-x"> &amp; Analysis</span></a>
     <a class="ds-tab" role="tab" href="/?tab=videos">Videos</a>
     <span class="ds-tab" role="tab" aria-selected="true">Coffee</span>
+    <a class="ds-tab" role="tab" href="/associates" id="associatesTab" hidden>Associates</a>
+    <script>(function(){var h=location.hostname;if(h!=='jerminaldecline.com'&&h!=='www.jerminaldecline.com'){var t=document.getElementById('associatesTab');if(t){t.hidden=false;t.parentNode.classList.add('has-assoc');}}})();</script>
   </nav>
 
   <h1>Coffee Brand Coffee</h1>
