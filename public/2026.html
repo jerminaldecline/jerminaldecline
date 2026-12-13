@@ -102,7 +102,7 @@ a{color:var(--accent)}
 .hnote{font-size:0.88rem;color:var(--subtext);margin-top:0.2rem}
 
 /* dot grids */
-.dots{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin-bottom:1.4rem;max-width:520px}
+.dots{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin-bottom:1.4rem;max-width:520px}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--mute-bar);transform:scale(0);transition:transform .25s ease-out}
 .dots.hot i{background:var(--down)}
 .on .dots i{transform:scale(1)}
@@ -152,6 +152,7 @@ a{color:var(--accent)}
 .sbox .ss{font-size:0.88rem;color:var(--subtext);margin-top:0.25rem}
 .sbox.down .sv{color:var(--down)}
 .sbox.up .sv{color:var(--up)}
+@media (max-width:560px){.srow{grid-template-columns:minmax(0,1fr)}}
 
 /* outro */
 .outro h2{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:900;letter-spacing:-0.045em;line-height:0.92;margin:0}
@@ -198,9 +199,10 @@ details.method li{margin:0.45rem 0}
 
 <script>
 (function(){
-// Figures as of 13 Dec 2026, from public/data.json, ad-campaigns.json on main.
+// Figures as of 13 Dec 2026, from public/data.json, ad-campaigns.json on main. Long-form views are
+// ENGAGED views (the dashboard's 2.07 counting-change adjustment, applied per video); public videos only.
 // A mock-up: these will come from a build script once the card list settles.
-const S = {"median":{"2024":125395,"2025":100919,"2026":61484},"total":{"2025":88632367,"2026":48608057},"under50k":{"2025":52,"2026":216},"uploadsWin":{"2025":732,"2026":613},"monthly":{"2025-01":93618,"2025-02":108624,"2025-03":119941,"2025-04":107647,"2025-05":107875,"2025-06":95637,"2025-07":86161,"2025-08":87810,"2025-09":116246,"2025-10":89576,"2025-11":90520,"2025-12":67845,"2026-01":93144,"2026-02":97225,"2026-03":71162,"2026-04":61272,"2026-05":38654,"2026-06":67356,"2026-07":46417,"2026-08":44918},"worstMonth":{"month":"2026-05","median":38654,"lastLower":"2017-11"},"worstUpload":{"id":"19uMUwYYNgs","title":"TIM POOL IN TROUBLE AGAIN","publishedAt":"2026-08-24T18:00:18.000Z","views":7602,"durationSec":829},"erased":{"shorts":3310,"shortsViews":826397395,"all":3319},"channel":{"from":{"date":"2026-06-01","channelViews":1956678278,"subscriberCount":2080000},"to":{"date":"2026-12-13","channelViews":1485555220,"subscriberCount":2210000,"videoCount":9950}},"ads":{"runs":194,"videos":115,"days":723},"grind":{"uploads":1875,"hours":542,"channels":6},"busiest":["2026-11-04",7],"asOf":"2026-12-13T15:52:50.035Z","adDays":[5,5,4,4,0,0,0,0,0,5,5,5,6,6,7,7,5,2,2,1,2,2,3,6,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,12,13,15,12,9,7,1,2,4,4,4,6,6,5,7,8,8,16,10,8,1,3,3,0,0,0,0,2,2,2,2,1,0,0,0,3,3,1,1,1,3,4,2,5,3,5,3,1,0,0,0,0,0,0,0,0,0,0,11,6,6,6,10,6,7,14,10,11,12,11,4,11,6,6,8,5,5,7,6,5,4,4,4,3,4,5,5,5,6,4,5,7,4,3,4,3,2,1,1,0,8,4,7,9,6,7,5,1,0,0,0,2,2,2,7,5,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,5,5,5,5,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,6,9,8,7,4,4,3,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,2,3,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0]};
+const S = {"cut":"11-29","median":{"2024":124362,"2025":99595,"2026":53390},"total":{"2025":124549343,"2026":59822576},"under50k":{"2025":74,"2026":391},"uploadsWin":{"2025":1022,"2026":865},"monthly":{"2025-01":93618,"2025-02":106835,"2025-03":121118,"2025-04":107647,"2025-05":107875,"2025-06":95637,"2025-07":86161,"2025-08":87810,"2025-09":116246,"2025-10":89576,"2025-11":90520,"2025-12":67845,"2026-01":93144,"2026-02":97225,"2026-03":71162,"2026-04":61272,"2026-05":38654,"2026-06":67356,"2026-07":46417,"2026-08":40117,"2026-09":37655,"2026-10":37582,"2026-11":46211},"worstMonth":{"month":"2026-10","median":37582,"lastLower":"2017-11"},"worstUpload":{"id":"a7owwVdnJ74","title":"Golf Ad TRIGGERS Unhinged Meltdown","publishedAt":"2026-08-26T00:26:17.000Z","views":17393,"durationSec":575,"engaged":13241},"erased":{"shorts":3310,"shortsViews":826397395,"all":3319},"channel":{"from":{"date":"2026-06-01","channelViews":1956678278,"subscriberCount":2080000},"to":{"date":"2026-12-13","channelViews":1485555220,"subscriberCount":2210000,"videoCount":9950}},"ads":{"runs":194,"videos":115,"days":723},"grind":{"uploads":1875,"hours":542,"channels":6},"busiest":["2026-11-04",7],"asOf":"2026-12-13T15:52:50.035Z","adDays":[5,5,4,4,0,0,0,0,0,5,5,5,6,6,7,7,5,2,2,1,2,2,3,6,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,12,13,15,12,9,7,1,2,4,4,4,6,6,5,7,8,8,16,10,8,1,3,3,0,0,0,0,2,2,2,2,1,0,0,0,3,3,1,1,1,3,4,2,5,3,5,3,1,0,0,0,0,0,0,0,0,0,0,11,6,6,6,10,6,7,14,10,11,12,11,4,11,6,6,8,5,5,7,6,5,4,4,4,3,4,5,5,5,6,4,5,7,4,3,4,3,2,1,1,0,8,4,7,9,6,7,5,1,0,0,0,2,2,2,7,5,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,5,5,5,5,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,6,9,8,7,4,4,3,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,2,3,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0],"subs":{"series":[["2026-06-01",2080000],["2026-06-02",2080000],["2026-06-03",2080000],["2026-06-04",2080000],["2026-06-05",2080000],["2026-06-06",2080000],["2026-06-07",2080000],["2026-06-08",2080000],["2026-06-09",2080000],["2026-06-10",2080000],["2026-06-11",2080000],["2026-06-12",2080000],["2026-06-13",2080000],["2026-06-14",2080000],["2026-06-15",2080000],["2026-06-16",2080000],["2026-06-17",2080000],["2026-06-18",2080000],["2026-06-19",2080000],["2026-06-20",2080000],["2026-06-21",2080000],["2026-06-22",2080000],["2026-06-23",2080000],["2026-06-24",2080000],["2026-06-25",2080000],["2026-06-26",2080000],["2026-06-27",2080000],["2026-06-28",2080000],["2026-06-29",2080000],["2026-06-30",2090000],["2026-07-01",2090000],["2026-07-02",2090000],["2026-07-03",2090000],["2026-07-04",2090000],["2026-07-05",2090000],["2026-07-06",2090000],["2026-07-07",2090000],["2026-07-08",2090000],["2026-07-09",2090000],["2026-07-10",2090000],["2026-07-11",2090000],["2026-07-12",2090000],["2026-07-13",2090000],["2026-07-14",2090000],["2026-07-15",2090000],["2026-07-16",2090000],["2026-07-17",2090000],["2026-07-18",2090000],["2026-07-19",2090000],["2026-07-20",2090000],["2026-07-21",2090000],["2026-07-22",2090000],["2026-07-23",2090000],["2026-07-24",2090000],["2026-07-25",2090000],["2026-07-26",2090000],["2026-07-27",2090000],["2026-07-28",2090000],["2026-07-29",2090000],["2026-07-30",2090000],["2026-07-31",2090000],["2026-08-01",2090000],["2026-08-02",2090000],["2026-08-03",2090000],["2026-08-04",2090000],["2026-08-05",2090000],["2026-08-06",2090000],["2026-08-07",2090000],["2026-08-08",2090000],["2026-08-09",2090000],["2026-08-10",2100000],["2026-08-11",2120000],["2026-08-12",2140000],["2026-08-13",2150000],["2026-08-14",2160000],["2026-08-15",2170000],["2026-08-16",2180000],["2026-08-17",2180000],["2026-08-18",2190000],["2026-08-19",2190000],["2026-08-20",2190000],["2026-08-21",2190000],["2026-08-22",2190000],["2026-08-23",2190000],["2026-08-24",2190000],["2026-08-25",2190000],["2026-08-26",2190000],["2026-08-27",2190000],["2026-08-28",2190000],["2026-08-29",2190000],["2026-08-30",2190000],["2026-08-31",2190000],["2026-09-01",2190000],["2026-09-02",2190000],["2026-09-03",2190000],["2026-09-04",2190000],["2026-09-05",2190000],["2026-09-06",2190000],["2026-09-07",2190000],["2026-09-08",2190000],["2026-09-09",2190000],["2026-09-10",2190000],["2026-09-11",2190000],["2026-09-12",2190000],["2026-09-13",2190000],["2026-09-14",2190000],["2026-09-15",2190000],["2026-09-16",2190000],["2026-09-17",2190000],["2026-09-18",2190000],["2026-09-19",2190000],["2026-09-20",2190000],["2026-09-21",2190000],["2026-09-22",2190000],["2026-09-23",2190000],["2026-09-24",2190000],["2026-09-25",2190000],["2026-09-26",2190000],["2026-09-27",2190000],["2026-09-28",2190000],["2026-09-29",2190000],["2026-09-30",2190000],["2026-10-01",2190000],["2026-10-02",2190000],["2026-10-03",2190000],["2026-10-04",2190000],["2026-10-05",2190000],["2026-10-06",2190000],["2026-10-07",2190000],["2026-10-08",2190000],["2026-10-09",2190000],["2026-10-10",2190000],["2026-10-11",2190000],["2026-10-12",2190000],["2026-10-13",2190000],["2026-10-14",2190000],["2026-10-15",2190000],["2026-10-16",2190000],["2026-10-17",2190000],["2026-10-18",2190000],["2026-10-19",2190000],["2026-10-20",2190000],["2026-10-21",2190000],["2026-10-22",2190000],["2026-10-23",2190000],["2026-10-24",2190000],["2026-10-25",2190000],["2026-10-26",2190000],["2026-10-27",2190000],["2026-10-28",2190000],["2026-10-29",2190000],["2026-10-30",2190000],["2026-10-31",2190000],["2026-11-01",2190000],["2026-11-02",2190000],["2026-11-03",2190000],["2026-11-04",2190000],["2026-11-05",2190000],["2026-11-06",2200000],["2026-11-07",2200000],["2026-11-08",2210000],["2026-11-09",2210000],["2026-11-10",2210000],["2026-11-11",2210000],["2026-11-12",2210000],["2026-11-13",2210000],["2026-11-14",2210000],["2026-11-15",2210000],["2026-11-16",2210000],["2026-11-17",2210000],["2026-11-18",2210000],["2026-11-19",2210000],["2026-11-20",2210000],["2026-11-21",2210000],["2026-11-22",2210000],["2026-11-23",2210000],["2026-11-24",2210000],["2026-11-25",2210000],["2026-11-26",2210000],["2026-11-27",2210000],["2026-11-28",2210000],["2026-11-29",2210000],["2026-11-30",2210000],["2026-12-01",2210000],["2026-12-02",2210000],["2026-12-03",2210000],["2026-12-04",2210000],["2026-12-05",2210000],["2026-12-06",2210000],["2026-12-07",2210000],["2026-12-08",2210000],["2026-12-09",2210000],["2026-12-10",2210000],["2026-12-11",2210000],["2026-12-12",2210000],["2026-12-13",2210000]],"burst":{"from":"2026-08-10","to":"2026-08-18","gain":90000,"days":8},"before":286,"after":171,"afterGain":20000,"vpd":{"before":516601,"during":447460,"after":348486},"burstRate":11250,"multiple":39}};
 
 const fmt = n => n.toLocaleString('en-GB');
 const compact = n => n >= 1e9 ? (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : fmt(n);
@@ -213,25 +215,48 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 const med = S.median, tot = S.total, u50 = S.under50k, ch = S.channel, wu = S.worstUpload, wm = S.worstMonth;
 const medDrop = pct(med['2026'], med['2025']);
-const subsGain = ch.to.subscriberCount - ch.from.subscriberCount;
+const cutText = (+S.cut.slice(3)) + ' ' + MON[+S.cut.slice(0, 2) - 1];
+const lastMonth = Object.keys(S.monthly).slice(-1)[0];
 const lifetimeLost = ch.from.channelViews - ch.to.channelViews;
 const adDaysOn = S.adDays.filter(x => x > 0).length;
 
-// ---- cover chart: monthly median long-form views, Jan 2025 to Aug 2026 ----
+// ---- cover chart: monthly median engaged long-form views, Jan 2025 to the last full month ----
 function coverChart() {
   const ks = Object.keys(S.monthly), vs = ks.map(k => S.monthly[k]);
-  const W = 560, H = 300, L = 8, R = 8, T = 20, B = 30, max = Math.max(...vs) * 1.08;
+  const W = 560, H = 300, L = 8, R = 8, T = 20, B = 30, max = Math.max(...vs) * 1.08, ci = ks.indexOf('2026-08');
   const x = i => L + i * (W - L - R) / (ks.length - 1), y = v => T + (H - T - B) * (1 - v / max);
   const pts = vs.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   const last = ks.length - 1;
-  return `<svg class="cover-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Median views per long-form upload by month, falling from ${compact(vs[0])} in January 2025 to ${compact(vs[last])} in August 2026">
+  return `<svg class="cover-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Median views per long-form upload by month, from ${compact(vs[0])} in January 2025 to ${compact(vs[last])} in ${ymText(ks[last])}">
     <line class="gl" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>
     <polygon class="ar" points="${x(0)},${H - B} ${pts} ${x(last)},${H - B}"/>
+    ${ci > 0 ? `<line x1="${x(ci)}" x2="${x(ci)}" y1="${T}" y2="${H - B}" stroke="var(--accent-2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${x(ci) - 6}" y="${T + 4}" text-anchor="end" style="fill:var(--accent-2)">counting change, adjusted</text>` : ''}
     <polyline class="ln" id="coverLine" points="${pts}"/>
     <circle class="end" cx="${x(last)}" cy="${y(vs[last])}" r="6"/>
-    <text x="${L}" y="${H - 8}">Jan 2025</text><text x="${W - R}" y="${H - 8}" text-anchor="end">Aug 2026</text>
+    <text x="${L}" y="${H - 8}">Jan 2025</text><text x="${W - R}" y="${H - 8}" text-anchor="end">${ymText(ks[last])}</text>
     <text x="${x(last) - 4}" y="${y(vs[last]) + 26}" text-anchor="end" style="fill:var(--down);font-weight:800">${compact(vs[last])}</text>
     <text x="${x(0) + 4}" y="${y(vs[0]) + 24}">${compact(vs[0])}</text>
+  </svg>`;
+}
+
+// ---- subscriber count, daily since 1 June, the surge in red ----
+function subsChart() {
+  const ser = S.subs.series, b = S.subs.burst, n = ser.length;
+  const W = 560, H = 260, L = 46, R = 10, T = 16, B = 28;
+  const lo = Math.min(...ser.map(s => s[1])) - 10000, hi = Math.max(...ser.map(s => s[1])) + 10000;
+  const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const step = pts => pts.map(([i, v], k) => (k ? `H${x(i).toFixed(1)}V${y(v).toFixed(1)}` : `M${x(i).toFixed(1)},${y(v).toFixed(1)}`)).join('');
+  const idx = ser.map((s, i) => [i, s[1]]), bi = ser.findIndex(s => s[0] === b.from), bj = ser.findIndex(s => s[0] === b.to);
+  const ticks = [2.1e6, 2.15e6, 2.2e6].filter(t => t > lo && t < hi);
+  const mon = ser.map((s, i) => [s[0], i]).filter(([d], i) => d.slice(8) === '01' || i === 0);
+  return `<svg class="cover-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Subscribers by day since June: flat near ${(ser[0][1] / 1e6).toFixed(2)}M, a jump of ${fmt(b.gain)} between 10 and 18 August, then flat again">
+    ${ticks.map(t => `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke-dasharray="2 4"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${(t / 1e6).toFixed(2)}M</text>`).join('')}
+    <rect x="${x(bi)}" y="${T}" width="${x(bj) - x(bi)}" height="${H - T - B}" fill="var(--down-bg)"/>
+    <path d="${step(idx.slice(0, bi + 1))}" fill="none" stroke="var(--mute-bar)" stroke-width="3"/>
+    <path d="${step(idx.slice(bi, bj + 1))}" fill="none" stroke="var(--down)" stroke-width="3.5"/>
+    <path d="${step(idx.slice(bj))}" fill="none" stroke="var(--mute-bar)" stroke-width="3"/>
+    ${mon.map(([d, i]) => `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : 'middle'}">${MON[+d.slice(5, 7) - 1]}</text>`).join('')}
+    <text x="${x(bj) + 8}" y="${y(ser[bj][1]) + 22}" style="fill:var(--down);font-weight:800">+${compact(b.gain)} in ${b.days} days</text>
   </svg>`;
 }
 
@@ -244,7 +269,7 @@ const slides = [
         <h1><span class="yr">2026</span><br>The Year in Decline</h1>
         <p class="lede">The numbers from his year that he'd rather you scrolled past. All from his own public YouTube data.</p>
       </div>
-      <div class="viz"><p class="vlabel">Median views per long-form upload, by month</p>${coverChart()}</div>
+      <div class="viz"><p class="vlabel">Median engaged views per long-form upload, by month</p>${coverChart()}</div>
     </div>
     <a class="cue" href="#typical">Scroll</a>` },
 
@@ -253,12 +278,12 @@ const slides = [
       <div>
         <p class="kicker">The typical video</p>
         <p class="big"><span class="num" data-from="${med['2025']}" data-to="${med['2026']}">${fmt(med['2026'])}</span></p>
-        <p class="cap">views for his median long-form upload, January to August</p>
+        <p class="cap">engaged views for his median long-form upload this year</p>
         <span class="chip">▼ ${medDrop}% on 2025</span>
-        <p class="roast">In 2024 it was ${fmt(med['2024'])}. The typical video has halved in two years.</p>
+        <p class="roast">In 2024 it was ${fmt(med['2024'])}. The typical video has more than halved in two years.</p>
       </div>
-      <div class="viz" role="img" aria-label="Median views per long-form upload, January to August: 2024 ${fmt(med['2024'])}, 2025 ${fmt(med['2025'])}, 2026 ${fmt(med['2026'])}">
-        <p class="vlabel">Median views, 1 Jan to 26 Aug</p>
+      <div class="viz" role="img" aria-label="Median engaged views per long-form upload, 1 January to ${cutText}: 2024 ${fmt(med['2024'])}, 2025 ${fmt(med['2025'])}, 2026 ${fmt(med['2026'])}">
+        <p class="vlabel">Median engaged views, 1 Jan to ${cutText}</p>
         <div class="cols">${['2024', '2025', '2026'].map(y => `<div class="col${y === '2026' ? ' hot' : ''}"><span class="v">${compact(med[y])}</span><div class="bar" data-h="${(med[y] / med['2024'] * 100).toFixed(1)}"></div><span class="y">${y}</span></div>`).join('')}</div>
       </div>
     </div>` },
@@ -268,12 +293,12 @@ const slides = [
       <div>
         <p class="kicker">All of it, added up</p>
         <p class="big"><span class="num" data-from="${tot['2025']}" data-to="${tot['2026']}" data-compact="1">${compact(tot['2026'])}</span></p>
-        <p class="cap">views on everything long-form he posted from 1 January to 26 August</p>
+        <p class="cap">engaged views on everything long-form he posted this year</p>
         <span class="chip">▼ ${pct(tot['2026'], tot['2025'])}% on 2025</span>
-        <p class="roast">The same eight months last year pulled ${compact(tot['2025'])}. Forty million views, gone without a trace.</p>
+        <p class="roast">The same stretch of 2025 pulled ${compact(tot['2025'])}. More than half of it, gone.</p>
       </div>
-      <div class="viz" role="img" aria-label="Long-form views, 1 Jan to 26 Aug: 2025 ${compact(tot['2025'])}, 2026 ${compact(tot['2026'])}">
-        <p class="vlabel">Long-form views, 1 Jan to 26 Aug</p>
+      <div class="viz" role="img" aria-label="Long-form engaged views, 1 Jan to ${cutText}: 2025 ${compact(tot['2025'])}, 2026 ${compact(tot['2026'])}">
+        <p class="vlabel">Long-form engaged views, 1 Jan to ${cutText}</p>
         <div class="hrow"><div class="hl"><span>2025</span><span class="v">${compact(tot['2025'])}</span></div><div class="htrack"><div class="hbar" data-w="100"></div></div></div>
         <div class="hrow hot"><div class="hl"><span>2026</span><span class="v">${compact(tot['2026'])}</span></div><div class="htrack"><div class="hbar" data-w="${(tot['2026'] / tot['2025'] * 100).toFixed(1)}"></div></div>
           <div class="hnote">Hatched: the ${compact(tot['2025'] - tot['2026'])} that didn't turn up.</div></div>
@@ -285,12 +310,12 @@ const slides = [
       <div>
         <p class="kicker">The flops</p>
         <p class="big"><span class="num" data-from="0" data-to="${u50['2026']}">${u50['2026']}</span></p>
-        <p class="cap">long-form videos that never reached 50,000 views</p>
+        <p class="cap">long-form videos this year that never reached 50,000 engaged views</p>
         <span class="chip">▲ ${(u50['2026'] / u50['2025']).toFixed(1)}× as many as 2025</span>
-        <p class="roast">Last year it was ${u50['2025']}. He posted fewer videos (${S.uploadsWin['2026']} against ${S.uploadsWin['2025']}) and flopped four times as many.</p>
+        <p class="roast">Last year it was ${u50['2025']}. He posted fewer videos (${fmt(S.uploadsWin['2026'])} against ${fmt(S.uploadsWin['2025'])}) and flopped ${Math.round(u50['2026'] / u50['2025'])} times as many.</p>
       </div>
-      <div class="viz" role="img" aria-label="Long-form uploads under 50,000 views, 1 Jan to 26 Aug: ${u50['2025']} in 2025, ${u50['2026']} in 2026">
-        <p class="vlabel">Uploads under 50K views, 1 Jan to 26 Aug · one dot each</p>
+      <div class="viz" role="img" aria-label="Long-form uploads under 50,000 engaged views, 1 Jan to ${cutText}: ${u50['2025']} in 2025, ${u50['2026']} in 2026">
+        <p class="vlabel">Uploads under 50K, 1 Jan to ${cutText} · one dot each</p>
         <div class="dots-l"><span>2025</span><span class="v">${u50['2025']}</span></div>
         <div class="dots">${'<i></i>'.repeat(u50['2025'])}</div>
         <div class="dots-l hot"><span>2026</span><span class="v">${u50['2026']}</span></div>
@@ -303,14 +328,14 @@ const slides = [
       <div>
         <p class="kicker">Worst month</p>
         <p class="big word">${MONL[+wm.month.slice(5) - 1]}</p>
-        <p class="cap">${fmt(wm.median)} views for the median long-form upload</p>
+        <p class="cap">${fmt(wm.median)} engaged views for the median long-form upload</p>
         <span class="chip">Lowest since ${ymText(wm.lastLower)}</span>
-        <p class="roast">His worst month in eight and a half years. July and August then came within a few thousand of it.</p>
+        <p class="roast">His worst month in nearly nine years. September and May both came within about a thousand of it.</p>
       </div>
-      <div class="viz" role="img" aria-label="Median views per long-form upload by month, January 2025 to August 2026, lowest in ${ymText(wm.month)} at ${fmt(wm.median)}">
-        <p class="vlabel">Median views per long-form upload, by month</p>
+      <div class="viz" role="img" aria-label="Median engaged views per long-form upload by month, January 2025 to ${ymText(lastMonth)}, lowest in ${ymText(wm.month)} at ${fmt(wm.median)}">
+        <p class="vlabel">Median engaged views per long-form upload, by month</p>
         <div class="mbars">${Object.entries(S.monthly).map(([k, v]) => `<div class="m${k === wm.month ? ' hot' : ''}" data-h="${(v / Math.max(...Object.values(S.monthly)) * 100).toFixed(1)}"${k === wm.month ? ` data-l="${compact(v)}"` : ''} title="${ymText(k)}: ${fmt(v)}"></div>`).join('')}</div>
-        <div class="maxis"><span>Jan 2025</span><span>Jan 2026</span><span>Aug 2026</span></div>
+        <div class="maxis"><span>Jan 2025</span><span>Jan 2026</span><span>${ymText(lastMonth)}</span></div>
       </div>
     </div>` },
 
@@ -318,15 +343,15 @@ const slides = [
     <div class="inner">
       <div>
         <p class="kicker">Worst upload of the year</p>
-        <p class="big"><span class="num" data-from="0" data-to="${wu.views}">${fmt(wu.views)}</span></p>
-        <p class="cap">views, on a channel with ${(ch.to.subscriberCount / 1e6).toFixed(2).replace(/0$/, '')} million subscribers</p>
-        <span class="chip">1 view per ${Math.round(ch.to.subscriberCount / wu.views)} subscribers</span>
-        <p class="roast">Posted ${dText(wu.publishedAt)}. Nearly four months on, it still hasn't cracked ten thousand.</p>
+        <p class="big"><span class="num" data-from="0" data-to="${wu.engaged}">${fmt(wu.engaged)}</span></p>
+        <p class="cap">engaged views, on a channel with ${(ch.to.subscriberCount / 1e6).toFixed(2).replace(/0$/, '')} million subscribers</p>
+        <span class="chip">1 view per ${Math.round(ch.to.subscriberCount / wu.engaged)} subscribers</span>
+        <p class="roast">Posted ${dText(wu.publishedAt)}, the day before YouTube made its counter more generous. Even the generous counter only reaches ${fmt(wu.views)}.</p>
       </div>
       <div class="viz">
         <a class="vcard" href="https://www.youtube.com/watch?v=${wu.id}" target="_blank" rel="noopener">
           <img src="https://i.ytimg.com/vi/${wu.id}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-          <div class="vb"><div class="vt">${esc(wu.title)}</div><div class="vm">TheQuartering · ${dText(wu.publishedAt)} 2026 · ${Math.round(wu.durationSec / 60)} min · ${fmt(wu.views)} views</div></div>
+          <div class="vb"><div class="vt">${esc(wu.title)}</div><div class="vm">TheQuartering · ${dText(wu.publishedAt)} 2026 · ${Math.round(wu.durationSec / 60)} min · ${fmt(wu.views)} on YouTube's counter</div></div>
         </a>
       </div>
     </div>` },
@@ -382,17 +407,21 @@ const slides = [
       </div>
     </div>` },
 
-  { id: 'followed', html: `
+  { id: 'surge', html: `
     <div class="inner">
       <div>
-        <p class="kicker">Followed, not watched</p>
-        <p class="big word" style="font-size:clamp(3.4rem,9vw,6.6rem)">More fans.<br>Fewer views.</p>
-        <p class="roast">More people subscribed this year. Fewer of them pressed play.</p>
+        <p class="kicker">The subscriber surge</p>
+        <p class="big"><span class="num" data-from="0" data-to="${S.subs.burst.gain}">${fmt(S.subs.burst.gain)}</span></p>
+        <p class="cap">new subscribers in ${S.subs.burst.days} days, ${dText(S.subs.burst.from + 'T12:00:00Z')} to ${dText(S.subs.burst.to + 'T12:00:00Z')}</p>
+        <span class="chip">About ${S.subs.multiple}× his usual rate</span>
+        <p class="roast">His daily views that week went down, not up. Then the surge stopped dead: ${compact(S.subs.afterGain)} more in the four months since. Wherever they came from, they don't watch.</p>
       </div>
       <div class="viz">
-        <div class="srow">
-          <div class="sbox up"><div class="sv">+${compact(subsGain)}</div><div class="sl">Subscribers</div><div class="ss">${(ch.from.subscriberCount / 1e6).toFixed(2)}M → ${(ch.to.subscriberCount / 1e6).toFixed(2)}M since June</div></div>
-          <div class="sbox down"><div class="sv">−${medDrop}%</div><div class="sl">The typical video</div><div class="ss">${compact(med['2025'])} → ${compact(med['2026'])} median views</div></div>
+        <p class="vlabel">TheQuartering subscribers, daily since 1 June</p>
+        ${subsChart()}
+        <div class="srow" style="margin-top:1rem">
+          <div class="sbox"><div class="sv">${compact(S.subs.before)}<span style="font-size:0.5em"> → </span>${compact(S.subs.burstRate)}</div><div class="sl">New subscribers a day</div><div class="ss">usual rate, then the surge week</div></div>
+          <div class="sbox down"><div class="sv">${compact(S.subs.vpd.before)}<span style="font-size:0.5em"> → </span>${compact(S.subs.vpd.during)}</div><div class="sl">Channel views a day</div><div class="ss">week before, then the surge week</div></div>
         </div>
       </div>
     </div>` },
@@ -411,9 +440,12 @@ const slides = [
           <summary>How these were calculated</summary>
           <ul>
             <li><b>Long-form</b> means anything over 3 minutes, on TheQuartering unless a card says all channels. Views are lifetime views to date.</li>
-            <li><b>Year-on-year cards compare 1 January to 26 August</b> in each year. YouTube began counting long-form views from the first frame on 27 August 2026, which roughly doubled them, so later months would flatter 2026. 2026's videos have had less time to collect views, but long-form views mostly arrive in the first fortnight, and the counting change works the other way.</li>
-            <li><b>Worst month</b> is the lowest monthly median since November 2017, among months with at least 20 long-form uploads.</li>
-            <li><b>Worst upload</b> is the lowest-viewed TheQuartering long-form video posted in 2026 and at least a month old.</li>
+            <li><b>Engaged views.</b> From 27 August 2026 YouTube counts a long-form view from the first frame, which roughly doubled the counts. Every long-form figure here uses the dashboard's engaged views, which take that back out (views after the change divided by 2.07, video by video), so the whole year compares fairly with 2025.</li>
+            <li><b>Year-on-year cards compare 1 January to ${cutText}</b> in each year, so every upload counted is at least two weeks old and has collected most of its views.</li>
+            <li><b>Public videos only.</b> Deleted, private and unlisted videos are left out.</li>
+            <li><b>Worst month</b> is the lowest monthly median since ${ymText(wm.lastLower)}, among months with at least 20 long-form uploads.</li>
+            <li><b>Worst upload</b> is TheQuartering's lowest long-form video of 2026 by engaged views, among public videos at least a month old.</li>
+            <li><b>Subscribers</b> are YouTube's public count, which it rounds to three significant figures (the nearest 10,000 at his size), recorded daily since 1 June 2026. The surge is ${fmt(S.subs.burst.gain)} give or take 10,000. Channel views a day come from YouTube's channel total over the same days.</li>
             <li><b>Deleted Shorts</b> are counted with the views they had when last seen. Lifetime views are YouTube's channel total, recorded since 1 June 2026.</li>
             <li><b>Ad runs</b> come from the Google Ads Transparency Centre. A run counts when it started in 2026; a day counts when any run was live.</li>
             <li>Figures as of ${dText(S.asOf)} 2026.</li>
