@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026: The Year in Decline · Jerminal Decline</title>
+<meta name="description" content="TheQuartering's 2026 in numbers: the typical video, the flops, the erased Shorts and the paid reach.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png" type="image/png">
+<script>
+// Theme, applied before paint. Same key as the main site so the choice carries over.
+(function(){ var k='jd-theme', c=null; try{ c=localStorage.getItem(k); }catch(e){}
+  if (c==='light'||c==='dark') document.documentElement.setAttribute('data-theme', c); })();
+</script>
+<style>
+:root{ color-scheme:light dark;
+  --brand:#6aa3ff;--bg:#0d1220;--surface:#161c2e;--surface-2:#1d2538;--border:#29314a;
+  --text:#ede8d8;--text-muted:#9aa0b3;--text-dim:#6c728a;--accent:var(--brand);--accent-fill:#2a5cbf;
+  --up:#4dd0a0;--down:#ff6b66;--down-bg:rgba(255,107,102,0.13);--down-glow:rgba(255,107,102,0.16);
+  --label:#b9c0d0;--subtext:#8b93a8;--mute-bar:#3a4462;
+  --accent-2:#e0a458;--accent-2-bg:rgba(224,164,88,0.14);--accent-2-text:#e0a458 }
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]):not([data-theme="light"]){
+  --brand:#1b4d9f;--bg:#f6f3ec;--surface:#ffffff;--surface-2:#efebe1;--border:#e3ddd0;--accent-fill:#1b4d9f;
+  --text:#1c1a14;--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
+  --up:#1d9e75;--down:#b8302b;--down-bg:rgba(184,48,43,0.10);--down-glow:rgba(184,48,43,0.10);
+  --label:#534e44;--subtext:#736d5f;--mute-bar:#d6cfbf;
+  --accent-2:#b07818;--accent-2-bg:rgba(176,120,24,0.12);--accent-2-text:#8a5c0e } }
+:root[data-theme="light"]{ color-scheme:light;
+  --brand:#1b4d9f;--bg:#f6f3ec;--surface:#ffffff;--surface-2:#efebe1;--border:#e3ddd0;--accent-fill:#1b4d9f;
+  --text:#1c1a14;--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
+  --up:#1d9e75;--down:#b8302b;--down-bg:rgba(184,48,43,0.10);--down-glow:rgba(184,48,43,0.10);
+  --label:#534e44;--subtext:#736d5f;--mute-bar:#d6cfbf;
+  --accent-2:#b07818;--accent-2-bg:rgba(176,120,24,0.12);--accent-2-text:#8a5c0e }
+:root[data-theme="dark"]{ color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.num,.big{font-variant-numeric:tabular-nums}
+
+/* header, as on the other pages */
+.util-bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:22px clamp(18px,4vw,44px);flex-wrap:wrap}
+.util-brand{display:flex;align-items:center;gap:0.6rem;text-decoration:none;color:inherit}
+.brand-logo{width:34px;height:34px;flex:0 0 34px;border-radius:8px;object-fit:cover}
+.util-brand-name{font-size:1.02rem;font-weight:800;letter-spacing:-0.01em;line-height:1.15}
+.util-brand-tagline{display:block;font-size:0.78rem;font-weight:600;color:var(--subtext);line-height:1.2;margin-top:0.05rem}
+.theme-seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:0.15rem;gap:0.1rem}
+.theme-seg-btn{appearance:none;background:transparent;border:none;color:var(--subtext);font-family:inherit;font-size:0.74rem;font-weight:700;padding:0.3rem 0.55rem;border-radius:6px;cursor:pointer}
+.theme-seg-btn.active{background:var(--accent-fill);color:#fff}
+.theme-seg-btn:hover{color:var(--text)}
+.theme-seg-btn.active:hover{color:#fff}
+.preview-note{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;background:var(--surface);border:1px solid var(--accent-2);color:var(--accent-2-text);border-radius:999px;padding:0.3rem 0.85rem;font-size:0.74rem;font-weight:600;white-space:nowrap}
+
+/* slides */
+.slide{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;padding:96px clamp(18px,5vw,64px) 72px;border-bottom:1px solid var(--border);overflow:hidden}
+.slide:nth-child(even of .slide){background:var(--surface)}
+.inner{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.inner.solo{grid-template-columns:minmax(0,1fr);max-width:860px}
+@media (max-width:900px){.inner{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.16em;color:var(--down);margin:0 0 0.9rem}
+.big{font-size:clamp(4.2rem,13vw,9rem);font-weight:900;letter-spacing:-0.045em;line-height:0.9;margin:0}
+.big.word{letter-spacing:-0.035em}
+.cap{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--text-muted);margin:0.8rem 0 0;max-width:34ch;text-wrap:balance}
+.chip{display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.1rem;background:var(--down-bg);color:var(--down);border-radius:999px;padding:0.32rem 0.8rem;font-weight:800;font-size:0.95rem;font-variant-numeric:tabular-nums}
+.roast{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:700;line-height:1.35;margin:1.4rem 0 0;max-width:30ch;text-wrap:balance}
+.viz{min-width:0}
+.vlabel{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--label);margin:0 0 0.7rem}
+
+/* cover */
+.cover{background:radial-gradient(1200px 600px at 85% 110%,var(--down-glow),transparent 60%)}
+.cover h1{font-size:clamp(3.2rem,10vw,7.6rem);font-weight:900;letter-spacing:-0.05em;line-height:0.88;margin:0;text-wrap:balance}
+.cover h1 .yr{color:var(--down)}
+.cover .lede{font-size:clamp(1.05rem,1.8vw,1.3rem);color:var(--text-muted);max-width:34ch;margin:1.3rem 0 0}
+.cover-chart{width:100%;height:auto;display:block;overflow:visible}
+.cover-chart .ln{fill:none;stroke:var(--down);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.cover-chart .ar{fill:var(--down-bg)}
+.cover-chart .gl{stroke:var(--border);stroke-width:1}
+.cover-chart text{font-size:13px;fill:var(--subtext);font-weight:600}
+.cover-chart .end{fill:var(--down)}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--subtext);text-decoration:none}
+.cue::after{content:"";display:block;width:1px;height:28px;margin:8px auto 0;background:var(--subtext);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* bar compare (years) */
+.cols{display:flex;align-items:flex-end;gap:clamp(14px,3vw,28px);height:300px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;gap:0.5rem}
+.col .bar{background:var(--mute-bar);border-radius:6px 6px 0 0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.col.hot .bar{background:var(--down)}
+.col .v{font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.col.hot .v{color:var(--down)}
+.col .y{font-size:0.85rem;color:var(--subtext);font-weight:700;border-top:1px solid var(--border);padding-top:0.4rem}
+
+/* horizontal compare */
+.hrow{margin-bottom:1.3rem}
+.hrow .hl{display:flex;justify-content:space-between;font-weight:700;margin-bottom:0.4rem}
+.hrow .hl .v{font-variant-numeric:tabular-nums}
+.htrack{height:38px;background:repeating-linear-gradient(135deg,transparent 0 7px,var(--border) 7px 8px);border-radius:8px;overflow:hidden}
+.hbar{height:100%;width:0;background:var(--mute-bar);border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.hrow.hot .hbar{background:var(--down)}
+.hrow.hot .hl .v{color:var(--down)}
+.hnote{font-size:0.88rem;color:var(--subtext);margin-top:0.2rem}
+
+/* dot grids */
+.dots{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin-bottom:1.4rem;max-width:520px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--mute-bar);transform:scale(0);transition:transform .25s ease-out}
+.dots.hot i{background:var(--down)}
+.on .dots i{transform:scale(1)}
+.dots-l{display:flex;justify-content:space-between;align-items:baseline;max-width:520px;font-weight:700;margin-bottom:0.45rem}
+.dots-l .v{font-variant-numeric:tabular-nums;font-size:1.05rem}
+.dots-l.hot .v{color:var(--down)}
+
+/* monthly bars */
+.mbars{display:flex;align-items:flex-end;gap:3px;height:260px;border-bottom:1px solid var(--border)}
+.mbars .m{flex:1;background:var(--mute-bar);border-radius:3px 3px 0 0;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1);position:relative}
+.mbars .m.hot{background:var(--down)}
+.mbars .m.hot::after{content:attr(data-l);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:0.8rem;font-weight:800;color:var(--down)}
+.maxis{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--subtext);font-weight:700;margin-top:0.4rem}
+.maxis span:nth-child(2){padding-left:12%}
+
+/* worst upload card */
+.vcard{display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;max-width:480px;transition:border-color .14s}
+.vcard:hover{border-color:var(--down)}
+.vcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--border);filter:grayscale(0.55)}
+.vcard .vb{padding:0.9rem 1rem 1rem}
+.vcard .vt{font-weight:800;font-size:1.05rem;line-height:1.3}
+.vcard .vm{font-size:0.86rem;color:var(--subtext);margin-top:0.3rem;font-variant-numeric:tabular-nums}
+
+/* lifetime counter */
+.counter{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:1.3rem 1.4rem}
+.counter .cv{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:900;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;line-height:1}
+.counter .cs{display:flex;justify-content:space-between;gap:1rem;font-size:0.86rem;color:var(--subtext);margin-top:0.8rem;flex-wrap:wrap}
+.counter .cs b{color:var(--text)}
+
+/* ad calendar */
+.cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.cal i{aspect-ratio:1;border-radius:2px;background:var(--surface-2);outline:1px solid var(--border);outline-offset:-1px}
+.cal i.pad{visibility:hidden}
+.cal i.a1{background:color-mix(in srgb,var(--down) 35%,transparent);outline:none}
+.cal i.a2{background:color-mix(in srgb,var(--down) 65%,transparent);outline:none}
+.cal i.a3{background:var(--down);outline:none}
+.cal-l{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--subtext);font-weight:700;margin-top:0.5rem;flex-wrap:wrap;gap:0.6rem}
+.cal-k{display:inline-flex;align-items:center;gap:4px}
+.cal-k i{width:11px;height:11px;border-radius:2px;display:inline-block}
+@media (max-width:560px){.cal{gap:2px}}
+
+/* stat row */
+.srow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.9rem}
+.sbox{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem}
+.sbox .sv{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:900;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.sbox .sl{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--label);margin-top:0.35rem}
+.sbox .ss{font-size:0.88rem;color:var(--subtext);margin-top:0.25rem}
+.sbox.down .sv{color:var(--down)}
+.sbox.up .sv{color:var(--up)}
+
+/* outro */
+.outro h2{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:900;letter-spacing:-0.045em;line-height:0.92;margin:0}
+.actions{display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{appearance:none;display:inline-flex;align-items:center;gap:0.4rem;font-family:inherit;font-size:0.95rem;font-weight:800;padding:0.7rem 1.1rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+.btn:focus-visible,.vcard:focus-visible,.theme-seg-btn:focus-visible,.rail a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.method{margin-top:2.2rem;border-top:1px solid var(--border);padding-top:1rem;max-width:70ch}
+details.method summary{cursor:pointer;font-weight:800;color:var(--accent)}
+details.method ul{padding-left:1.1rem;color:var(--text-muted);font-size:0.92rem}
+details.method li{margin:0.45rem 0}
+
+/* progress rail */
+.rail{position:fixed;right:clamp(10px,1.6vw,22px);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:9px}
+.rail a{display:block;width:9px;height:9px;border-radius:50%;background:var(--border);transition:background .2s,transform .2s}
+.rail a.cur{background:var(--down);transform:scale(1.35)}
+@media (max-width:700px){.rail{display:none}}
+.bar-top{position:fixed;top:0;left:0;height:3px;width:0;background:var(--down);z-index:7}
+@media (min-width:701px){.bar-top{display:none}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .col .bar,.hbar,.mbars .m,.dots i{transition:none}
+  .cue::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bar-top" id="barTop" aria-hidden="true"></div>
+<header class="util-bar">
+  <a class="util-brand" href="/" title="Back to Jerminal Decline">
+    <img class="brand-logo" src="logo.png" alt="" width="34" height="34">
+    <span><span class="util-brand-name">Jerminal Decline</span><span class="util-brand-tagline">2026 in review</span></span>
+  </a>
+  <div class="theme-seg" role="group" aria-label="Colour theme">
+    <button type="button" class="theme-seg-btn" data-theme-choice="system">System</button>
+    <button type="button" class="theme-seg-btn" data-theme-choice="light">Light</button>
+    <button type="button" class="theme-seg-btn" data-theme-choice="dark">Dark</button>
+  </div>
+</header>
+<nav class="rail" id="rail" aria-label="Slides"></nav>
+<div class="preview-note" id="previewNote" hidden>Preview: figures as of 13 Dec, not linked from the live site</div>
+<main id="deck"></main>
+
+<script>
+(function(){
+// Figures as of 13 Dec 2026, from public/data.json, ad-campaigns.json on main.
+// A mock-up: these will come from a build script once the card list settles.
+const S = {"median":{"2024":125395,"2025":100919,"2026":61484},"total":{"2025":88632367,"2026":48608057},"under50k":{"2025":52,"2026":216},"uploadsWin":{"2025":732,"2026":613},"monthly":{"2025-01":93618,"2025-02":108624,"2025-03":119941,"2025-04":107647,"2025-05":107875,"2025-06":95637,"2025-07":86161,"2025-08":87810,"2025-09":116246,"2025-10":89576,"2025-11":90520,"2025-12":67845,"2026-01":93144,"2026-02":97225,"2026-03":71162,"2026-04":61272,"2026-05":38654,"2026-06":67356,"2026-07":46417,"2026-08":44918},"worstMonth":{"month":"2026-05","median":38654,"lastLower":"2017-11"},"worstUpload":{"id":"19uMUwYYNgs","title":"TIM POOL IN TROUBLE AGAIN","publishedAt":"2026-08-24T18:00:18.000Z","views":7602,"durationSec":829},"erased":{"shorts":3310,"shortsViews":826397395,"all":3319},"channel":{"from":{"date":"2026-06-01","channelViews":1956678278,"subscriberCount":2080000},"to":{"date":"2026-12-13","channelViews":1485555220,"subscriberCount":2210000,"videoCount":9950}},"ads":{"runs":194,"videos":115,"days":723},"grind":{"uploads":1875,"hours":542,"channels":6},"busiest":["2026-11-04",7],"asOf":"2026-12-13T15:52:50.035Z","adDays":[5,5,4,4,0,0,0,0,0,5,5,5,6,6,7,7,5,2,2,1,2,2,3,6,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,12,13,15,12,9,7,1,2,4,4,4,6,6,5,7,8,8,16,10,8,1,3,3,0,0,0,0,2,2,2,2,1,0,0,0,3,3,1,1,1,3,4,2,5,3,5,3,1,0,0,0,0,0,0,0,0,0,0,11,6,6,6,10,6,7,14,10,11,12,11,4,11,6,6,8,5,5,7,6,5,4,4,4,3,4,5,5,5,6,4,5,7,4,3,4,3,2,1,1,0,8,4,7,9,6,7,5,1,0,0,0,2,2,2,7,5,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,5,5,5,5,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,6,9,8,7,4,4,3,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,2,3,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0]};
+
+const fmt = n => n.toLocaleString('en-GB');
+const compact = n => n >= 1e9 ? (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : fmt(n);
+const pct = (a, b) => Math.round((1 - a / b) * 100);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ymText = ym => MON[+ym.slice(5) - 1] + ' ' + ym.slice(0, 4);
+const dText = iso => { const d = new Date(iso); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const med = S.median, tot = S.total, u50 = S.under50k, ch = S.channel, wu = S.worstUpload, wm = S.worstMonth;
+const medDrop = pct(med['2026'], med['2025']);
+const subsGain = ch.to.subscriberCount - ch.from.subscriberCount;
+const lifetimeLost = ch.from.channelViews - ch.to.channelViews;
+const adDaysOn = S.adDays.filter(x => x > 0).length;
+
+// ---- cover chart: monthly median long-form views, Jan 2025 to Aug 2026 ----
+function coverChart() {
+  const ks = Object.keys(S.monthly), vs = ks.map(k => S.monthly[k]);
+  const W = 560, H = 300, L = 8, R = 8, T = 20, B = 30, max = Math.max(...vs) * 1.08;
+  const x = i => L + i * (W - L - R) / (ks.length - 1), y = v => T + (H - T - B) * (1 - v / max);
+  const pts = vs.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const last = ks.length - 1;
+  return `<svg class="cover-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Median views per long-form upload by month, falling from ${compact(vs[0])} in January 2025 to ${compact(vs[last])} in August 2026">
+    <line class="gl" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>
+    <polygon class="ar" points="${x(0)},${H - B} ${pts} ${x(last)},${H - B}"/>
+    <polyline class="ln" id="coverLine" points="${pts}"/>
+    <circle class="end" cx="${x(last)}" cy="${y(vs[last])}" r="6"/>
+    <text x="${L}" y="${H - 8}">Jan 2025</text><text x="${W - R}" y="${H - 8}" text-anchor="end">Aug 2026</text>
+    <text x="${x(last) - 4}" y="${y(vs[last]) + 26}" text-anchor="end" style="fill:var(--down);font-weight:800">${compact(vs[last])}</text>
+    <text x="${x(0) + 4}" y="${y(vs[0]) + 24}">${compact(vs[0])}</text>
+  </svg>`;
+}
+
+// ---- the deck ----
+const slides = [
+  { id: 'start', cls: 'cover', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">TheQuartering · year in review</p>
+        <h1><span class="yr">2026</span><br>The Year in Decline</h1>
+        <p class="lede">The numbers from his year that he'd rather you scrolled past. All from his own public YouTube data.</p>
+      </div>
+      <div class="viz"><p class="vlabel">Median views per long-form upload, by month</p>${coverChart()}</div>
+    </div>
+    <a class="cue" href="#typical">Scroll</a>` },
+
+  { id: 'typical', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">The typical video</p>
+        <p class="big"><span class="num" data-from="${med['2025']}" data-to="${med['2026']}">${fmt(med['2026'])}</span></p>
+        <p class="cap">views for his median long-form upload, January to August</p>
+        <span class="chip">▼ ${medDrop}% on 2025</span>
+        <p class="roast">In 2024 it was ${fmt(med['2024'])}. The typical video has halved in two years.</p>
+      </div>
+      <div class="viz" role="img" aria-label="Median views per long-form upload, January to August: 2024 ${fmt(med['2024'])}, 2025 ${fmt(med['2025'])}, 2026 ${fmt(med['2026'])}">
+        <p class="vlabel">Median views, 1 Jan to 26 Aug</p>
+        <div class="cols">${['2024', '2025', '2026'].map(y => `<div class="col${y === '2026' ? ' hot' : ''}"><span class="v">${compact(med[y])}</span><div class="bar" data-h="${(med[y] / med['2024'] * 100).toFixed(1)}"></div><span class="y">${y}</span></div>`).join('')}</div>
+      </div>
+    </div>` },
+
+  { id: 'total', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">All of it, added up</p>
+        <p class="big"><span class="num" data-from="${tot['2025']}" data-to="${tot['2026']}" data-compact="1">${compact(tot['2026'])}</span></p>
+        <p class="cap">views on everything long-form he posted from 1 January to 26 August</p>
+        <span class="chip">▼ ${pct(tot['2026'], tot['2025'])}% on 2025</span>
+        <p class="roast">The same eight months last year pulled ${compact(tot['2025'])}. Forty million views, gone without a trace.</p>
+      </div>
+      <div class="viz" role="img" aria-label="Long-form views, 1 Jan to 26 Aug: 2025 ${compact(tot['2025'])}, 2026 ${compact(tot['2026'])}">
+        <p class="vlabel">Long-form views, 1 Jan to 26 Aug</p>
+        <div class="hrow"><div class="hl"><span>2025</span><span class="v">${compact(tot['2025'])}</span></div><div class="htrack"><div class="hbar" data-w="100"></div></div></div>
+        <div class="hrow hot"><div class="hl"><span>2026</span><span class="v">${compact(tot['2026'])}</span></div><div class="htrack"><div class="hbar" data-w="${(tot['2026'] / tot['2025'] * 100).toFixed(1)}"></div></div>
+          <div class="hnote">Hatched: the ${compact(tot['2025'] - tot['2026'])} that didn't turn up.</div></div>
+      </div>
+    </div>` },
+
+  { id: 'flops', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">The flops</p>
+        <p class="big"><span class="num" data-from="0" data-to="${u50['2026']}">${u50['2026']}</span></p>
+        <p class="cap">long-form videos that never reached 50,000 views</p>
+        <span class="chip">▲ ${(u50['2026'] / u50['2025']).toFixed(1)}× as many as 2025</span>
+        <p class="roast">Last year it was ${u50['2025']}. He posted fewer videos (${S.uploadsWin['2026']} against ${S.uploadsWin['2025']}) and flopped four times as many.</p>
+      </div>
+      <div class="viz" role="img" aria-label="Long-form uploads under 50,000 views, 1 Jan to 26 Aug: ${u50['2025']} in 2025, ${u50['2026']} in 2026">
+        <p class="vlabel">Uploads under 50K views, 1 Jan to 26 Aug · one dot each</p>
+        <div class="dots-l"><span>2025</span><span class="v">${u50['2025']}</span></div>
+        <div class="dots">${'<i></i>'.repeat(u50['2025'])}</div>
+        <div class="dots-l hot"><span>2026</span><span class="v">${u50['2026']}</span></div>
+        <div class="dots hot">${'<i></i>'.repeat(u50['2026'])}</div>
+      </div>
+    </div>` },
+
+  { id: 'worst-month', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">Worst month</p>
+        <p class="big word">${MONL[+wm.month.slice(5) - 1]}</p>
+        <p class="cap">${fmt(wm.median)} views for the median long-form upload</p>
+        <span class="chip">Lowest since ${ymText(wm.lastLower)}</span>
+        <p class="roast">His worst month in eight and a half years. July and August then came within a few thousand of it.</p>
+      </div>
+      <div class="viz" role="img" aria-label="Median views per long-form upload by month, January 2025 to August 2026, lowest in ${ymText(wm.month)} at ${fmt(wm.median)}">
+        <p class="vlabel">Median views per long-form upload, by month</p>
+        <div class="mbars">${Object.entries(S.monthly).map(([k, v]) => `<div class="m${k === wm.month ? ' hot' : ''}" data-h="${(v / Math.max(...Object.values(S.monthly)) * 100).toFixed(1)}"${k === wm.month ? ` data-l="${compact(v)}"` : ''} title="${ymText(k)}: ${fmt(v)}"></div>`).join('')}</div>
+        <div class="maxis"><span>Jan 2025</span><span>Jan 2026</span><span>Aug 2026</span></div>
+      </div>
+    </div>` },
+
+  { id: 'worst-upload', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">Worst upload of the year</p>
+        <p class="big"><span class="num" data-from="0" data-to="${wu.views}">${fmt(wu.views)}</span></p>
+        <p class="cap">views, on a channel with ${(ch.to.subscriberCount / 1e6).toFixed(2).replace(/0$/, '')} million subscribers</p>
+        <span class="chip">1 view per ${Math.round(ch.to.subscriberCount / wu.views)} subscribers</span>
+        <p class="roast">Posted ${dText(wu.publishedAt)}. Nearly four months on, it still hasn't cracked ten thousand.</p>
+      </div>
+      <div class="viz">
+        <a class="vcard" href="https://www.youtube.com/watch?v=${wu.id}" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/${wu.id}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+          <div class="vb"><div class="vt">${esc(wu.title)}</div><div class="vm">TheQuartering · ${dText(wu.publishedAt)} 2026 · ${Math.round(wu.durationSec / 60)} min · ${fmt(wu.views)} views</div></div>
+        </a>
+      </div>
+    </div>` },
+
+  { id: 'erased', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">The great erasure</p>
+        <p class="big"><span class="num" data-from="0" data-to="${S.erased.shorts}">${fmt(S.erased.shorts)}</span></p>
+        <p class="cap">Shorts deleted from his channels this year</p>
+        <span class="chip">${compact(S.erased.shortsViews)} views gone with them</span>
+        <p class="roast">TheQuartering's lifetime view count is ${compact(lifetimeLost)} lower than it was in June. The odometer went backwards.</p>
+      </div>
+      <div class="viz">
+        <p class="vlabel">TheQuartering lifetime views</p>
+        <div class="counter">
+          <div class="cv"><span class="num" data-from="${ch.from.channelViews}" data-to="${ch.to.channelViews}">${fmt(ch.to.channelViews)}</span></div>
+          <div class="cs"><span>1 Jun: <b>${fmt(ch.from.channelViews)}</b></span><span>${dText(ch.to.date)}: <b>${fmt(ch.to.channelViews)}</b></span></div>
+        </div>
+      </div>
+    </div>` },
+
+  { id: 'paid', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">Paid reach</p>
+        <p class="big"><span class="num" data-from="0" data-to="${S.ads.runs}">${S.ads.runs}</span></p>
+        <p class="cap">ad runs promoting his videos this year, across ${S.ads.videos} different videos</p>
+        <span class="chip">Ads live on ${adDaysOn} of ${S.adDays.length} days</span>
+        <p class="roast">And the typical video still fell ${medDrop}%.</p>
+      </div>
+      <div class="viz" role="img" aria-label="Calendar of 2026 so far: ads were running on ${adDaysOn} of ${S.adDays.length} days, up to ${Math.max(...S.adDays)} at once">
+        <p class="vlabel">2026 so far · one square per day, one column per week</p>
+        <div class="cal">${'<i class="pad"></i>'.repeat((new Date(Date.UTC(2026, 0, 1)).getUTCDay() + 6) % 7)}${S.adDays.map(n => `<i class="${n >= 6 ? 'a3' : n >= 3 ? 'a2' : n >= 1 ? 'a1' : ''}"></i>`).join('')}</div>
+        <div class="cal-l"><span>1 Jan</span><span class="cal-k">Ads running: <i style="background:var(--surface-2);outline:1px solid var(--border)"></i>none <i class="a1" style="background:color-mix(in srgb,var(--down) 35%,transparent)"></i>1–2 <i style="background:color-mix(in srgb,var(--down) 65%,transparent)"></i>3–5 <i style="background:var(--down)"></i>6+</span><span>${dText(S.asOf)}</span></div>
+      </div>
+    </div>` },
+
+  { id: 'grind', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">The grind</p>
+        <p class="big"><span class="num" data-from="0" data-to="${S.grind.hours}">${S.grind.hours}</span> <span style="font-size:0.42em;letter-spacing:-0.02em">hours</span></p>
+        <p class="cap">of long-form video across his ${S.grind.channels} channels</p>
+        <span class="chip">${(S.grind.hours / 24).toFixed(1)} days, nonstop</span>
+        <p class="roast">All that, for the numbers you've just scrolled through.</p>
+      </div>
+      <div class="viz">
+        <div class="srow">
+          <div class="sbox"><div class="sv">${fmt(S.grind.uploads)}</div><div class="sl">Long-form uploads</div><div class="ss">across all six channels</div></div>
+          <div class="sbox"><div class="sv">${S.busiest[1]}</div><div class="sl">Busiest day</div><div class="ss">uploads on ${dText(S.busiest[0] + 'T12:00:00Z')}, main channel</div></div>
+        </div>
+      </div>
+    </div>` },
+
+  { id: 'followed', html: `
+    <div class="inner">
+      <div>
+        <p class="kicker">Followed, not watched</p>
+        <p class="big word" style="font-size:clamp(3.4rem,9vw,6.6rem)">More fans.<br>Fewer views.</p>
+        <p class="roast">More people subscribed this year. Fewer of them pressed play.</p>
+      </div>
+      <div class="viz">
+        <div class="srow">
+          <div class="sbox up"><div class="sv">+${compact(subsGain)}</div><div class="sl">Subscribers</div><div class="ss">${(ch.from.subscriberCount / 1e6).toFixed(2)}M → ${(ch.to.subscriberCount / 1e6).toFixed(2)}M since June</div></div>
+          <div class="sbox down"><div class="sv">−${medDrop}%</div><div class="sl">The typical video</div><div class="ss">${compact(med['2025'])} → ${compact(med['2026'])} median views</div></div>
+        </div>
+      </div>
+    </div>` },
+
+  { id: 'end', cls: 'outro', html: `
+    <div class="inner solo">
+      <div>
+        <p class="kicker">That's a wrap</p>
+        <h2>See you in 2027.<br>Maybe.</h2>
+        <p class="cap" style="max-width:46ch">Every number here comes from the dashboard, which updates through the day.</p>
+        <div class="actions">
+          <a class="btn primary" href="/">Open the dashboard →</a>
+          <button class="btn" type="button" id="copyLink">Copy link</button>
+        </div>
+        <details class="method">
+          <summary>How these were calculated</summary>
+          <ul>
+            <li><b>Long-form</b> means anything over 3 minutes, on TheQuartering unless a card says all channels. Views are lifetime views to date.</li>
+            <li><b>Year-on-year cards compare 1 January to 26 August</b> in each year. YouTube began counting long-form views from the first frame on 27 August 2026, which roughly doubled them, so later months would flatter 2026. 2026's videos have had less time to collect views, but long-form views mostly arrive in the first fortnight, and the counting change works the other way.</li>
+            <li><b>Worst month</b> is the lowest monthly median since November 2017, among months with at least 20 long-form uploads.</li>
+            <li><b>Worst upload</b> is the lowest-viewed TheQuartering long-form video posted in 2026 and at least a month old.</li>
+            <li><b>Deleted Shorts</b> are counted with the views they had when last seen. Lifetime views are YouTube's channel total, recorded since 1 June 2026.</li>
+            <li><b>Ad runs</b> come from the Google Ads Transparency Centre. A run counts when it started in 2026; a day counts when any run was live.</li>
+            <li>Figures as of ${dText(S.asOf)} 2026.</li>
+          </ul>
+        </details>
+      </div>
+    </div>` },
+];
+
+const deck = document.getElementById('deck');
+deck.innerHTML = slides.map(s => `<section class="slide ${s.cls || ''}" id="${s.id}">${s.html}</section>`).join('');
+const rail = document.getElementById('rail');
+rail.innerHTML = slides.map((s, i) => `<a href="#${s.id}" aria-label="Slide ${i + 1}"></a>`).join('');
+
+// ---- motion: run each slide's reveal once, when it comes into view ----
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease = t => 1 - Math.pow(1 - t, 3);
+function tick(el) {
+  const a = +el.dataset.from, b = +el.dataset.to, c = el.dataset.compact, dur = 1300, t0 = performance.now();
+  const step = now => { const t = Math.min(1, (now - t0) / dur), v = Math.round(a + (b - a) * ease(t)); el.textContent = c ? compact(v) : fmt(v); if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function reveal(sec) {
+  if (sec.classList.contains('on')) return; sec.classList.add('on');
+  sec.querySelectorAll('[data-h]').forEach((el, i) => { el.style.transitionDelay = still ? '0s' : (i * 0.03) + 's'; el.style.height = el.dataset.h + '%'; });
+  sec.querySelectorAll('[data-w]').forEach(el => el.style.width = el.dataset.w + '%');
+  sec.querySelectorAll('.dots i').forEach((el, i) => el.style.transitionDelay = still ? '0s' : (i * 0.004) + 's');
+  if (!still) sec.querySelectorAll('.num[data-to]').forEach(tick);
+  const ln = sec.querySelector('#coverLine');
+  if (ln && !still && ln.animate) { const L = ln.getTotalLength(); ln.style.strokeDasharray = L; ln.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1800, easing: 'cubic-bezier(.4,0,.2,1)' }); }
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { reveal(e.target); const i = slides.findIndex(s => s.id === e.target.id); rail.querySelectorAll('a').forEach((a, j) => a.classList.toggle('cur', j === i)); document.getElementById('barTop').style.width = ((i + 1) / slides.length * 100) + '%'; }
+}), { threshold: 0.45 });
+deck.querySelectorAll('.slide').forEach(s => io.observe(s));
+
+document.getElementById('copyLink').onclick = e => {
+  const b = e.currentTarget, url = location.origin + location.pathname;
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { b.textContent = 'Link copied'; }, () => { b.textContent = url; });
+  setTimeout(() => { b.textContent = 'Copy link'; }, 2500);
+};
+
+// ---- theme + preview notice ----
+const KEY = 'jd-theme', root = document.documentElement;
+const apply = c => { if (c === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', c); document.querySelectorAll('.theme-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.themeChoice === c)); };
+let stored = null; try { stored = localStorage.getItem(KEY); } catch (e) {}
+apply(stored || 'system');
+document.querySelectorAll('.theme-seg-btn').forEach(b => b.onclick = () => { const c = b.dataset.themeChoice; try { if (c === 'system') localStorage.removeItem(KEY); else localStorage.setItem(KEY, c); } catch (e) {} apply(c); });
+if (!/^(www\.)?jerminaldecline\.com$/.test(location.hostname)) document.getElementById('previewNote').hidden = false;
+})();
+</script>
+</body>
+</html>
