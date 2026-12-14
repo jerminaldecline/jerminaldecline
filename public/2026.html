@@ -16,19 +16,19 @@
 :root{ color-scheme:light dark;
   --brand:#6aa3ff;--bg:#0d1220;--surface:#161c2e;--surface-2:#1d2538;--border:#29314a;
   --text:#ede8d8;--text-muted:#9aa0b3;--text-dim:#6c728a;--accent:var(--brand);--accent-fill:#2a5cbf;
-  --up:#4dd0a0;--down:#ff6b66;--down-bg:rgba(255,107,102,0.13);--down-glow:rgba(255,107,102,0.16);
+  --up:#4dd0a0;--down:#ff6b66;--down-bg:rgba(255,107,102,0.13);--down-glow:rgba(255,107,102,0.16);--on-down:#1f0b0b;
   --label:#b9c0d0;--subtext:#8b93a8;--mute-bar:#3a4462;
   --accent-2:#e0a458;--accent-2-bg:rgba(224,164,88,0.14);--accent-2-text:#e0a458 }
 @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]):not([data-theme="light"]){
   --brand:#1b4d9f;--bg:#f6f3ec;--surface:#ffffff;--surface-2:#efebe1;--border:#e3ddd0;--accent-fill:#1b4d9f;
   --text:#1c1a14;--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
-  --up:#1d9e75;--down:#b8302b;--down-bg:rgba(184,48,43,0.10);--down-glow:rgba(184,48,43,0.10);
+  --up:#1d9e75;--down:#b8302b;--down-bg:rgba(184,48,43,0.10);--down-glow:rgba(184,48,43,0.10);--on-down:#ffffff;
   --label:#534e44;--subtext:#736d5f;--mute-bar:#d6cfbf;
   --accent-2:#b07818;--accent-2-bg:rgba(176,120,24,0.12);--accent-2-text:#8a5c0e } }
 :root[data-theme="light"]{ color-scheme:light;
   --brand:#1b4d9f;--bg:#f6f3ec;--surface:#ffffff;--surface-2:#efebe1;--border:#e3ddd0;--accent-fill:#1b4d9f;
   --text:#1c1a14;--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
-  --up:#1d9e75;--down:#b8302b;--down-bg:rgba(184,48,43,0.10);--down-glow:rgba(184,48,43,0.10);
+  --up:#1d9e75;--down:#b8302b;--down-bg:rgba(184,48,43,0.10);--down-glow:rgba(184,48,43,0.10);--on-down:#ffffff;
   --label:#534e44;--subtext:#736d5f;--mute-bar:#d6cfbf;
   --accent-2:#b07818;--accent-2-bg:rgba(176,120,24,0.12);--accent-2-text:#8a5c0e }
 :root[data-theme="dark"]{ color-scheme:dark }
@@ -168,9 +168,18 @@ details.method ul{padding-left:1.1rem;color:var(--text-muted);font-size:0.92rem}
 details.method li{margin:0.45rem 0}
 
 /* soundtrack: our own copy (used with the creator's OK), plain <audio>, nothing loads until play */
-.btn.sound{margin-top:1.5rem}
-.btn.sound .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.btn.sound{position:relative;margin-top:1.7rem;background:var(--down);border-color:var(--down);color:var(--on-down);font-size:1.1rem;padding:0.6rem 1.4rem 0.6rem 0.6rem;border-radius:999px;gap:0.75rem;box-shadow:0 10px 28px var(--down-glow)}
+.btn.sound:hover{filter:brightness(1.08)}
+.btn.sound .ic{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--on-down);color:var(--down);display:inline-flex;align-items:center;justify-content:center}
+.btn.sound .ic .tri{width:0;height:0;border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.playing .btn.sound .ic .tri{display:none}
+.btn.sound .eq{display:none;gap:2px;align-items:flex-end;height:14px}
+.playing .btn.sound .eq{display:inline-flex}
 .btn.sound .eq i{width:3px;height:4px;background:currentColor;border-radius:1px}
+/* a ring that pulses until the track has been played once */
+.btn.sound::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid var(--down);opacity:0;animation:ring 1.9s ease-out infinite;pointer-events:none}
+.heard .btn.sound::after{display:none}
+@keyframes ring{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.14,1.4)}}
 .playing .btn.sound .eq i{animation:eq .9s ease-in-out infinite}
 .playing .btn.sound .eq i:nth-child(2){animation-delay:.2s}.playing .btn.sound .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
@@ -193,7 +202,7 @@ details.method li{margin:0.45rem 0}
 .dock-btn{appearance:none;width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .dock-btn:focus-visible,.btn.sound:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:700px){.dock{bottom:52px;right:10px}}
-@media (prefers-reduced-motion: reduce){.playing .btn.sound .eq i,.playing .dock-art .eq i{animation:none;height:10px}}
+@media (prefers-reduced-motion: reduce){.playing .btn.sound .eq i,.playing .dock-art .eq i{animation:none;height:10px}.btn.sound::after{animation:none;opacity:.5;transform:none}}
 
 /* progress rail */
 .rail{position:fixed;right:clamp(10px,1.6vw,22px);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:9px}
@@ -304,8 +313,8 @@ const slides = [
         <p class="kicker">TheQuartering · year in review</p>
         <h1><span class="yr">2026</span><br>The Year in Decline</h1>
         <p class="lede">The numbers from his year that he'd rather you scrolled past. All from his own public YouTube data.</p>
-        <button class="btn sound" type="button" data-track><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Play the soundtrack</span></button>
-        <span class="track-by">“Weekend” by <a href="https://www.youtube.com/@songsinthekeyofcwc" target="_blank" rel="noopener">Songs in the Key of CWC</a>, used with permission</span>
+        <button class="btn sound" type="button" data-track><span class="ic" aria-hidden="true"><span class="tri"></span><span class="eq"><i></i><i></i><i></i></span></span><span class="lbl">Play the soundtrack</span></button>
+        <span class="track-by">“Weekend” by <a href="https://www.youtube.com/@songsinthekeyofcwc" target="_blank" rel="noopener">Songs in the Key of CWC</a></span>
       </div>
       <div class="viz"><p class="vlabel">Median engaged views per long-form upload, by month</p>${coverChart()}</div>
     </div>
@@ -487,7 +496,7 @@ const slides = [
             <li><b>Subscribers</b> are YouTube's public count, which it rounds to three significant figures (the nearest 10,000 at his size), recorded daily since 1 June 2026. The surge is ${fmt(S.subs.burst.gain)} give or take 10,000. Channel views a day come from YouTube's channel total over the same days.</li>
             <li><b>Deleted Shorts</b> are counted with the views they had when last seen. Lifetime views are YouTube's channel total, recorded since 1 June 2026.</li>
             <li><b>Ad runs</b> come from the Google Ads Transparency Centre. A run counts when it started in 2026; a day counts when any run was live.</li>
-            <li><b>Soundtrack:</b> “Weekend” by Songs in the Key of CWC, used with the creator's permission.</li>
+            <li><b>Soundtrack:</b> “Weekend” by Songs in the Key of CWC.</li>
             <li>Figures as of ${dText(S.asOf)} 2026.</li>
           </ul>
         </details>
@@ -532,7 +541,7 @@ document.getElementById('copyLink').onclick = e => {
 const audio = document.getElementById('track'), dock = document.getElementById('dock'), tog = document.getElementById('dockToggle'), bar = document.getElementById('dockBar');
 audio.volume = 0.7;
 function setPlaying(on) {
-  document.body.classList.toggle('playing', on);
+  document.body.classList.toggle('playing', on); if (on) document.body.classList.add('heard');
   tog.textContent = on ? '❚❚' : '▶'; tog.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' soundtrack');
   document.querySelectorAll('[data-track] .lbl').forEach(l => l.textContent = on ? 'Pause the soundtrack' : 'Play the soundtrack');
 }
