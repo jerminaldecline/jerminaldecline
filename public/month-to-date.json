@@ -1,14 +1,14 @@
 {
  "_note": "Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, so the Overview can compare like with like while a month is still running. prev is recomputed from the snapshot dump nearest to one calendar month before the live reading, with the page's own formulas; yoy has no dump and carries only the publish-date and duration figures. Built by scripts/build-month-to-date.js.",
- "generated": "2026-12-13T15:54:06.225Z",
+ "generated": "2026-12-14T00:46:50.754Z",
  "month": "2026-12",
  "dom": 13,
- "liveAt": "2026-12-13T15:52:50.035Z",
+ "liveAt": "2026-12-14T00:45:11.037Z",
  "prev": {
   "month": "2026-11",
-  "asOf": "2026-11-13T12:52:51.783Z",
-  "dump": "2026-11-13-PM.json.gz",
-  "offsetHours": 3
+  "asOf": "2026-11-13T00:07:31.170Z",
+  "dump": "2026-11-13-AM.json.gz",
+  "offsetHours": 0.6
  },
  "yoy": {
   "month": "2025-12",
@@ -19,22 +19,22 @@
   "ALL": {
    "prev": {
     "n": 82,
-    "tot": 5937833,
-    "med": 44492,
-    "engaged": 2868518,
-    "engagedMed": 21494,
-    "lv": 4.5,
-    "comments": 49861,
+    "tot": 5664594,
+    "med": 36012,
+    "engaged": 2736519,
+    "engagedMed": 17397,
+    "lv": 4.6,
+    "comments": 49057,
     "avglen": 12.6,
     "runtime": 17.4,
-    "lrevlo": 2253,
-    "lrevhi": 3918,
-    "srevlo": 80,
-    "srevhi": 280,
+    "lrevlo": 2150,
+    "lrevhi": 3737,
+    "srevlo": 78,
+    "srevhi": 272,
     "shorts": {
-     "n": 90,
-     "v": 3996886,
-     "med": 11907.5
+     "n": 88,
+     "v": 3892711,
+     "med": 11758
     }
    },
    "yoy": {
@@ -61,22 +61,22 @@
   "@TheQuartering": {
    "prev": {
     "n": 45,
-    "tot": 5337867,
-    "med": 97648,
-    "engaged": 2578680,
-    "engagedMed": 47173,
+    "tot": 5074721,
+    "med": 95613,
+    "engaged": 2451556,
+    "engagedMed": 46190,
     "lv": 4.1,
-    "comments": 44913,
+    "comments": 44163,
     "avglen": 13.7,
     "runtime": 10.3,
-    "lrevlo": 2026,
-    "lrevhi": 3522,
+    "lrevlo": 1926,
+    "lrevhi": 3348,
     "srevlo": 12,
-    "srevhi": 43,
+    "srevhi": 41,
     "shorts": {
-     "n": 29,
-     "v": 608633,
-     "med": 18077
+     "n": 28,
+     "v": 587619,
+     "med": 18339.5
     }
    },
    "yoy": {
@@ -103,22 +103,22 @@
   "@JeremyHambly": {
    "prev": {
     "n": 29,
-    "tot": 501496,
-    "med": 15529,
-    "engaged": 242269,
-    "engagedMed": 7502,
+    "tot": 492283,
+    "med": 15525,
+    "engaged": 237818,
+    "engagedMed": 7500,
     "lv": 5.1,
-    "comments": 4449,
+    "comments": 4399,
     "avglen": 11.9,
     "runtime": 5.6,
-    "lrevlo": 190,
-    "lrevhi": 331,
-    "srevlo": 16,
-    "srevhi": 55,
+    "lrevlo": 187,
+    "lrevhi": 325,
+    "srevlo": 15,
+    "srevhi": 52,
     "shorts": {
-     "n": 31,
-     "v": 783707,
-     "med": 8504
+     "n": 30,
+     "v": 749970,
+     "med": 8537
     }
    },
    "yoy": {
@@ -229,22 +229,22 @@
   "@QuarteringLive": {
    "prev": {
     "n": 8,
-    "tot": 98470,
-    "med": 13051,
-    "engaged": 47570,
-    "engagedMed": 6305,
+    "tot": 97590,
+    "med": 13015,
+    "engaged": 47145,
+    "engagedMed": 6287,
     "lv": 2.6,
-    "comments": 499,
+    "comments": 495,
     "avglen": 11.2,
     "runtime": 1.5,
     "lrevlo": 37,
-    "lrevhi": 65,
-    "srevlo": 52,
-    "srevhi": 182,
+    "lrevhi": 64,
+    "srevlo": 51,
+    "srevhi": 179,
     "shorts": {
      "n": 30,
-     "v": 2604546,
-     "med": 15889.5
+     "v": 2555122,
+     "med": 14417
     }
    },
    "yoy": {
