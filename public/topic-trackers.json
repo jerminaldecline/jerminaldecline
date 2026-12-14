@@ -1,24 +1,46 @@
 {
-  "lastUpdated": "2026-12-13T19:20:57.095Z",
+  "lastUpdated": "2026-12-14T21:22:15.121Z",
   "trackers": [
     {
-      "channelHandle": "@TheQuartering",
-      "termId": "liang",
+      "channelHandle": "@JeremyHambly",
+      "termId": "holiday",
       "keywords": [
-        "liang",
-        "jacky",
-        "jacky liang",
-        "subway",
-        "killing",
-        "attack"
+        "holiday",
+        "clearance",
+        "sale",
+        "savings",
+        "plus",
+        "get",
+        "your",
+        "christmas",
+        "gift",
+        "mystery",
+        "coffee's holiday",
+        "holiday clearance"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.3636,
-        "baselineSaturation": 0.0212,
-        "spikeRatio": 17.14,
-        "recentVideoCount": 8,
-        "baselineVideoCount": 3,
-        "detectedAt": "2026-12-13T19:20:57.095Z"
+        "recentSaturation": 0.3125,
+        "baselineSaturation": 0.1636,
+        "spikeRatio": 1.91,
+        "recentVideoCount": 5,
+        "baselineVideoCount": 17,
+        "detectedAt": "2026-12-14T21:22:15.121Z"
+      }
+    },
+    {
+      "channelHandle": "@JeremyHambly",
+      "termId": "erupts",
+      "keywords": [
+        "unleashed",
+        "erupts"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.3125,
+        "baselineSaturation": 0.0701,
+        "spikeRatio": 4.46,
+        "recentVideoCount": 5,
+        "baselineVideoCount": 7,
+        "detectedAt": "2026-12-14T21:22:15.121Z"
       }
     },
     {
@@ -39,33 +61,50 @@
         "clearance sale"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.4091,
-        "baselineSaturation": 0.1303,
-        "spikeRatio": 3.14,
+        "recentSaturation": 0.4737,
+        "baselineSaturation": 0.1319,
+        "spikeRatio": 3.59,
         "recentVideoCount": 9,
         "baselineVideoCount": 21,
-        "detectedAt": "2026-12-13T19:20:57.095Z"
+        "detectedAt": "2026-12-14T21:22:15.121Z"
       }
     },
     {
       "channelHandle": "@TheQuartering",
-      "termId": "york",
+      "termId": "liang",
       "keywords": [
-        "nyc",
+        "jacky",
+        "jacky liang",
+        "liang"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.3158,
+        "baselineSaturation": 0.0092,
+        "spikeRatio": 34.32,
+        "recentVideoCount": 6,
+        "baselineVideoCount": 1,
+        "detectedAt": "2026-12-14T21:22:15.121Z"
+      }
+    },
+    {
+      "channelHandle": "@TheQuartering",
+      "termId": "year",
+      "keywords": [
+        "subway",
         "city",
         "york city",
-        "police",
+        "year",
         "year old",
         "old",
         "york"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.3182,
-        "baselineSaturation": 0.0697,
-        "spikeRatio": 4.57,
-        "recentVideoCount": 7,
-        "baselineVideoCount": 11,
-        "detectedAt": "2026-12-13T19:20:57.095Z"
+        "recentSaturation": 0.3158,
+        "baselineSaturation": 0.0828,
+        "spikeRatio": 3.81,
+        "recentVideoCount": 6,
+        "baselineVideoCount": 13,
+        "detectedAt": "2026-12-14T21:22:15.121Z"
       }
     }
   ]
