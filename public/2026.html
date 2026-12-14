@@ -58,7 +58,9 @@ a{color:var(--accent)}
 .inner{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .inner.solo{grid-template-columns:minmax(0,1fr);max-width:860px}
 @media (max-width:900px){.inner{grid-template-columns:minmax(0,1fr)}}
-.kicker{font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.16em;color:var(--down);margin:0 0 0.9rem}
+.kicker{font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.16em;color:var(--down);margin:0 0 0.9rem;display:flex;align-items:center;flex-wrap:wrap;gap:0.4rem 0.7rem}
+.scope{display:inline-flex;align-items:center;font-size:0.74rem;font-weight:700;letter-spacing:0.01em;text-transform:none;color:var(--label);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:0.12rem 0.55rem}
+.slide:nth-child(even of .slide) .scope{background:var(--bg)}
 .big{font-size:clamp(4.2rem,13vw,9rem);font-weight:900;letter-spacing:-0.045em;line-height:0.9;margin:0}
 .big.word{letter-spacing:-0.035em}
 .cap{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--text-muted);margin:0.8rem 0 0;max-width:34ch;text-wrap:balance}
@@ -312,7 +314,7 @@ const slides = [
   { id: 'typical', html: `
     <div class="inner">
       <div>
-        <p class="kicker">The typical video</p>
+        <p class="kicker">The typical video <span class="scope">TheQuartering</span></p>
         <p class="big"><span class="num" data-from="${med['2025']}" data-to="${med['2026']}">${fmt(med['2026'])}</span></p>
         <p class="cap">engaged views for his median long-form upload this year</p>
         <span class="chip">▼ ${medDrop}% on 2025</span>
@@ -327,7 +329,7 @@ const slides = [
   { id: 'total', html: `
     <div class="inner">
       <div>
-        <p class="kicker">All of it, added up</p>
+        <p class="kicker">All of it, added up <span class="scope">TheQuartering</span></p>
         <p class="big"><span class="num" data-from="${tot['2025']}" data-to="${tot['2026']}" data-compact="1">${compact(tot['2026'])}</span></p>
         <p class="cap">engaged views on everything long-form he posted this year</p>
         <span class="chip">▼ ${pct(tot['2026'], tot['2025'])}% on 2025</span>
@@ -344,7 +346,7 @@ const slides = [
   { id: 'flops', html: `
     <div class="inner">
       <div>
-        <p class="kicker">The flops</p>
+        <p class="kicker">The flops <span class="scope">TheQuartering</span></p>
         <p class="big"><span class="num" data-from="0" data-to="${u50['2026']}">${u50['2026']}</span></p>
         <p class="cap">long-form videos this year that never reached 50,000 engaged views</p>
         <span class="chip">▲ ${(u50['2026'] / u50['2025']).toFixed(1)}× as many as 2025</span>
@@ -362,7 +364,7 @@ const slides = [
   { id: 'worst-month', html: `
     <div class="inner">
       <div>
-        <p class="kicker">Worst month</p>
+        <p class="kicker">Worst month <span class="scope">TheQuartering</span></p>
         <p class="big word">${MONL[+wm.month.slice(5) - 1]}</p>
         <p class="cap">${fmt(wm.median)} engaged views for the median long-form upload</p>
         <span class="chip">Lowest since ${ymText(wm.lastLower)}</span>
@@ -378,7 +380,7 @@ const slides = [
   { id: 'worst-upload', html: `
     <div class="inner">
       <div>
-        <p class="kicker">Worst upload of the year</p>
+        <p class="kicker">Worst upload of the year <span class="scope">TheQuartering</span></p>
         <p class="big"><span class="num" data-from="0" data-to="${wu.engaged}">${fmt(wu.engaged)}</span></p>
         <p class="cap">engaged views, on a channel with ${(ch.to.subscriberCount / 1e6).toFixed(2).replace(/0$/, '')} million subscribers</p>
         <span class="chip">1 view per ${Math.round(ch.to.subscriberCount / wu.engaged)} subscribers</span>
@@ -395,7 +397,7 @@ const slides = [
   { id: 'erased', html: `
     <div class="inner">
       <div>
-        <p class="kicker">The great erasure</p>
+        <p class="kicker">The great erasure <span class="scope">All 6 channels</span></p>
         <p class="big"><span class="num" data-from="0" data-to="${S.erased.shorts}">${fmt(S.erased.shorts)}</span></p>
         <p class="cap">Shorts deleted from his channels this year</p>
         <span class="chip">${compact(S.erased.shortsViews)} views gone with them</span>
@@ -413,7 +415,7 @@ const slides = [
   { id: 'paid', html: `
     <div class="inner">
       <div>
-        <p class="kicker">Paid reach</p>
+        <p class="kicker">Paid reach <span class="scope">All 6 channels</span></p>
         <p class="big"><span class="num" data-from="0" data-to="${S.ads.runs}">${S.ads.runs}</span></p>
         <p class="cap">ad runs promoting his videos this year, across ${S.ads.videos} different videos</p>
         <span class="chip">Ads live on ${adDaysOn} of ${S.adDays.length} days</span>
@@ -429,7 +431,7 @@ const slides = [
   { id: 'grind', html: `
     <div class="inner">
       <div>
-        <p class="kicker">The grind</p>
+        <p class="kicker">The grind <span class="scope">All 6 channels</span></p>
         <p class="big"><span class="num" data-from="0" data-to="${S.grind.hours}">${S.grind.hours}</span> <span style="font-size:0.42em;letter-spacing:-0.02em">hours</span></p>
         <p class="cap">of long-form video across his ${S.grind.channels} channels</p>
         <span class="chip">${(S.grind.hours / 24).toFixed(1)} days, nonstop</span>
@@ -438,7 +440,7 @@ const slides = [
       <div class="viz">
         <div class="srow">
           <div class="sbox"><div class="sv">${fmt(S.grind.uploads)}</div><div class="sl">Long-form uploads</div><div class="ss">across all six channels</div></div>
-          <div class="sbox"><div class="sv">${S.busiest[1]}</div><div class="sl">Busiest day</div><div class="ss">uploads on ${dText(S.busiest[0] + 'T12:00:00Z')}, main channel</div></div>
+          <div class="sbox"><div class="sv">${S.busiest[1]}</div><div class="sl">Busiest day</div><div class="ss">uploads on ${dText(S.busiest[0] + 'T12:00:00Z')}, TheQuartering</div></div>
         </div>
       </div>
     </div>` },
@@ -446,7 +448,7 @@ const slides = [
   { id: 'surge', html: `
     <div class="inner">
       <div>
-        <p class="kicker">The subscriber surge</p>
+        <p class="kicker">The subscriber surge <span class="scope">TheQuartering</span></p>
         <p class="big"><span class="num" data-from="0" data-to="${S.subs.burst.gain}">${fmt(S.subs.burst.gain)}</span></p>
         <p class="cap">new subscribers in ${S.subs.burst.days} days, ${dText(S.subs.burst.from + 'T12:00:00Z')} to ${dText(S.subs.burst.to + 'T12:00:00Z')}</p>
         <span class="chip">About ${S.subs.multiple}× his usual rate</span>
@@ -475,7 +477,8 @@ const slides = [
         <details class="method">
           <summary>How these were calculated</summary>
           <ul>
-            <li><b>Long-form</b> means anything over 3 minutes, on TheQuartering unless a card says all channels. Views are lifetime views to date.</li>
+            <li><b>Which channels.</b> Each card is labelled: <i>TheQuartering</i> means his main channel only; <i>All 6 channels</i> adds Jeremy Hambly, QuarteringLive, QuarteringVlogs, rcnightmare and UnsleevedMedia.</li>
+            <li><b>Long-form</b> means anything over 3 minutes. Views are lifetime views to date.</li>
             <li><b>Engaged views.</b> From 27 August 2026 YouTube counts a long-form view from the first frame, which roughly doubled the counts. Every long-form figure here uses the dashboard's engaged views, which take that back out (views after the change divided by 2.07, video by video), so the whole year compares fairly with 2025.</li>
             <li><b>Year-on-year cards compare 1 January to ${cutText}</b> in each year, so every upload counted is at least two weeks old and has collected most of its views.</li>
             <li><b>Public videos only.</b> Deleted, private and unlisted videos are left out.</li>
