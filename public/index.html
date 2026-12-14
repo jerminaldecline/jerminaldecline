@@ -181,6 +181,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,
    page carries the same bar with Coffee selected and the other three linking back. */
 a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
 @media(max-width:680px){.ds-tabs{gap:0.2rem}.ds-tab{font-size:0.9rem;padding:0.55rem 0.7rem}}
+/* Five tabs on a phone (preview hosts only, while Associates is staging-only):
+   shorter 'Charts' label and tighter tabs so the bar fits 360px. */
+#associatesTab[hidden]{display:none}  /* a.ds-tab's display:inline-block would otherwise beat the hidden attribute */
+@media(max-width:560px){.ds-tabs.has-assoc .tab-x{display:none}}
+@media(max-width:430px){.ds-tabs.has-assoc{gap:0.15rem}.ds-tabs.has-assoc .ds-tab{font-size:0.82rem;padding:0.5rem 0.5rem}}
 .ds-tabpanel[hidden]{display:none}
 .tab-placeholder{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:3rem 2rem;text-align:center}
 .tab-placeholder h3{margin:0 0 0.75rem;font-size:1.2rem;font-weight:800;color:var(--text)}
@@ -2853,9 +2858,15 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
   <div class="tabbar-row">
   <nav class="ds-tabs" role="tablist" aria-label="Sections" id="dsTabs">
     <button class="ds-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-    <button class="ds-tab" role="tab" data-tab="analysis" aria-selected="false">Charts &amp; Analysis</button>
+    <button class="ds-tab" role="tab" data-tab="analysis" aria-selected="false">Charts<span class="tab-x"> &amp; Analysis</span></button>
     <button class="ds-tab" role="tab" data-tab="videos" aria-selected="false">Videos</button>
     <a class="ds-tab" role="tab" href="/coffee" title="Coffee Brand Coffee: stock, prices and estimated sales on Amazon, tracked daily">Coffee</a>
+    <!-- Associates: PREVIEW ONLY. Hidden on jerminaldecline.com so a promote can't
+         ship a link to a page that only exists on staging (associates.html is not
+         copied by promote-to-live.sh). To launch: put associates.html + the extended
+         fetcher on main, then delete the hidden attribute and this script. -->
+    <a class="ds-tab" role="tab" href="/associates" id="associatesTab" hidden title="Channels in Jeremy's orbit: uploads and views by month">Associates</a>
+    <script>(function(){var h=location.hostname;if(h!=='jerminaldecline.com'&&h!=='www.jerminaldecline.com'){var t=document.getElementById('associatesTab');if(t){t.hidden=false;t.parentNode.classList.add('has-assoc');}}})();</script>
   </nav>
   <div class="sticky-controls" id="stickyControls">
     <div class="bar-controls" data-for="overview" id="ovBarControls">
@@ -3363,17 +3374,19 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
     .dv-host .uc-day-close{appearance:none;background:transparent;border:1px solid var(--border);color:var(--text-muted);border-radius:6px;font:inherit;font-size:11px;padding:2px 8px;cursor:pointer}
     .dv-host .uc-day-close:hover{color:var(--text)}
     .dv-host .uc-day ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-    .dv-host .uc-day li{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:12.5px;line-height:1.3}
+    .dv-host .uc-day li{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto auto;gap:8px;align-items:center;font-size:12.5px;line-height:1.3}
     .dv-host .uc-day li .r{color:var(--text-dim);font-family:var(--uc-mono);font-size:11px}
     .dv-host .uc-day li .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .dv-host .uc-day li .t a{color:var(--text);text-decoration:none}
     .dv-host .uc-day li .t a:hover{text-decoration:underline}
     .dv-host .uc-day li .t i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
     .dv-host .uc-day li .t small{color:var(--text-muted);margin-left:6px;font-size:11px}
+    .dv-host .uc-day li .ag{font-size:10.5px;font-weight:700;white-space:nowrap;color:var(--text);background:color-mix(in srgb,var(--text) 10%,transparent);border:1px solid color-mix(in srgb,var(--text) 22%,transparent);border-radius:999px;padding:1px 7px;justify-self:end}
+    .dv-host .uc-day li .ag:empty{background:none;border:0;padding:0}
     .dv-host .uc-day li .n{font-family:var(--uc-mono);font-variant-numeric:tabular-nums;font-size:12px;text-align:right}
     .dv-host .uc-day li .p{font-family:var(--uc-mono);font-size:11px;color:var(--text-muted);min-width:34px;text-align:right}
     .dv-host .uc-day .uc-day-more{font-size:11.5px;color:var(--text-muted);margin-top:8px}
-    @media(max-width:680px){.dv-host .uc-day li{grid-template-columns:18px minmax(0,1fr) auto}.dv-host .uc-day li .p{display:none}}
+    @media(max-width:680px){.dv-host .uc-day li{grid-template-columns:18px minmax(0,1fr) auto auto}.dv-host .uc-day li .p{display:none}}
     .dv-host .uc-today{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--brand);opacity:.7}
     .dv-host .uc-today span{position:absolute;top:-15px;left:4px;font-family:var(--uc-mono);font-size:9px;letter-spacing:.06em;color:var(--brand);white-space:nowrap}
     .dv-host .uc-xrow{display:flex;gap:3px;padding-left:28px;margin-top:8px}
@@ -14159,9 +14172,15 @@ function renderWindowList(startDate, endDate) {
     const chipCol=x=>x.s?(x.n?'var(--shorts)':'color-mix(in srgb,var(--shorts) 42%,var(--surface))'):(x.n?'var(--brand)':'color-mix(in srgb,var(--brand) 42%,var(--surface))');
     const SHOW=25;
     const rows=items.slice(0,SHOW).map((x,i)=>{ const v=vm.get(x.id); const t=v?(v.title||x.id):x.id;
-      const pub=(v&&v.publishedAt)?((+v.publishedAt.slice(8,10))+' '+MONF[(+v.publishedAt.slice(5,7))-1]):'';
+      // Posted date: the year whenever it differs from the day being viewed, plus the video's age
+      // on that day for anything from an earlier month, so a year-old upload can't pass for last month's.
+      let pub='', age='';
+      if(v&&v.publishedAt){ const p=v.publishedAt.slice(0,10);
+        pub=(+p.slice(8,10))+' '+MONF[(+p.slice(5,7))-1]+(p.slice(0,4)!==ds.slice(0,4)?' '+p.slice(0,4):'');
+        if(p.slice(0,7)!==ds.slice(0,7)){ const d=Math.round((Date.parse(ds)-Date.parse(p))/864e5), mo=Math.round(d/30.44);
+          age=d<45?d+' days old':mo<24?mo+' mo old':Math.floor(mo/12)+' yr old'; } }
       const chn=(ch==="ALL"&&chans[x.ch])?(chans[x.ch].handle||chans[x.ch].title):'';
-      return '<li><span class="r">'+(i+1)+'</span><span class="t"><i style="background:'+chipCol(x)+'"></i><a href="https://www.youtube.com/watch?v='+esc(x.id)+'" target="_blank" rel="noopener">'+esc(t)+'</a><small>'+esc([chn,pub?('posted '+pub):''].filter(Boolean).join(' · '))+'</small></span><span class="n">'+dvFmt(x.g)+'</span><span class="p">'+(total>0?Math.round(x.g/total*100):0)+'%</span></li>'; }).join('');
+      return '<li><span class="r">'+(i+1)+'</span><span class="t"><i style="background:'+chipCol(x)+'"></i><a href="https://www.youtube.com/watch?v='+esc(x.id)+'" target="_blank" rel="noopener">'+esc(t)+'</a><small>'+esc([chn,pub?('posted '+pub):''].filter(Boolean).join(' · '))+'</small></span><span class="ag"'+(age?' title="Posted '+esc(pub)+'"':'')+'>'+esc(age)+'</span><span class="n">'+dvFmt(x.g)+'</span><span class="p">'+(total>0?Math.round(x.g/total*100):0)+'%</span></li>'; }).join('');
     const extraN=Math.max(0,items.length-SHOW)+restN, extraG=items.slice(SHOW).reduce((s,x)=>s+x.g,0)+restG;
     const more=extraN>0?'<div class="uc-day-more">and '+extraN.toLocaleString()+' more video'+(extraN===1?'':'s')+' with '+dvFmt(extraG)+' views between them</div>':'';
     const none=rows?'':'<div class="uc-day-more">'+(mf._missing?'No breakdown is available for this month yet.':'Nothing matches the current toggles for this day.')+'</div>';
