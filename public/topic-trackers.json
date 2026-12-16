@@ -1,48 +1,6 @@
 {
-  "lastUpdated": "2026-12-14T21:22:15.121Z",
+  "lastUpdated": "2026-12-16T00:36:37.297Z",
   "trackers": [
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "holiday",
-      "keywords": [
-        "holiday",
-        "clearance",
-        "sale",
-        "savings",
-        "plus",
-        "get",
-        "your",
-        "christmas",
-        "gift",
-        "mystery",
-        "coffee's holiday",
-        "holiday clearance"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3125,
-        "baselineSaturation": 0.1636,
-        "spikeRatio": 1.91,
-        "recentVideoCount": 5,
-        "baselineVideoCount": 17,
-        "detectedAt": "2026-12-14T21:22:15.121Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "erupts",
-      "keywords": [
-        "unleashed",
-        "erupts"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3125,
-        "baselineSaturation": 0.0701,
-        "spikeRatio": 4.46,
-        "recentVideoCount": 5,
-        "baselineVideoCount": 7,
-        "detectedAt": "2026-12-14T21:22:15.121Z"
-      }
-    },
     {
       "channelHandle": "@TheQuartering",
       "termId": "your",
@@ -61,50 +19,38 @@
         "clearance sale"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.4737,
-        "baselineSaturation": 0.1319,
-        "spikeRatio": 3.59,
-        "recentVideoCount": 9,
-        "baselineVideoCount": 21,
-        "detectedAt": "2026-12-14T21:22:15.121Z"
+        "recentSaturation": 0.8235,
+        "baselineSaturation": 0.3886,
+        "spikeRatio": 2.12,
+        "recentVideoCount": 14,
+        "baselineVideoCount": 64,
+        "detectedAt": "2026-12-16T00:36:37.297Z"
       }
     },
     {
-      "channelHandle": "@TheQuartering",
-      "termId": "liang",
+      "channelHandle": "@JeremyHambly",
+      "termId": "holiday",
       "keywords": [
-        "jacky",
-        "jacky liang",
-        "liang"
+        "holiday",
+        "clearance",
+        "sale",
+        "savings",
+        "plus",
+        "get",
+        "your",
+        "christmas",
+        "gift",
+        "mystery",
+        "coffee's holiday",
+        "holiday clearance"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.3158,
-        "baselineSaturation": 0.0092,
-        "spikeRatio": 34.32,
-        "recentVideoCount": 6,
-        "baselineVideoCount": 1,
-        "detectedAt": "2026-12-14T21:22:15.121Z"
-      }
-    },
-    {
-      "channelHandle": "@TheQuartering",
-      "termId": "year",
-      "keywords": [
-        "subway",
-        "city",
-        "york city",
-        "year",
-        "year old",
-        "old",
-        "york"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3158,
-        "baselineSaturation": 0.0828,
-        "spikeRatio": 3.81,
-        "recentVideoCount": 6,
-        "baselineVideoCount": 13,
-        "detectedAt": "2026-12-14T21:22:15.121Z"
+        "recentSaturation": 0.5333,
+        "baselineSaturation": 0.2658,
+        "spikeRatio": 2.01,
+        "recentVideoCount": 8,
+        "baselineVideoCount": 29,
+        "detectedAt": "2026-12-16T00:36:37.297Z"
       }
     }
   ]
