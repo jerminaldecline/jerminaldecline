@@ -1,14 +1,14 @@
 {
  "_note": "Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, so the Overview can compare like with like while a month is still running. prev is recomputed from the snapshot dump nearest to one calendar month before the live reading, with the page's own formulas; yoy has no dump and carries only the publish-date and duration figures. Built by scripts/build-month-to-date.js.",
- "generated": "2026-12-17T22:45:39.408Z",
+ "generated": "2026-12-17T23:33:57.854Z",
  "month": "2026-12",
  "dom": 17,
- "liveAt": "2026-12-17T22:44:05.038Z",
+ "liveAt": "2026-12-17T23:32:11.276Z",
  "prev": {
   "month": "2026-11",
   "asOf": "2026-11-18T02:01:35.980Z",
   "dump": "2026-11-18-AM.json.gz",
-  "offsetHours": 3.3
+  "offsetHours": 2.5
  },
  "yoy": {
   "month": "2025-12",
@@ -38,7 +38,7 @@
     }
    },
    "yoy": {
-    "n": 81,
+    "n": 82,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -46,7 +46,7 @@
     "lv": null,
     "comments": null,
     "avglen": 12.4,
-    "runtime": 30.2,
+    "runtime": 30.4,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
@@ -80,7 +80,7 @@
     }
    },
    "yoy": {
-    "n": 54,
+    "n": 55,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -88,7 +88,7 @@
     "lv": null,
     "comments": null,
     "avglen": 12.3,
-    "runtime": 11.5,
+    "runtime": 11.6,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
