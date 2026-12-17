@@ -1,6 +1,27 @@
 {
-  "lastUpdated": "2026-12-16T15:32:16.180Z",
+  "lastUpdated": "2026-12-17T11:09:37.215Z",
   "trackers": [
+    {
+      "channelHandle": "@TheQuartering",
+      "termId": "jacky",
+      "keywords": [
+        "liang murder",
+        "jacky",
+        "jacky liang",
+        "liang",
+        "murder",
+        "brutal",
+        "footage"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.6316,
+        "baselineSaturation": 0.145,
+        "spikeRatio": 4.36,
+        "recentVideoCount": 12,
+        "baselineVideoCount": 24,
+        "detectedAt": "2026-12-17T11:09:37.215Z"
+      }
+    },
     {
       "channelHandle": "@TheQuartering",
       "termId": "your",
@@ -19,35 +40,34 @@
         "clearance sale"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.65,
-        "baselineSaturation": 0.2018,
-        "spikeRatio": 3.22,
-        "recentVideoCount": 13,
-        "baselineVideoCount": 33,
-        "detectedAt": "2026-12-16T15:32:16.180Z"
+        "recentSaturation": 0.4737,
+        "baselineSaturation": 0.145,
+        "spikeRatio": 3.27,
+        "recentVideoCount": 9,
+        "baselineVideoCount": 24,
+        "detectedAt": "2026-12-17T11:09:37.215Z"
       }
     },
     {
       "channelHandle": "@TheQuartering",
-      "termId": "jacky",
+      "termId": "york",
       "keywords": [
-        "jacky",
-        "jacky liang",
-        "liang",
-        "brutal"
+        "response",
+        "killing",
+        "york"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.5,
-        "baselineSaturation": 0.0934,
-        "spikeRatio": 5.35,
-        "recentVideoCount": 10,
-        "baselineVideoCount": 15,
-        "detectedAt": "2026-12-16T15:32:16.180Z"
+        "recentSaturation": 0.3158,
+        "baselineSaturation": 0.0858,
+        "spikeRatio": 3.68,
+        "recentVideoCount": 6,
+        "baselineVideoCount": 14,
+        "detectedAt": "2026-12-17T11:09:37.215Z"
       }
     },
     {
       "channelHandle": "@JeremyHambly",
-      "termId": "free",
+      "termId": "coffee brand",
       "keywords": [
         "holiday",
         "clearance",
@@ -63,12 +83,12 @@
         "holiday clearance"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.625,
-        "baselineSaturation": 0.4063,
-        "spikeRatio": 1.54,
-        "recentVideoCount": 10,
-        "baselineVideoCount": 45,
-        "detectedAt": "2026-12-16T15:32:16.180Z"
+        "recentSaturation": 0.5,
+        "baselineSaturation": 0.187,
+        "spikeRatio": 2.67,
+        "recentVideoCount": 7,
+        "baselineVideoCount": 21,
+        "detectedAt": "2026-12-17T11:09:37.215Z"
       }
     }
   ]
