@@ -891,19 +891,20 @@ function renderSale(c){
   // above the simple count of listings on sale.
   // Three headline figures, each with its own base so they can't be confused:
   //  - by units: share of units in stock on discounted listings
-  //  - by value: those units' share of stock value, both sides valued at USUAL prices
+  //  - total discount: all stock at current prices vs all stock at usual prices
+  //    (the same two totals as the Stock value card's Usual | Current tabs)
   //  - depth: average % off across the discounted units (unit-weighted)
-  let unitsAll=0, unitsSale=0, valAll=0, valSale=0, offU=0;
+  let unitsAll=0, unitsSale=0, valAll=0, valNow=0, offU=0;
   for(const r of rows){ const st=lastKnown(r.s.stock); if(st==null) continue;
-    unitsAll+=st; valAll+=st*r.usual;
-    if(r.pct>=1){ unitsSale+=st; valSale+=st*r.usual; offU+=st*r.pct; } }
+    unitsAll+=st; valAll+=st*r.usual; valNow+=st*(r.now!=null?r.now:r.usual);
+    if(r.pct>=1){ unitsSale+=st; offU+=st*r.pct; } }
   const volPct=unitsAll>0?Math.round(100*unitsSale/unitsAll):0;
-  const valPct=valAll>0?Math.round(100*valSale/valAll):0;
+  const gap=Math.max(0,valAll-valNow), totPct=valAll>0?Math.round(100*gap/valAll):0;
   const avgOff=unitsSale>0?Math.round(offU/unitsSale):0;
   document.getElementById('saleHead').innerHTML=onSale.length
     ? `<div class="sale-stat"><span class="k">By units</span><span class="v">${volPct}%</span><span class="d">of units in stock are on sale: <b>${fmtU(unitsSale)}</b> of <b>${fmtU(unitsAll)}</b></span></div>`
-     +`<div class="sale-stat"><span class="k">By value</span><span class="v">${valPct}%</span><span class="d">of stock value is on sale, valuing everything at its usual price</span></div>`
      +`<div class="sale-stat"><span class="k">Depth of discount</span><span class="v">${avgOff}%<small>off</small></span><span class="d">on average, across the units that are on sale</span></div>`
+     +`<div class="sale-stat"><span class="k">Total discount</span><span class="v">${totPct}%<small>off</small></span><span class="d">all stock is worth <b>${fmtM(gap)}</b> less at current prices than at usual prices</span></div>`
     : '';
   document.getElementById('saleFoot').textContent=onSale.length
     ? `Across ${onSale.length} of ${rows.length} listings.`
