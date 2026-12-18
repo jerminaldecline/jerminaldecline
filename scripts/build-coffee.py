@@ -45,7 +45,9 @@ Cleaning rules, and why:
 
 Usage:
   python scripts/build-coffee.py            # write public/coffee.json, print a summary
-  python scripts/build-coffee.py --commit   # + git add/commit/push to main (daily task)
+  python scripts/build-coffee.py --commit   # + git add/commit/push to main
+  python scripts/build-coffee.py --auto     # as --commit, but only once today's scan is
+                                            # complete and passes auto_gate (scheduled task)
 """
 import csv, json, os, re, sys, subprocess, collections, datetime
 from pathlib import Path
@@ -56,7 +58,9 @@ ONEDRIVE = Path(os.environ.get("USERPROFILE", "C:/Users/bradw")) / "OneDrive" / 
 AMAZON_CSV = Path(os.environ.get("COFFEE_AMAZON_CSV", ONEDRIVE / "StockTracker" / "tracker_data" / "history.csv"))
 AMAZON_CATALOG = Path(os.environ.get("COFFEE_AMAZON_CATALOG", ONEDRIVE / "StockTracker" / "tracker_data" / "products.json"))
 SHOPIFY_CSV = Path(os.environ.get("COFFEE_SHOPIFY_CSV", ONEDRIVE / "ShopifyTracker" / "data" / "shopify_history.csv"))
-COMMIT = "--commit" in sys.argv
+AUTO = "--auto" in sys.argv
+COMMIT = "--commit" in sys.argv or AUTO
+BAD_DAYS = set()   # filled by build_amazon; read by auto_gate
 
 
 def log(msg):
@@ -237,6 +241,7 @@ def build_amazon():
     # flag the bad-scan days (many listings spiking at once), then null each
     # SKU's non-persistent misreads. Raw reads remain in history.csv.
     bad_days = detect_bad_days(skus)
+    BAD_DAYS.update(bad_days)
     nulled_total = 0
     for s in skus:
         s["prices"], nulled = clean_prices(s["prices"], s["price"], bad_days)
@@ -332,6 +337,49 @@ def build_shopify():
 
 
 # ------------------------------------------------------------------ main ---
+def auto_gate(amazon, today):
+    """--auto publishes a day only once it is COMPLETE and passes sanity checks
+    (2026-12-18). Returns (ok, reason). Runs every 30 min from the scheduled task, so
+    'not complete yet' is the normal state while a scan is in progress.
+
+    Complete: every product in the catalogue has an exact reading (or an explicit
+    sold-out) dated today. Checks, set from 124 historical scan-to-scan pairs:
+      * today is not a detected bad-scan day (many prices jumping at once);
+      * total units on the items read both days moved between -15% and +30% vs the
+        previous published day (history: -9.8% .. +25.3%, the rises being restocks);
+      * no more than 12 items each moved by over half their stock and over 20 units
+        (history: at most 8, on August restock days).
+    A day that fails stays unpublished for a person to look at."""
+    if not amazon or not amazon["days"] or amazon["days"][-1] != today:
+        return False, "no reading dated today yet"
+    ids = [p["asin"] for p in json.load(open(AMAZON_CATALOG, encoding="utf-8"))] \
+        if AMAZON_CATALOG.exists() else [s["id"] for s in amazon["skus"]]
+    by_id = {s["id"]: s for s in amazon["skus"]}
+    i = len(amazon["days"]) - 1
+    missing = [a for a in ids if a not in by_id or by_id[a]["stock"][i] is None]
+    if missing:
+        return False, f"not complete yet: {len(ids) - len(missing)}/{len(ids)} exact readings today"
+    if today in BAD_DAYS:
+        return False, "VALIDATION FAILED: today's prices look like a bad scan"
+    if i == 0:
+        return True, "complete (no previous day to compare)"
+    j = i - 1
+    both = [s for s in amazon["skus"] if s["stock"][i] is not None and s["stock"][j] is not None]
+    t0 = sum(s["stock"][j] for s in both)
+    t1 = sum(s["stock"][i] for s in both)
+    pct = 100.0 * (t1 - t0) / t0 if t0 else 0.0
+    if not -15.0 <= pct <= 30.0:
+        return False, (f"VALIDATION FAILED: total units {t0} -> {t1} ({pct:+.1f}%) vs "
+                       f"{amazon['days'][j]}, outside -15%..+30%")
+    big = [s["name"] for s in both
+           if abs(s["stock"][i] - s["stock"][j]) > max(20, 0.5 * max(s["stock"][j], 1))]
+    if len(big) > 12:
+        return False, (f"VALIDATION FAILED: {len(big)} items moved by over half their stock "
+                       f"since {amazon['days'][j]} (limit 12)")
+    return True, (f"complete and valid: {len(ids)}/{len(ids)} readings, total {t0} -> {t1} "
+                  f"({pct:+.1f}%) vs {amazon['days'][j]}, {len(big)} big mover(s)")
+
+
 def main():
     amazon = build_amazon()
     shopify = build_shopify()
@@ -375,9 +423,23 @@ def main():
             f"Scan did not run or OneDrive is unsynced - not publishing stale data.")
         return 5
     log(f"freshness ok: {fresh} exact Amazon readings dated {today}")
-    if not changed:
-        log("nothing to commit")
+    if AUTO:
+        ok, why = auto_gate(amazon, today)
+        log(f"auto: {why}")
+        if not ok:
+            # Not complete yet is the normal state mid-scan -> exit 0, try again later.
+            # A failed check exits 7 so it shows in Task Scheduler's last result.
+            return 7 if why.startswith("VALIDATION FAILED") else 0
+    # Compare with what is COMMITTED, not with the file on disk: a dry run (no --commit)
+    # rewrites the file, after which an on-disk comparison said "nothing to commit" and
+    # the day never went out (hit 2026-12-12). [2026-12-18]
+    head = subprocess.run(["git", "show", "HEAD:public/coffee.json"], cwd=ROOT,
+                          capture_output=True, text=True, encoding="utf-8").stdout
+    if strip(head) == strip(text):
+        log("nothing to commit (already live)")
         return 0
+    if not changed:
+        OUT.write_text(text, encoding="utf-8")
     branch = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if branch != "main":
         log(f"ABORT commit: repo is on '{branch}', not main (data goes to main only)")
@@ -389,7 +451,7 @@ def main():
     msg = f"chore: coffee data ({datetime.date.today().isoformat()})"
     subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT, check=True)
     for attempt in range(3):   # bots push to main ~10x/day; retry the race
-        rb = subprocess.run(["git", "pull", "--rebase", "origin", "main", "-q"], cwd=ROOT)
+        rb = subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main", "-q"], cwd=ROOT)
         if rb.returncode != 0:
             subprocess.run(["git", "rebase", "--abort"], cwd=ROOT)
             log("ABORT push: rebase conflict on pull; commit left local, repo restored.")
