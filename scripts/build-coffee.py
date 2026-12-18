@@ -47,7 +47,7 @@ Usage:
   python scripts/build-coffee.py            # write public/coffee.json, print a summary
   python scripts/build-coffee.py --commit   # + git add/commit/push to main
   python scripts/build-coffee.py --auto     # as --commit, but only once today's scan is
-                                            # complete and passes auto_gate (scheduled task)
+                                            # complete and passes auto_gate (run by the scan)
 """
 import csv, json, os, re, sys, subprocess, collections, datetime
 from pathlib import Path
@@ -339,8 +339,8 @@ def build_shopify():
 # ------------------------------------------------------------------ main ---
 def auto_gate(amazon, today):
     """--auto publishes a day only once it is COMPLETE and passes sanity checks
-    (2026-12-18). Returns (ok, reason). Runs every 30 min from the scheduled task, so
-    'not complete yet' is the normal state while a scan is in progress.
+    (2026-12-18). Returns (ok, reason). Called by the scan itself when it finishes
+    with every item read, on the machine that holds this repo.
 
     Complete: every product in the catalogue has an exact reading (or an explicit
     sold-out) dated today. Checks, set from 124 historical scan-to-scan pairs:
@@ -427,8 +427,8 @@ def main():
         ok, why = auto_gate(amazon, today)
         log(f"auto: {why}")
         if not ok:
-            # Not complete yet is the normal state mid-scan -> exit 0, try again later.
-            # A failed check exits 7 so it shows in Task Scheduler's last result.
+            # Not complete -> exit 0, nothing published. A failed check exits 7 so the
+            # caller's log shows the day was refused rather than merely incomplete.
             return 7 if why.startswith("VALIDATION FAILED") else 0
     # Compare with what is COMMITTED, not with the file on disk: a dry run (no --commit)
     # rewrites the file, after which an on-disk comparison said "nothing to commit" and
