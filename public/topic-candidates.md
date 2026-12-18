@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-17
+# Topic candidates — 2026-12-18
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,15 +6,17 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 19 recent videos, 168 baseline videos
+Pool: 18 recent videos, 173 baseline videos
 
-### Cluster 1: `jacky`
+### Cluster 1: `murder`
 
-- **Recent saturation:** 12/19 videos (**63%**)
-- **Baseline saturation:** 24/168 videos (14%)
-- **Spike ratio:** 4.4x
-- **Related terms:** `jacky`, `liang`, `murder`, `brutal`, `footage`, `jacky liang`, `liang murder`
+- **Recent saturation:** 8/18 videos (**44%**)
+- **Baseline saturation:** 23/173 videos (13%)
+- **Spike ratio:** 3.3x
+- **Related terms:** `murder`, `brutal`, `backlash`, `liang murder`
 - **Sample recent videos:**
+  - 2026-12-17 — _CUSTOMERS ARE ANGRY!_  
+    Costco Joins Walmart In Massive Halal Meat Labeling Backlash Online
   - 2026-12-16 — _SHE DROPPED A TRUTH NUKE_  
     Viral Woman Destroys Every Excuse After Jacky Liang Murder Backlash
   - 2026-12-16 — _THE BACKLASH IS INSANE!_  
@@ -23,33 +25,45 @@ Pool: 19 recent videos, 168 baseline videos
     Federal Agent Charged With Murder In Alex Pretti Shooting Bombshell
   - 2026-12-16 — _THEY'RE TAKING A STAND!_  
     Asian Americans Start Arming Themselves After Jacky Liang’s Brutal Murder
-  - 2026-12-15 — _HE GOT ABSOLUTELY DESTROYED!_  
-    Don Lemon Abruptly Ends Interview After Getting Called Out Live
 
-### Cluster 2: `your`
+### Cluster 2: `teen`
 
-- **Recent saturation:** 9/19 videos (**47%**)
-- **Baseline saturation:** 24/168 videos (14%)
-- **Spike ratio:** 3.3x
-- **Related terms:** `your`, `holiday`, `clearance`, `sale`, `savings`, `plus`, `christmas`, `gift`
+- **Recent saturation:** 3/18 videos (**17%**)
+- **Baseline saturation:** 0/173 videos (0%)
+- **Spike ratio:** 58.0x
+- **Related terms:** `teen`
 - **Sample recent videos:**
-  - 2026-12-15 — _THEY'RE IN SERIOUS TROUBLE!_  
-    Kroger Fires Americans While Expanding Overseas And Now Feds Investigate
-  - 2026-12-15 — _THEY'RE FREAKING OUT!_  
-    Full Brutal Video Reveals What Happened Before Jacky Liang’s Murder
+  - 2026-12-17 — _THIS WILL BE BAD_  
+    Judge Releases Orange-Haired Teen Connected To Jacky Liang Subway Attack
   - 2026-12-14 — _CITIES WILL BURN!_  
     Judge Rejects Claim Teen Caused Jacky Liang’s Death Amid Outrage
-  - 2026-12-14 — _PLANES WILL FALL FROM THE SKY_  
-    Experts Warn Unregulated AI Could Trigger A Mass Casualty Disaster
-  - 2026-12-14 — _THIS CHANGES EVERYTHING_  
-    Brutal New Footage Reveals What Happened Before Jacky Liang’s Murder
+  - 2026-12-11 — _ANOTHER TEENAGE MOB ATTACK!?_  
+    NYC Subway Horror Happens Again As Teen Mob Attacks Straphanger
 
-### Cluster 3: `york`
+### Cluster 3: `jacky`
 
-- **Recent saturation:** 6/19 videos (**32%**)
-- **Baseline saturation:** 14/168 videos (8%)
-- **Spike ratio:** 3.7x
-- **Related terms:** `york`, `response`, `killing`
+- **Recent saturation:** 17/18 videos (**94%**)
+- **Baseline saturation:** 43/173 videos (25%)
+- **Spike ratio:** 3.8x
+- **Related terms:** `jacky`, `liang`, `your`, `holiday`, `clearance`, `sale`, `savings`, `plus`
+- **Sample recent videos:**
+  - 2026-12-17 — _CUSTOMERS ARE ANGRY!_  
+    Costco Joins Walmart In Massive Halal Meat Labeling Backlash Online
+  - 2026-12-17 — _THIS WILL BE BAD_  
+    Judge Releases Orange-Haired Teen Connected To Jacky Liang Subway Attack
+  - 2026-12-17 — _THEY WANT WAR!_  
+    New Footage Changes Everything As Olivia Quinn Fundraiser Nears $150K
+  - 2026-12-17 — _FINALLY THE TRUTH!_  
+    Mother Of Jacky Liang Suspect Faces Fury Over Shocking Neglect
+  - 2026-12-16 — _SHE DROPPED A TRUTH NUKE_  
+    Viral Woman Destroys Every Excuse After Jacky Liang Murder Backlash
+
+### Cluster 4: `killing`
+
+- **Recent saturation:** 3/18 videos (**17%**)
+- **Baseline saturation:** 3/173 videos (2%)
+- **Spike ratio:** 8.3x
+- **Related terms:** `killing`
 - **Sample recent videos:**
   - 2026-12-16 — _THE BACKLASH IS INSANE!_  
     Viral Reaction To Jacky Liang Murder Leaves Internet Completely Stunned
@@ -57,30 +71,28 @@ Pool: 19 recent videos, 168 baseline videos
     Asian Americans Start Arming Themselves After Jacky Liang’s Brutal Murder
   - 2026-12-15 — _HE GOT ABSOLUTELY DESTROYED!_  
     Don Lemon Abruptly Ends Interview After Getting Called Out Live
-  - 2026-12-15 — _A WAR IS COMING!_  
-    Jacky Liang Protester Threatened With Same Brutal Fate In Boston
-  - 2026-12-11 — _ANOTHER TEENAGE MOB ATTACK!?_  
-    NYC Subway Horror Happens Again As Teen Mob Attacks Straphanger
 
-### Cluster 4: `accused`
+### Cluster 5: `footage`
 
-- **Recent saturation:** 3/19 videos (**16%**)
-- **Baseline saturation:** 4/168 videos (2%)
-- **Spike ratio:** 5.9x
-- **Related terms:** `accused`
+- **Recent saturation:** 4/18 videos (**22%**)
+- **Baseline saturation:** 7/173 videos (4%)
+- **Spike ratio:** 5.2x
+- **Related terms:** `footage`
 - **Sample recent videos:**
-  - 2026-12-15 — _HE GOT ABSOLUTELY DESTROYED!_  
-    Don Lemon Abruptly Ends Interview After Getting Called Out Live
-  - 2026-12-11 — _THIS IS ENRAGING!_  
-    Jacky Liang’s Accused Killer Says Sorry As Self-Defense Claim Erupts
-  - 2026-12-10 — _IT'S TOTALLY OVER!_  
-    California Woman Billed Medicaid Twelve Million Then Bought A Yacht
+  - 2026-12-17 — _THEY WANT WAR!_  
+    New Footage Changes Everything As Olivia Quinn Fundraiser Nears $150K
+  - 2026-12-16 — _SHE DROPPED A TRUTH NUKE_  
+    Viral Woman Destroys Every Excuse After Jacky Liang Murder Backlash
+  - 2026-12-16 — _THEY'RE TAKING A STAND!_  
+    Asian Americans Start Arming Themselves After Jacky Liang’s Brutal Murder
+  - 2026-12-14 — _THIS CHANGES EVERYTHING_  
+    Brutal New Footage Reveals What Happened Before Jacky Liang’s Murder
 
-### Cluster 5: `inside`
+### Cluster 6: `inside`
 
-- **Recent saturation:** 3/19 videos (**16%**)
-- **Baseline saturation:** 6/168 videos (4%)
-- **Spike ratio:** 4.1x
+- **Recent saturation:** 3/18 videos (**17%**)
+- **Baseline saturation:** 6/173 videos (3%)
+- **Spike ratio:** 4.5x
 - **Related terms:** `inside`
 - **Sample recent videos:**
   - 2026-12-16 — _THEY'RE TAKING A STAND!_  
@@ -92,46 +104,32 @@ Pool: 19 recent videos, 168 baseline videos
 
 ## @JeremyHambly
 
-Pool: 14 recent videos, 114 baseline videos
+Pool: 13 recent videos, 117 baseline videos
 
-### Cluster 1: `jacky`
+### Cluster 1: `coffee brand`
 
-- **Recent saturation:** 3/14 videos (**21%**)
-- **Baseline saturation:** 1/114 videos (1%)
-- **Spike ratio:** 16.4x
-- **Related terms:** `jacky`, `liang`
+- **Recent saturation:** 8/13 videos (**62%**)
+- **Baseline saturation:** 28/117 videos (24%)
+- **Spike ratio:** 2.5x
+- **Related terms:** `brand`, `holiday`, `clearance`, `sale`, `savings`, `plus`, `get`, `your`
 - **Sample recent videos:**
-  - 2026-12-15 — _IT'S OVER FOR NEW YORK!_  
-    AOC’s Police Comments Resurface After Brutal Jacky Liang Subway Murder
-  - 2026-12-14 — _ITS SO MUCH WORSE!_  
-    Fire Mamdani Now After His Disgraceful Jacky Liang Murder Response
-  - 2026-12-10 — _CHAOS ERUPTS!_  
-    Chaos Erupts As Subway Suspect’s Mother Explodes Outside Family Court
-
-### Cluster 2: `coffee brand`
-
-- **Recent saturation:** 7/14 videos (**50%**)
-- **Baseline saturation:** 21/114 videos (18%)
-- **Spike ratio:** 2.7x
-- **Related terms:** `holiday`, `clearance`, `sale`, `savings`, `plus`, `get`, `your`, `christmas`
-- **Sample recent videos:**
+  - 2026-12-17 — _THEY FINALLY GOT HER!_  
+    Former Super Mayor Tiffany Henyard Indicted In Taxpayer Fraud Case
+  - 2026-12-17 — _BACKFIRE OFF THE CHARTS!_  
+    Tomi Lahren Gets Brutally Ratioed After Defending Netflix’s Woke Aslan
   - 2026-12-16 — _HE'S GETTING DESTROYED_  
     Caleb Hammer Faces Brutal Backlash Over Twenty Five Dollar Coffee
   - 2026-12-15 — _HASAN QUITS!_  
     Hasan Piker Admits The Online Left Has Become Completely Unlikable
   - 2026-12-15 — _IT'S OVER FOR NEW YORK!_  
     AOC’s Police Comments Resurface After Brutal Jacky Liang Subway Murder
-  - 2026-12-14 — _NO COMING BACK NOW!_  
-    Conservatives Melt Down As Matt Walsh Questions Former OnlyFans Star
-  - 2026-12-14 — _THIS IS DIGUSTING!_  
-    Asmongold Fires Back As Fansly Meltdown Explodes Across The Internet
 
-### Cluster 3: `outside`
+### Cluster 2: `police`
 
-- **Recent saturation:** 4/14 videos (**29%**)
-- **Baseline saturation:** 6/114 videos (5%)
-- **Spike ratio:** 5.1x
-- **Related terms:** `outside`, `police`
+- **Recent saturation:** 3/13 videos (**23%**)
+- **Baseline saturation:** 4/117 videos (3%)
+- **Spike ratio:** 6.1x
+- **Related terms:** `police`
 - **Sample recent videos:**
   - 2026-12-15 — _IT'S OVER FOR NEW YORK!_  
     AOC’s Police Comments Resurface After Brutal Jacky Liang Subway Murder
@@ -139,22 +137,6 @@ Pool: 14 recent videos, 114 baseline videos
     Milwaukee Mosque Shooter Exposed After Deadly Attack Livestream
   - 2026-12-11 — _THIS IS VERY BAD_  
     Armed Hero Stops Milwaukee Mosque Shooter Before Massacre Gets Worse
-  - 2026-12-10 — _CHAOS ERUPTS!_  
-    Chaos Erupts As Subway Suspect’s Mother Explodes Outside Family Court
-
-### Cluster 4: `explodes`
-
-- **Recent saturation:** 3/14 videos (**21%**)
-- **Baseline saturation:** 7/114 videos (6%)
-- **Spike ratio:** 3.3x
-- **Related terms:** `explodes`
-- **Sample recent videos:**
-  - 2026-12-14 — _THIS IS DIGUSTING!_  
-    Asmongold Fires Back As Fansly Meltdown Explodes Across The Internet
-  - 2026-12-10 — _CHAOS ERUPTS!_  
-    Chaos Erupts As Subway Suspect’s Mother Explodes Outside Family Court
-  - 2026-12-10 — _BACKLASH OFF THE CHARTS!_  
-    Turning Point Civil War Explodes As Candace Owens Watches Gleefully
 
 ---
 

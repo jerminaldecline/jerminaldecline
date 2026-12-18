@@ -1,31 +1,31 @@
 {
-  "lastUpdated": "2026-12-17T11:09:37.215Z",
+  "lastUpdated": "2026-12-18T10:42:20.687Z",
   "trackers": [
     {
       "channelHandle": "@TheQuartering",
-      "termId": "jacky",
+      "termId": "murder",
       "keywords": [
         "liang murder",
-        "jacky",
-        "jacky liang",
-        "liang",
         "murder",
         "brutal",
-        "footage"
+        "backlash"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.6316,
-        "baselineSaturation": 0.145,
-        "spikeRatio": 4.36,
-        "recentVideoCount": 12,
-        "baselineVideoCount": 24,
-        "detectedAt": "2026-12-17T11:09:37.215Z"
+        "recentSaturation": 0.4444,
+        "baselineSaturation": 0.1351,
+        "spikeRatio": 3.29,
+        "recentVideoCount": 8,
+        "baselineVideoCount": 23,
+        "detectedAt": "2026-12-18T10:42:20.687Z"
       }
     },
     {
       "channelHandle": "@TheQuartering",
-      "termId": "your",
+      "termId": "jacky",
       "keywords": [
+        "jacky",
+        "jacky liang",
+        "liang",
         "holiday",
         "clearance",
         "sale",
@@ -34,35 +34,15 @@
         "christmas",
         "gift",
         "box",
-        "mystery",
-        "coffee's holiday",
-        "holiday clearance",
-        "clearance sale"
+        "mystery"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.4737,
-        "baselineSaturation": 0.145,
-        "spikeRatio": 3.27,
-        "recentVideoCount": 9,
-        "baselineVideoCount": 24,
-        "detectedAt": "2026-12-17T11:09:37.215Z"
-      }
-    },
-    {
-      "channelHandle": "@TheQuartering",
-      "termId": "york",
-      "keywords": [
-        "response",
-        "killing",
-        "york"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.3158,
-        "baselineSaturation": 0.0858,
-        "spikeRatio": 3.68,
-        "recentVideoCount": 6,
-        "baselineVideoCount": 14,
-        "detectedAt": "2026-12-17T11:09:37.215Z"
+        "recentSaturation": 0.9444,
+        "baselineSaturation": 0.25,
+        "spikeRatio": 3.78,
+        "recentVideoCount": 17,
+        "baselineVideoCount": 43,
+        "detectedAt": "2026-12-18T10:42:20.687Z"
       }
     },
     {
@@ -83,12 +63,12 @@
         "holiday clearance"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.5,
-        "baselineSaturation": 0.187,
-        "spikeRatio": 2.67,
-        "recentVideoCount": 7,
-        "baselineVideoCount": 21,
-        "detectedAt": "2026-12-17T11:09:37.215Z"
+        "recentSaturation": 0.6154,
+        "baselineSaturation": 0.2415,
+        "spikeRatio": 2.55,
+        "recentVideoCount": 8,
+        "baselineVideoCount": 28,
+        "detectedAt": "2026-12-18T10:42:20.687Z"
       }
     }
   ]
