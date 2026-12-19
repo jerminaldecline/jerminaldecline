@@ -1,22 +1,22 @@
 {
  "_note": "Measured yield of paid promotion: how many views one campaign-day actually buys. Derived by comparing view counts across a known campaign window against the video's own dormant baseline, for campaigns inside the snapshot era on videos at least 14 days old (younger than that, launch traffic and paid traffic cannot be separated). Replaces pricing \"excess views over the month's median\", which credited organic outperformance to advertising and overstated the total several-fold.",
- "_generated": "2026-12-18",
+ "_generated": "2026-12-19",
  "method": "view gain across the campaign window plus a 2-day tail (clamped so it cannot reach the next campaign), minus the video's dormant baseline; divided by the campaign's own length, so the rate is per day of advertising",
  "tailDays": 2,
  "snapshotEra": {
   "from": "2026-06-11",
-  "to": "2026-12-18",
-  "snapshots": 374
+  "to": "2026-12-19",
+  "snapshots": 377
  },
  "ageMinDays": 14,
  "sample": {
   "campaigns": 16,
-  "campaignDays": 55,
-  "adViews": 290254
+  "campaignDays": 56,
+  "adViews": 305628
  },
  "viewsPerCampaignDay": {
-  "low": 72,
-  "central": 5277,
+  "low": 864,
+  "central": 5458,
   "high": 11127
  },
  "cpvUSD": {
@@ -40,7 +40,7 @@
   "xXVaYfbSwgA": 4,
   "ylmhShFD48Q": 4,
   "Sr0WmHdxJvs": 55,
-  "FiLs5ovIfts": 66,
+  "FiLs5ovIfts": 67,
   "5CwhyEC_nz0": 16,
   "kT0UsZpuKaU": 17,
   "O_LjCrLlUAw": 7,
@@ -330,25 +330,25 @@
    "from": "2026-12-17",
    "to": "2026-12-17",
    "days": 1,
-   "observedTo": "2026-12-18",
-   "observedDays": 2,
-   "gain": 2952,
+   "observedTo": "2026-12-19",
+   "observedDays": 3,
+   "gain": 3090,
    "baselinePerDay": 1,
-   "adViews": 2950,
-   "perDay": 2950
+   "adViews": 3087,
+   "perDay": 3087
   },
   {
    "id": "FiLs5ovIfts",
    "title": "Walmart ABANDONS Middle Class & Opens \"Dark Stores\" You Can't Even Enter!",
    "from": "2026-12-17",
-   "to": "2026-12-17",
-   "days": 1,
-   "observedTo": "2026-12-18",
-   "observedDays": 2,
-   "gain": 72,
+   "to": "2026-12-18",
+   "days": 2,
+   "observedTo": "2026-12-19",
+   "observedDays": 3,
+   "gain": 15344,
    "baselinePerDay": 0,
-   "adViews": 72,
-   "perDay": 72
+   "adViews": 15344,
+   "perDay": 7672
   },
   {
    "id": "STP7kMdw6Tg",
@@ -356,12 +356,12 @@
    "from": "2026-12-17",
    "to": "2026-12-17",
    "days": 1,
-   "observedTo": "2026-12-18",
-   "observedDays": 2,
-   "gain": 1005,
+   "observedTo": "2026-12-19",
+   "observedDays": 3,
+   "gain": 1023,
    "baselinePerDay": 53,
-   "adViews": 899,
-   "perDay": 899
+   "adViews": 864,
+   "perDay": 864
   }
  ]
 }
