@@ -1,31 +1,31 @@
 {
-  "lastUpdated": "2026-12-18T10:42:20.687Z",
+  "lastUpdated": "2026-12-19T10:13:45.588Z",
   "trackers": [
-    {
-      "channelHandle": "@TheQuartering",
-      "termId": "murder",
-      "keywords": [
-        "liang murder",
-        "murder",
-        "brutal",
-        "backlash"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.4444,
-        "baselineSaturation": 0.1351,
-        "spikeRatio": 3.29,
-        "recentVideoCount": 8,
-        "baselineVideoCount": 23,
-        "detectedAt": "2026-12-18T10:42:20.687Z"
-      }
-    },
     {
       "channelHandle": "@TheQuartering",
       "termId": "jacky",
       "keywords": [
+        "liang murder",
         "jacky",
         "jacky liang",
+        "murder",
         "liang",
+        "brutal",
+        "backlash"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.75,
+        "baselineSaturation": 0.155,
+        "spikeRatio": 4.84,
+        "recentVideoCount": 12,
+        "baselineVideoCount": 26,
+        "detectedAt": "2026-12-19T10:13:45.588Z"
+      }
+    },
+    {
+      "channelHandle": "@TheQuartering",
+      "termId": "holiday",
+      "keywords": [
         "holiday",
         "clearance",
         "sale",
@@ -34,15 +34,18 @@
         "christmas",
         "gift",
         "box",
-        "mystery"
+        "mystery",
+        "coffee's holiday",
+        "holiday clearance",
+        "clearance sale"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.9444,
-        "baselineSaturation": 0.25,
-        "spikeRatio": 3.78,
-        "recentVideoCount": 17,
-        "baselineVideoCount": 43,
-        "detectedAt": "2026-12-18T10:42:20.687Z"
+        "recentSaturation": 0.625,
+        "baselineSaturation": 0.3713,
+        "spikeRatio": 1.68,
+        "recentVideoCount": 10,
+        "baselineVideoCount": 63,
+        "detectedAt": "2026-12-19T10:13:45.588Z"
       }
     },
     {
@@ -63,12 +66,12 @@
         "holiday clearance"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.6154,
-        "baselineSaturation": 0.2415,
-        "spikeRatio": 2.55,
+        "recentSaturation": 0.8,
+        "baselineSaturation": 0.4009,
+        "spikeRatio": 2,
         "recentVideoCount": 8,
-        "baselineVideoCount": 28,
-        "detectedAt": "2026-12-18T10:42:20.687Z"
+        "baselineVideoCount": 46,
+        "detectedAt": "2026-12-19T10:13:45.588Z"
       }
     }
   ]
