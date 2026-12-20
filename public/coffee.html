@@ -95,6 +95,7 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .kpi-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--label);margin-bottom:0.35rem}
 .kpi-num{font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums}
 .kpi-sub{font-size:0.76rem;color:var(--subtext);margin-top:0.35rem;line-height:1.35}
+.kpi-note{font-size:0.72rem;color:var(--text-dim);margin-top:0.45rem;line-height:1.3}
 .kpi-num.net{color:var(--up)}
 /* Price basis tabs inside the Stock value card: usual (modal) price or today's price. */
 .kpi-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:0.3rem 0.4rem;margin:0.45rem 0 0.3rem;font-size:0.72rem;color:var(--subtext)}
@@ -298,14 +299,14 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
     <div class="ctl"><span class="ctl-label">Assumed profit margin</span>
       <div class="margin">
         <div class="seg" role="group" aria-label="Margin basis">
-          <button type="button" data-mb="pct" aria-pressed="false">% of sales</button>
+          <button type="button" data-mb="pct" aria-pressed="false">% of value</button>
           <button type="button" data-mb="bag" aria-pressed="true">$ a bag</button>
         </div>
         <span class="margin-pct" id="marginPct" hidden><input type="range" id="marginRange" min="0" max="100" step="1" value="15" aria-label="Margin percent">
         <input type="number" id="marginNum" min="0" max="100" step="1" value="15" aria-label="Margin percent"><span>%</span></span>
         <span class="margin-bag" id="marginBag"><span class="seg tight" role="group" aria-label="Profit per bag">
           <button type="button" data-bag="1" aria-pressed="true">$1</button><button type="button" data-bag="2" aria-pressed="false">$2</button><button type="button" data-bag="3" aria-pressed="false">$3</button><button type="button" data-bag="4" aria-pressed="false">$4</button><button type="button" data-bag="5" aria-pressed="false">$5</button>
-        </span><span class="margin-claim">$1 is his claim<i class="info" data-tip="He has said he makes about a dollar a bag. In this mode every unit sold — a box of K-cups included — earns the amount you pick, whatever its price. $1 is the figure he has given; the higher amounts let you see the totals at a larger profit per bag.">i</i></span></span>
+        </span><span class="margin-claim">$1 is his claim<i class="info" data-tip="He has said he makes about a dollar a bag. In this mode every unit leaving — a box of K-cups included — is treated as a sale that earns the amount you pick, whatever its price. $1 is the figure he has given; the higher amounts let you see the totals at a larger profit per bag.">i</i></span></span>
       </div></div>
     <div class="ctl"><span class="ctl-label">Storage rate</span>
       <div class="seg" role="group" aria-label="Storage season">
@@ -437,7 +438,8 @@ const dayMs=864e5, toT=d=>Date.parse(d+'T00:00:00Z');
 // before it, so the span starts there. Scans are not daily, so never count readings as days.
 function calDays(days,i0,i1){ const from=i0>0?toT(days[i0-1]):toT(days[i0])-dayMs; return Math.max(1,Math.round((toT(days[i1])-from)/dayMs)); }
 const sum=a=>a.reduce((x,y)=>x+y,0);
-// Net is either a share of gross sales, or his own claim of a dollar a unit.
+// Net is either a share of the value of units leaving, or his own claim of a dollar a
+// unit. Both treat every unit leaving as a sale, which the cards say out loud (2026-12-20).
 const netOf=(gross,units)=>state.mode==='bag'?units*state.bag:gross*state.margin/100;
 const netLabel=()=>state.mode==='bag'?'at $'+state.bag+' a bag':'at '+state.margin+'%';
 
@@ -723,16 +725,16 @@ function renderKpis(c,A,P){
     : valNow ? `${fmtM(gapAbs)} (${gapPct}%) ${gap>0?'less':'more'} than at usual price`
     : `${fmtM(gapAbs)} ${gap>0?'more':'less'} than at current prices`;
   const tiles=[
-    [`Units leaving <i class="info" data-tip="Units that left the listings' stock, a few at a time, between one reading and the next. The business doesn't report sales, and a stock count can't tell why a unit left: most are probably sold, but some may have been thrown away as damaged or out of date, pulled back by the seller, or moved to another warehouse or another shop. All of them look the same in the count, so all of them are included. Customer returns aren't subtracted: a returned unit comes back as stock added. It can also run low, because units leaving and a restock between two readings cancel out. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units), state.bulk?`includes ${fmtU(moved)} that left in one go`:(moved?`another ${fmtU(moved)} left in one go, not counted`:''))],
+    [`Units leaving <i class="info" data-tip="Units that left the listings' stock, a few at a time, between one reading and the next. The business doesn't report sales, and a stock count can't tell why a unit left: most are probably sold, but some may have been thrown away as damaged or out of date, pulled back by the seller, or moved to another warehouse or another shop. All of them look the same in the count, so all of them are included. Customer returns aren't subtracted: a returned unit comes back as stock added. It can also run low, because units leaving and a restock between two readings cancel out. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units), state.bulk?`includes ${fmtU(moved)} that left in one go`:(moved?`another ${fmtU(moved)} left in one go, not counted`:'')), '', "Could be sales, disposals or stock moved elsewhere — the count can't tell which, so don't read it as a sales figure."],
     [`Value of units leaving <i class="info" data-tip="Units leaving × the price on the listing when each one left (a clearance price that held for a few days counts at that price). Not a figure from the business, and not sales: units that left without being sold brought in nothing. Even if every one was sold, this is before Amazon's fees, and Subscribe &amp; Save and coupon discounts, which we can't see, would make it lower.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/cd)} a day`:'', P&&deltaHtml(gross,P.grossAll))],
-    [(state.mode==='bag'&&state.bag===1?'Profit if his $1 a bag held':'Profit '+netLabel())+` <i class="info" data-tip="${state.mode==='bag'?'Not a figure from the business. Each unit sold earns the dollar amount per bag he says he makes, except units sold at half his usual price or less, which count as $0: at those prices Amazon\'s own selling and fulfilment fees take most of the sale, so a dollar of profit on them is not plausible. The other view takes a share of gross sales instead.':'Not a figure from the business: the share of estimated gross sales set in the controls above. It does not take off Amazon\'s fees or what the stock cost him separately; the share is meant to stand for what is left after both.'}">i</i>`, fmtM(net), j(state.mode==='bag'?`${state.bag===1?'his claim: ':''}$${state.bag} on each unit sold above half price`:`if he keeps ${state.margin}% of gross sales`, state.mode==='bag'&&A.cheapU?`${fmtU(A.cheapU)} sold at half price or less count as $0`:'', state.mode==='bag'&&nd>1?`≈ ${fmtM(net/cd)} a day`:'', P&&deltaHtml(net,netOf(P.grossAll,P.fullU))), 'net'],
+    [(state.mode==='bag'&&state.bag===1?'Profit if his $1 a bag held':'Profit '+netLabel())+` <i class="info" data-tip="${state.mode==='bag'?'Not a figure from the business, and it treats every unit leaving as a sale. Each one earns the dollar amount per bag he says he makes, except units that left at half his usual price or less, which count as $0: at those prices Amazon\'s own selling and fulfilment fees take most of the sale, so a dollar of profit on them is not plausible. The other view takes a share of the value of units leaving instead.':'Not a figure from the business: the share, set in the controls above, of the value of units leaving, treating every unit as sold. It does not take off Amazon\'s fees or what the stock cost him separately; the share is meant to stand for what is left after both.'}">i</i>`, fmtM(net), j(state.mode==='bag'?`${state.bag===1?'his claim: ':''}$${state.bag} on each unit that left above half price`:`if he keeps ${state.margin}% of the value leaving`, state.mode==='bag'&&A.cheapU?`${fmtU(A.cheapU)} that left at half price or less count as $0`:'', state.mode==='bag'&&nd>1?`≈ ${fmtM(net/cd)} a day`:'', P&&deltaHtml(net,netOf(P.grossAll,P.fullU))), 'net', "Counts every unit leaving as a sale, so this is an upper bound, not a figure from the business."],
     [`Stock added <i class="info" data-tip="Every rise in a listing's stock from one reading to the next. Mostly deliveries, but it also includes customer returns and stock Amazon finds or moves back, so not all of it is new stock. Stock that left in one go and came back within four weeks is not counted.">i</i>`, fmtU(A.restU), j('units', P&&deltaHtml(A.restU,P.restU), A.retU?`${fmtU(A.retU)} that left and came back not counted`:'')],
     ['Units in stock now', oh, A.ohDelta?`<b>${A.ohDelta>0?'▲':'▼'} ${fmtU(Math.abs(A.ohDelta))}</b> over the period`:''],
     [`Stock value at his asking price <i class="info" data-tip="Units in stock now × the price he asks for each listing — a total at his own prices, not what the stock cost him, is worth, or has sold for. Usual: the listing's most common in-stock price. Current: the latest price seen on it while in stock, so discounts running now are counted. On-hand stock only; it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(valNow?A.onHandValNow:A.onHandVal), valTabs+valNote],
     [`Current est. storage / mo <i class="info" data-tip="Rough Amazon FBA storage cost: units on hand × each listing's size in cubic feet × Amazon's published monthly rate (standard-size $0.78/cu ft Jan–Sep, $2.40 Oct–Dec). Cubic feet come from the listings' stated package dimensions — the K-cup box, 12 oz and 5 lb bags measured, the 24-pack and 7 oz estimated. Base rate only: the utilization and aged-inventory surcharges are extra, so treat it as a floor. It is a monthly figure for the stock on hand right now — it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(storeCost), j('Amazon FBA · '+(state.store==='peak'?'Oct–Dec peak':'Jan–Sep')+' rate', `${fmtU(A.onHandCuft)} cu ft × $${storeRate.toFixed(2)}/cu ft`)],
     ['Listings in stock', String(A.inStock), j(`of ${A.inStock+A.oos+A.unknown}`, `${A.oos} out of stock`, A.unknown?`${A.unknown} never read`:'')],
   ];
-  document.getElementById('kpis').innerHTML=tiles.map(t=>`<div class="kpi"><div class="kpi-label">${t[0]}</div><div class="kpi-num ${t[3]||''}">${t[1]}</div><div class="kpi-sub">${t[2]}</div></div>`).join('');
+  document.getElementById('kpis').innerHTML=tiles.map(t=>`<div class="kpi"><div class="kpi-label">${t[0]}</div><div class="kpi-num ${t[3]||''}">${t[1]}</div><div class="kpi-sub">${t[2]}</div>${t[4]?`<div class="kpi-note">${t[4]}</div>`:''}</div>`).join('');
 }
 
 // The channel day indexes behind one bar (one day, or every day in the week).
@@ -867,7 +869,7 @@ function renderDetail(c,A){
   const s=r.s, days=A.days, cap=capOf(s);
   el.hidden=false;
   el.innerHTML=`<div class="detail-head"><div><div class="panel-title">${esc(s.name)}${s.variant?' · '+esc(s.variant):''}</div>
-      <div class="detail-stats">${esc(s.family)}${s.size?' · '+esc(s.size):''} · usual price <b>${fmtP(s.price)}</b> · period: left <b>${fmtU(r.sold)}</b>${r.bulk&&!state.bulk?`, left in one go <b>${fmtU(r.bulk)}</b>`:''}, added <b>${fmtU(r.rest)}</b> · gross sales <b>${fmtM(r.gross)}</b>, profit ${netLabel()} <b>${fmtM(netOf(r.gross,r.full))}</b> · <a href="${esc(s.url)}" target="_blank" rel="noopener">listing ↗</a></div></div>
+      <div class="detail-stats">${esc(s.family)}${s.size?' · '+esc(s.size):''} · usual price <b>${fmtP(s.price)}</b> · period: left <b>${fmtU(r.sold)}</b>${r.bulk&&!state.bulk?`, left in one go <b>${fmtU(r.bulk)}</b>`:''}, added <b>${fmtU(r.rest)}</b> · value leaving <b>${fmtM(r.gross)}</b>, profit ${netLabel()} <b>${fmtM(netOf(r.gross,r.full))}</b> · <a href="${esc(s.url)}" target="_blank" rel="noopener">listing ↗</a></div></div>
       <button type="button" class="detail-close" id="detailClose">Close</button></div>
     <div class="two"><div><div class="panel-sub">Stock on hand</div>${lineChart(days,s.stock.slice(A.i0,A.i1+1),{color:'var(--brand)',label:'Stock',cap})}</div>
       <div><div class="panel-sub">Price as read</div>${lineChart(days,s.prices.slice(A.i0,A.i1+1),{color:'var(--accent-2)',label:'Price',money:true})}</div></div>`;
@@ -992,7 +994,7 @@ function render(){
   renderKpis(c,A,P);
   document.getElementById('movSub').textContent=periodLabel(A,S)+'. Both lanes share one scale, so a taller bar always means more units. Top: units leaving a few at a time, mostly sales. Bottom: stock added (grey, mostly deliveries but also customer returns) and any large sudden drops (amber) — amounts big enough that they might be bulk orders or stock being moved rather than ordinary sales. Amber shading across the top lane marks sale windows: a fifth or more of the stock discounted by a quarter or more.'+(A.retU?` ${fmtU(A.retU)} units that left and came back within four weeks are left out of both.`:'');
   document.getElementById('movChart').innerHTML=movementsChart(S);
-  document.getElementById('revSub').textContent=`Units leaving × the price on the listing when each one left. The solid part is the profit ${netLabel()}${state.mode==='bag'&&state.bag===1?', which is what he says he makes':''}${state.mode==='bag'?', counting nothing on units sold at half price or less':''}${state.bulk?'; big sudden drops are counted as sold':''}${S.weekly?' · by week':''}.`;
+  document.getElementById('revSub').textContent=`Units leaving × the price on the listing when each one left. The solid part is the profit ${netLabel()}${state.mode==='bag'&&state.bag===1?' — the figure he says he makes — ':' '}if every unit leaving was a sale${state.mode==='bag'?', counting nothing on units that left at half price or less':''}${state.bulk?'; big sudden drops are counted as leaving':''}${S.weekly?' · by week':''}.`;
   document.getElementById('revNetLeg').textContent='Profit '+netLabel();
   document.getElementById('revChart').innerHTML=revenueChart(S);
   renderDayView(c,A,S);
