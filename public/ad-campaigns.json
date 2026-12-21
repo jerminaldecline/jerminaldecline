@@ -1,11 +1,11 @@
 {
  "_note": "Per-video advertising history from the Google Ads Transparency Centre. Each creative is one ad entry with its own first/last-shown dates, so a video promoted repeatedly shows a run count above 1. Independent of ad-ledger.json, which infers bursts from view snapshots and only reaches back to 2026-06-11.",
  "_method": "SearchCreatives capture; each creative's preview resolved to its video; creatives are kept on record after the Centre drops them, so history only grows",
- "_generated": "2026-12-20",
+ "_generated": "2026-12-21",
  "advertiser": "Marketing Sheriff",
- "creatives": 204,
- "creativesOnRecord": 233,
- "resolved": 202,
+ "creatives": 208,
+ "creativesOnRecord": 237,
+ "resolved": 206,
  "unresolved": 2,
  "trackingFrom": "2025-10-21",
  "videos": {
@@ -299,7 +299,7 @@
    "last": "2026-12-17"
   },
   "FiLs5ovIfts": {
-   "runs": 16,
+   "runs": 17,
    "windows": [
     [
      "2025-12-10",
@@ -364,10 +364,14 @@
     [
      "2026-12-17",
      "2026-12-18"
+    ],
+    [
+     "2026-12-20",
+     "2026-12-21"
     ]
    ],
    "first": "2025-12-10",
-   "last": "2026-12-18"
+   "last": "2026-12-21"
   },
   "5CwhyEC_nz0": {
    "runs": 1,
@@ -1827,15 +1831,41 @@
    "last": "2026-12-17"
   },
   "PtPh0jS3RuM": {
-   "runs": 1,
+   "runs": 2,
    "windows": [
     [
      "2026-12-17",
      "2026-12-18"
+    ],
+    [
+     "2026-12-20",
+     "2026-12-20"
     ]
    ],
    "first": "2026-12-17",
-   "last": "2026-12-18"
+   "last": "2026-12-20"
+  },
+  "p5HcYKPI1rk": {
+   "runs": 1,
+   "windows": [
+    [
+     "2026-12-20",
+     "2026-12-20"
+    ]
+   ],
+   "first": "2026-12-20",
+   "last": "2026-12-20"
+  },
+  "nf3ToIrsqQk": {
+   "runs": 1,
+   "windows": [
+    [
+     "2026-12-20",
+     "2026-12-20"
+    ]
+   ],
+   "first": "2026-12-20",
+   "last": "2026-12-20"
   }
  }
 }
