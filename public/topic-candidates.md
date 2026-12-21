@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-20
+# Topic candidates — 2026-12-21
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,13 +6,13 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 16 recent videos, 166 baseline videos
+Pool: 16 recent videos, 162 baseline videos
 
 ### Cluster 1: `jacky`
 
 - **Recent saturation:** 12/16 videos (**75%**)
-- **Baseline saturation:** 26/166 videos (16%)
-- **Spike ratio:** 4.7x
+- **Baseline saturation:** 26/162 videos (16%)
+- **Spike ratio:** 4.6x
 - **Related terms:** `jacky`, `liang`, `murder`, `brutal`, `backlash`, `jacky liang`, `liang murder`
 - **Sample recent videos:**
   - 2026-12-17 — _CUSTOMERS ARE ANGRY!_  
@@ -29,7 +29,7 @@ Pool: 16 recent videos, 166 baseline videos
 ### Cluster 2: `holiday`
 
 - **Recent saturation:** 10/16 videos (**63%**)
-- **Baseline saturation:** 59/166 videos (36%)
+- **Baseline saturation:** 55/162 videos (34%)
 - **Spike ratio:** 1.8x
 - **Related terms:** `holiday`, `clearance`, `sale`, `savings`, `plus`, `christmas`, `gift`, `box`
 - **Sample recent videos:**
@@ -47,8 +47,8 @@ Pool: 16 recent videos, 166 baseline videos
 ### Cluster 3: `killing`
 
 - **Recent saturation:** 3/16 videos (**19%**)
-- **Baseline saturation:** 3/166 videos (2%)
-- **Spike ratio:** 8.9x
+- **Baseline saturation:** 3/162 videos (2%)
+- **Spike ratio:** 8.7x
 - **Related terms:** `killing`
 - **Sample recent videos:**
   - 2026-12-16 — _THE BACKLASH IS INSANE!_  
@@ -61,8 +61,8 @@ Pool: 16 recent videos, 166 baseline videos
 ### Cluster 4: `footage`
 
 - **Recent saturation:** 4/16 videos (**25%**)
-- **Baseline saturation:** 7/166 videos (4%)
-- **Spike ratio:** 5.6x
+- **Baseline saturation:** 5/162 videos (3%)
+- **Spike ratio:** 7.4x
 - **Related terms:** `footage`
 - **Sample recent videos:**
   - 2026-12-17 — _THEY WANT WAR!_  
@@ -76,14 +76,14 @@ Pool: 16 recent videos, 166 baseline videos
 
 ## @JeremyHambly
 
-Pool: 9 recent videos, 112 baseline videos
+Pool: 9 recent videos, 109 baseline videos
 
 ### Cluster 1: `coffee brand`
 
 - **Recent saturation:** 8/9 videos (**89%**)
-- **Baseline saturation:** 42/112 videos (38%)
-- **Spike ratio:** 2.4x
-- **Related terms:** `brand`, `holiday`, `clearance`, `sale`, `savings`, `plus`, `get`, `your`
+- **Baseline saturation:** 46/109 videos (42%)
+- **Spike ratio:** 2.1x
+- **Related terms:** `brand`, `coffee`, `holiday`, `clearance`, `sale`, `savings`, `plus`, `get`
 - **Sample recent videos:**
   - 2026-12-17 — _THEY FINALLY GOT HER!_  
     Former Super Mayor Tiffany Henyard Indicted In Taxpayer Fraud Case
