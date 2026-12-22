@@ -1,14 +1,14 @@
 {
  "_note": "Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, so the Overview can compare like with like while a month is still running. prev is recomputed from the snapshot dump nearest to one calendar month before the live reading, with the page's own formulas; yoy has no dump and carries only the publish-date and duration figures. Built by scripts/build-month-to-date.js.",
- "generated": "2026-12-22T16:39:57.254Z",
+ "generated": "2026-12-22T21:25:26.206Z",
  "month": "2026-12",
  "dom": 22,
- "liveAt": "2026-12-22T16:38:06.089Z",
+ "liveAt": "2026-12-22T21:23:47.817Z",
  "prev": {
   "month": "2026-11",
-  "asOf": "2026-11-22T17:05:41.092Z",
-  "dump": "2026-11-22-PM.json.gz",
-  "offsetHours": 0.5
+  "asOf": "2026-11-23T00:10:53.313Z",
+  "dump": "2026-11-23-AM.json.gz",
+  "offsetHours": 2.8
  },
  "yoy": {
   "month": "2025-12",
@@ -19,26 +19,26 @@
   "ALL": {
    "prev": {
     "n": 133,
-    "tot": 10163847,
-    "med": 54779,
-    "engaged": 4910071,
-    "engagedMed": 26463,
+    "tot": 10202498,
+    "med": 54940,
+    "engaged": 4928743,
+    "engagedMed": 26541,
     "lv": 4,
-    "comments": 74176,
+    "comments": 74252,
     "avglen": 12.7,
     "runtime": 28.4,
-    "lrevlo": 3857,
-    "lrevhi": 6706,
+    "lrevlo": 3871,
+    "lrevhi": 6732,
     "srevlo": 105,
-    "srevhi": 368,
+    "srevhi": 369,
     "shorts": {
      "n": 101,
-     "v": 5250113,
-     "med": 12859
+     "v": 5267748,
+     "med": 12861
     }
    },
    "yoy": {
-    "n": 91,
+    "n": 94,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -46,7 +46,7 @@
     "lv": null,
     "comments": null,
     "avglen": 12.4,
-    "runtime": 35.1,
+    "runtime": 36.9,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
@@ -61,26 +61,26 @@
   "@TheQuartering": {
    "prev": {
     "n": 73,
-    "tot": 8180781,
-    "med": 92689,
-    "engaged": 3952068,
-    "engagedMed": 44777,
+    "tot": 8195147,
+    "med": 93594,
+    "engaged": 3959008,
+    "engagedMed": 45214,
     "lv": 3.8,
-    "comments": 64612,
+    "comments": 64656,
     "avglen": 13.7,
     "runtime": 16.9,
-    "lrevlo": 3104,
-    "lrevhi": 5398,
+    "lrevlo": 3110,
+    "lrevhi": 5407,
     "srevlo": 16,
     "srevhi": 57,
     "shorts": {
      "n": 33,
-     "v": 811126,
-     "med": 18458
+     "v": 813567,
+     "med": 18461
     }
    },
    "yoy": {
-    "n": 61,
+    "n": 63,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -88,7 +88,7 @@
     "lv": null,
     "comments": null,
     "avglen": 12.3,
-    "runtime": 12.8,
+    "runtime": 13.2,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
@@ -103,22 +103,22 @@
   "@JeremyHambly": {
    "prev": {
     "n": 46,
-    "tot": 1483340,
-    "med": 19476,
-    "engaged": 716589,
-    "engagedMed": 9408,
+    "tot": 1502633,
+    "med": 19466,
+    "engaged": 725910,
+    "engagedMed": 9404,
     "lv": 4.7,
-    "comments": 8310,
+    "comments": 8336,
     "avglen": 11.9,
     "runtime": 8.9,
-    "lrevlo": 563,
-    "lrevhi": 979,
+    "lrevlo": 570,
+    "lrevhi": 991,
     "srevlo": 26,
-    "srevhi": 91,
+    "srevhi": 92,
     "shorts": {
      "n": 34,
-     "v": 1307125,
-     "med": 8842.5
+     "v": 1312816,
+     "med": 8852.5
     }
    },
    "yoy": {
@@ -229,34 +229,34 @@
   "@QuarteringLive": {
    "prev": {
     "n": 14,
-    "tot": 499726,
-    "med": 14532,
-    "engaged": 241414,
-    "engagedMed": 7020,
+    "tot": 504718,
+    "med": 14560,
+    "engaged": 243825,
+    "engagedMed": 7034,
     "lv": 3,
-    "comments": 1254,
+    "comments": 1260,
     "avglen": 11.3,
     "runtime": 2.7,
-    "lrevlo": 190,
-    "lrevhi": 330,
+    "lrevlo": 192,
+    "lrevhi": 333,
     "srevlo": 63,
-    "srevhi": 219,
+    "srevhi": 220,
     "shorts": {
      "n": 34,
-     "v": 3131862,
-     "med": 18592.5
+     "v": 3141365,
+     "med": 18595
     }
    },
    "yoy": {
-    "n": 17,
+    "n": 18,
     "tot": null,
     "med": null,
     "engaged": null,
     "engagedMed": null,
     "lv": null,
     "comments": null,
-    "avglen": 74.2,
-    "runtime": 19.8,
+    "avglen": 76.2,
+    "runtime": 21.2,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
