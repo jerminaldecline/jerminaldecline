@@ -52,6 +52,23 @@ Usage:
 import csv, json, os, re, sys, subprocess, collections, datetime
 from pathlib import Path
 
+
+def scan_today():
+    """The scanner's date. history.csv rows are stamped in Wisconsin time (US Central)
+    whichever machine ran the scan, so the freshness guard and the commit message must
+    read the same clock: a scan started at 01:00 UK is 19:00 the previous day there, and
+    the PC's own date would call it stale (2026-12-22). UTC-6, or UTC-5 from the second
+    Sunday in March to the first Sunday in November at 2 am local, as the scanner does."""
+    utc = datetime.datetime.now(datetime.timezone.utc)
+
+    def nth_sunday(month, n):
+        first = datetime.date(utc.year, month, 1)
+        return first + datetime.timedelta(days=(6 - first.weekday()) % 7 + 7 * (n - 1))
+    dst_start = datetime.datetime.combine(nth_sunday(3, 2), datetime.time(8), datetime.timezone.utc)   # 2 am CST
+    dst_end = datetime.datetime.combine(nth_sunday(11, 1), datetime.time(7), datetime.timezone.utc)    # 2 am CDT
+    offset = -5 if dst_start <= utc < dst_end else -6
+    return (utc + datetime.timedelta(hours=offset)).date().isoformat()
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "coffee.json"
 ONEDRIVE = Path(os.environ.get("USERPROFILE", "C:/Users/bradw")) / "OneDrive" / "Desktop" / "Project FIles" / "StockTracker"
@@ -414,12 +431,13 @@ def main():
     # "generated" stamp as if they were today's. Refuse to push a day with no reading
     # of its own. A healthy day lands 76/76 exact readings; the failure is a clean
     # zero, so this trips only when today's scan is genuinely missing. Fail closed.
-    today = datetime.date.today().isoformat()
+    # "Today" is the scanner's day, not this PC's: see scan_today().
+    today = scan_today()
     fresh = sum(1 for s in amazon["skus"] for d, v in zip(amazon["days"], s["stock"])
                 if d == today and v is not None) if amazon else 0
     if not fresh:
         newest = amazon["days"][-1] if amazon and amazon["days"] else "none"
-        log(f"ABORT commit: no Amazon reading dated today ({today}); newest is {newest}. "
+        log(f"ABORT commit: no Amazon reading dated today ({today}, scanner's clock); newest is {newest}. "
             f"Scan did not run or OneDrive is unsynced - not publishing stale data.")
         return 5
     log(f"freshness ok: {fresh} exact Amazon readings dated {today}")
@@ -448,7 +466,7 @@ def main():
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         log("nothing staged")
         return 0
-    msg = f"chore: coffee data ({datetime.date.today().isoformat()})"
+    msg = f"chore: coffee data ({today})"
     subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT, check=True)
     for attempt in range(3):   # bots push to main ~10x/day; retry the race
         rb = subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main", "-q"], cwd=ROOT)
