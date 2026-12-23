@@ -1,28 +1,44 @@
 {
-  "lastUpdated": "2026-12-22T11:56:17.569Z",
+  "lastUpdated": "2026-12-23T11:43:18.902Z",
   "trackers": [
     {
       "channelHandle": "@TheQuartering",
-      "termId": "jacky",
+      "termId": "against",
       "keywords": [
-        "killing",
-        "jacky",
-        "jacky liang",
-        "murder",
-        "liang"
+        "against",
+        "state"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.5333,
-        "baselineSaturation": 0.0772,
-        "spikeRatio": 6.91,
-        "recentVideoCount": 8,
-        "baselineVideoCount": 12,
-        "detectedAt": "2026-12-22T11:56:17.569Z"
+        "recentSaturation": 0.3571,
+        "baselineSaturation": 0.059,
+        "spikeRatio": 6.05,
+        "recentVideoCount": 5,
+        "baselineVideoCount": 9,
+        "detectedAt": "2026-12-23T11:43:18.902Z"
       }
     },
     {
       "channelHandle": "@TheQuartering",
-      "termId": "holiday",
+      "termId": "jacky",
+      "keywords": [
+        "murder",
+        "backlash",
+        "jacky",
+        "jacky liang",
+        "liang"
+      ],
+      "detectorMeta": {
+        "recentSaturation": 0.4286,
+        "baselineSaturation": 0.1335,
+        "spikeRatio": 3.21,
+        "recentVideoCount": 6,
+        "baselineVideoCount": 21,
+        "detectedAt": "2026-12-23T11:43:18.902Z"
+      }
+    },
+    {
+      "channelHandle": "@TheQuartering",
+      "termId": "your",
       "keywords": [
         "holiday",
         "clearance",
@@ -38,38 +54,12 @@
         "clearance sale"
       ],
       "detectorMeta": {
-        "recentSaturation": 0.4,
-        "baselineSaturation": 0.1944,
-        "spikeRatio": 2.06,
+        "recentSaturation": 0.4286,
+        "baselineSaturation": 0.146,
+        "spikeRatio": 2.94,
         "recentVideoCount": 6,
-        "baselineVideoCount": 31,
-        "detectedAt": "2026-12-22T11:56:17.569Z"
-      }
-    },
-    {
-      "channelHandle": "@JeremyHambly",
-      "termId": "coffee brand",
-      "keywords": [
-        "holiday",
-        "clearance",
-        "sale",
-        "savings",
-        "plus",
-        "get",
-        "your",
-        "christmas",
-        "gift",
-        "mystery",
-        "coffee's holiday",
-        "holiday clearance"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.625,
-        "baselineSaturation": 0.3165,
-        "spikeRatio": 1.97,
-        "recentVideoCount": 5,
-        "baselineVideoCount": 34,
-        "detectedAt": "2026-12-22T11:56:17.569Z"
+        "baselineVideoCount": 23,
+        "detectedAt": "2026-12-23T11:43:18.902Z"
       }
     }
   ]
