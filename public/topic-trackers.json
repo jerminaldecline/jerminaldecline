@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T11:43:18.902Z",
+  "lastUpdated": "2026-12-24T11:48:41.518Z",
   "trackers": [
     {
       "channelHandle": "@TheQuartering",
@@ -10,30 +10,11 @@
       ],
       "detectorMeta": {
         "recentSaturation": 0.3571,
-        "baselineSaturation": 0.059,
-        "spikeRatio": 6.05,
+        "baselineSaturation": 0.0644,
+        "spikeRatio": 5.54,
         "recentVideoCount": 5,
-        "baselineVideoCount": 9,
-        "detectedAt": "2026-12-23T11:43:18.902Z"
-      }
-    },
-    {
-      "channelHandle": "@TheQuartering",
-      "termId": "jacky",
-      "keywords": [
-        "murder",
-        "backlash",
-        "jacky",
-        "jacky liang",
-        "liang"
-      ],
-      "detectorMeta": {
-        "recentSaturation": 0.4286,
-        "baselineSaturation": 0.1335,
-        "spikeRatio": 3.21,
-        "recentVideoCount": 6,
-        "baselineVideoCount": 21,
-        "detectedAt": "2026-12-23T11:43:18.902Z"
+        "baselineVideoCount": 10,
+        "detectedAt": "2026-12-24T11:48:41.518Z"
       }
     },
     {
@@ -55,11 +36,11 @@
       ],
       "detectorMeta": {
         "recentSaturation": 0.4286,
-        "baselineSaturation": 0.146,
-        "spikeRatio": 2.94,
+        "baselineSaturation": 0.1442,
+        "spikeRatio": 2.97,
         "recentVideoCount": 6,
         "baselineVideoCount": 23,
-        "detectedAt": "2026-12-23T11:43:18.902Z"
+        "detectedAt": "2026-12-24T11:48:41.518Z"
       }
     }
   ]

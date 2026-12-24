@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-23
+# Topic candidates — 2026-12-24
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,15 +6,17 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 14 recent videos, 160 baseline videos
+Pool: 14 recent videos, 162 baseline videos
 
 ### Cluster 1: `against`
 
 - **Recent saturation:** 5/14 videos (**36%**)
-- **Baseline saturation:** 9/160 videos (6%)
-- **Spike ratio:** 6.1x
+- **Baseline saturation:** 10/162 videos (6%)
+- **Spike ratio:** 5.5x
 - **Related terms:** `against`, `state`
 - **Sample recent videos:**
+  - 2026-12-23 — _SHE'S GETTING WHAT SHE DESERVES!_  
+    Kamisha Menns’ Lawsuit Hits a WALL as Rihanna’s Repost Vanishes!
   - 2026-12-23 — _NATIONWIDE CRISIS DECLARED!_  
     Kansas Declares STATE OF EMERGENCY After Massive AI Cyberattack Hits
   - 2026-12-22 — _THIS IS CRAZY!_  
@@ -23,32 +25,26 @@ Pool: 14 recent videos, 160 baseline videos
     Lithuania Charges Activist With Racial Hatred Against White Women Online
   - 2026-12-21 — _THIS IS ABSOLUTELY INSANE!_  
     Marco Rubio Targets Somali Refugees And Ilhan Omar Goes Ballistic
-  - 2026-12-16 — _THE BACKLASH IS INSANE!_  
-    Viral Reaction To Jacky Liang Murder Leaves Internet Completely Stunned
 
-### Cluster 2: `jacky`
+### Cluster 2: `subway`
 
-- **Recent saturation:** 6/14 videos (**43%**)
-- **Baseline saturation:** 21/160 videos (13%)
-- **Spike ratio:** 3.2x
-- **Related terms:** `jacky`, `liang`, `murder`, `backlash`, `jacky liang`
+- **Recent saturation:** 3/14 videos (**21%**)
+- **Baseline saturation:** 4/162 videos (2%)
+- **Spike ratio:** 7.8x
+- **Related terms:** `subway`
 - **Sample recent videos:**
-  - 2026-12-17 — _CUSTOMERS ARE ANGRY!_  
-    Costco Joins Walmart In Massive Halal Meat Labeling Backlash Online
+  - 2026-12-24 — _ABSOLUTELY INSANE UPDATE!_  
+    Two NYC Attacks, One Suspect: BRUTAL Update In The Jade Chan Case
+  - 2026-12-22 — _IT HAPPENED AGAIN!_  
+    Serial Subway Attacker Strikes AGAIN Hours After Bizarre Powder Assault
   - 2026-12-17 — _THIS WILL BE BAD_  
     Judge Releases Orange-Haired Teen Connected To Jacky Liang Subway Attack
-  - 2026-12-17 — _FINALLY THE TRUTH!_  
-    Mother Of Jacky Liang Suspect Faces Fury Over Shocking Neglect
-  - 2026-12-16 — _SHE DROPPED A TRUTH NUKE_  
-    Viral Woman Destroys Every Excuse After Jacky Liang Murder Backlash
-  - 2026-12-16 — _THE BACKLASH IS INSANE!_  
-    Viral Reaction To Jacky Liang Murder Leaves Internet Completely Stunned
 
 ### Cluster 3: `your`
 
 - **Recent saturation:** 6/14 videos (**43%**)
-- **Baseline saturation:** 23/160 videos (14%)
-- **Spike ratio:** 2.9x
+- **Baseline saturation:** 23/162 videos (14%)
+- **Spike ratio:** 3.0x
 - **Related terms:** `your`, `holiday`, `clearance`, `sale`, `savings`, `plus`, `christmas`, `gift`
 - **Sample recent videos:**
   - 2026-12-23 — _NATIONWIDE CRISIS DECLARED!_  
@@ -61,34 +57,6 @@ Pool: 14 recent videos, 160 baseline videos
     Judge Releases Orange-Haired Teen Connected To Jacky Liang Subway Attack
   - 2026-12-17 — _THEY WANT WAR!_  
     New Footage Changes Everything As Olivia Quinn Fundraiser Nears $150K
-
-### Cluster 4: `footage`
-
-- **Recent saturation:** 3/14 videos (**21%**)
-- **Baseline saturation:** 7/160 videos (4%)
-- **Spike ratio:** 4.6x
-- **Related terms:** `footage`
-- **Sample recent videos:**
-  - 2026-12-22 — _IT HAPPENED AGAIN!_  
-    Serial Subway Attacker Strikes AGAIN Hours After Bizarre Powder Assault
-  - 2026-12-17 — _THEY WANT WAR!_  
-    New Footage Changes Everything As Olivia Quinn Fundraiser Nears $150K
-  - 2026-12-16 — _SHE DROPPED A TRUTH NUKE_  
-    Viral Woman Destroys Every Excuse After Jacky Liang Murder Backlash
-
-### Cluster 5: `explosive`
-
-- **Recent saturation:** 3/14 videos (**21%**)
-- **Baseline saturation:** 8/160 videos (5%)
-- **Spike ratio:** 4.1x
-- **Related terms:** `explosive`
-- **Sample recent videos:**
-  - 2026-12-21 — _THEY ACTUALLY CHARGED HER!_  
-    Lithuania Charges Activist With Racial Hatred Against White Women Online
-  - 2026-12-21 — _AN EXPLOSIVE RELEASE!_  
-    Classified Election Fraud Report Finished As Trump Promises Explosive Release
-  - 2026-12-16 — _A NATIONWIDE ARREST WARRANT!?_  
-    Federal Agent Charged With Murder In Alex Pretti Shooting Bombshell
 
 ---
 
