@@ -303,7 +303,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
   <div class="panel">
     <div class="panel-head">
       <div><div class="panel-title">Units leaving and stock movements</div><div class="panel-sub" id="movSub"></div><div class="panel-sub">Click a bar to see which products moved that day.</div></div>
-      <div class="legend"><span><i style="background:var(--brand)"></i>Leaving</span><span><i style="background:var(--text-dim)"></i>Stock added</span><span><i style="background:var(--accent-2);opacity:0.3"></i>Sale window<i class="info" data-tip="Shaded where at least a fifth of all units in stock were priced a quarter or more below their usual price, counting only prices that held for three or more readings so a one-day blip doesn't count. The label is the window's peak share of stock on sale; hover a bar for that day's or week's share.">i</i></span><span><i style="background:var(--accent-2)"></i>Left in one go<i class="info" data-tip="Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures.">i</i></span></div>
+      <div class="legend"><span><i style="background:var(--brand)"></i>Leaving</span><span><i style="background:var(--text-dim)"></i>Stock added</span><span><i style="background:var(--accent-2);opacity:0.3"></i>Sale window<i class="info" data-tip="Shaded where at least a fifth of all units in stock were priced a quarter or more below their usual price, counting only prices that held for three or more readings so a one-day blip doesn't count. The label is the window's peak share of stock on sale; hover a bar for that day's or week's share.">i</i></span><span><i style="background:var(--accent-2)"></i>Left in one go<i class="info" data-tip="Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. A listing emptied in one go at full price, down to its last few units, is judged on the same test from five units up; emptied at a discount, it is a clearance and stays counted. Where the three weeks before are missing, the fortnight after stands in. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures; whatever did not come back stays set aside if it is still a sudden drop in its own right.">i</i></span></div>
     </div>
     <div id="movChart"></div>
   </div>
@@ -378,9 +378,9 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
     <div class="panel-title" style="color:var(--text)">How to read this</div>
     <ul>
       <li><b>Stock</b> is how many units a listing has available, recorded every few days.</li>
-      <li><b>Units leaving</b> is stock going down a few units at a time between two readings. Most of it is probably sales, but not every fall is a sale: units disposed of, sent back to the seller or moved to another warehouse a few at a time look the same in the count, so they are included too. When 40 or more units — and at least half of a listing — vanish in a single day, that is too big and sudden to read as everyday sales: it may be a single bulk order, or it may be stock moved elsewhere, and the count can't tell which. A smaller step is treated the same way when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers keeps the faster rate going, so those stay in. We show the drops we set aside separately in amber as <b>left in one go</b>, and keep them out of sales unless you tick the box.</li>
+      <li><b>Units leaving</b> is stock going down a few units at a time between two readings. Most of it is probably sales, but not every fall is a sale: units disposed of, sent back to the seller or moved to another warehouse a few at a time look the same in the count, so they are included too. When 40 or more units — and at least half of a listing — vanish in a single day, that is too big and sudden to read as everyday sales: it may be a single bulk order, or it may be stock moved elsewhere, and the count can't tell which. A smaller step is treated the same way when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers keeps the faster rate going, so those stay in. A listing emptied in one go at full price, down to its last few units, is judged on the same test from five units up — whole 5 lb listings vanishing in a day, several on the same day, is the pattern — while one emptied at a discount is a clearance and stays in. We show the drops we set aside separately in amber as <b>left in one go</b>, and keep them out of sales unless you tick the box.</li>
       <li><b>Stock that leaves and comes back</b> is left out of everything. A count can collapse one day and rebuild over the following weeks — for example when Amazon moves stock between its warehouses. When a listing's stock climbs back within four weeks of a big drop, neither the drop nor the return is counted.</li>
-      <li><b>Value of units leaving</b> is units leaving multiplied by the listing's price when each one left — a clearance that held for a few days counts at the clearance price, while a one-off price blip is ignored. <b>Profit</b> treats them all as sales: it is just that value times the margin you pick on the Profit card, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the value figure is an actual figure from the business.</li>
+      <li><b>Value of units leaving</b> is units leaving multiplied by the listing's price while they left — a clearance that held for a few days counts at the clearance price, a one-off price blip is ignored, and when readings were days apart the units are spread across the prices seen in between, so a week that opened at full price and closed on a deal is valued between the two. <b>Profit</b> treats them all as sales: it is just that value times the margin you pick on the Profit card, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the value figure is an actual figure from the business.</li>
       <li><b>vs prior</b> compares the period with the same number of days immediately before it, when enough readings exist.</li>
       <li><b>Sales and a delivery between readings net off.</b> Stock is counted every few days, so we see only the net change from one reading to the next, not the separate movements inside it. If 10 units sell and 20 arrive, the count rises by 10, so we record a delivery of 10 and no sale — the 10 sales are hidden inside the restock. <b>Units leaving</b> and <b>stock added</b> therefore run low wherever selling and restocking both happen between two readings. Stock removed without being sold is still counted as leaving.</li>
       <li>Bars appear only on days with a reading, and a fall since the previous reading is booked on the day the next reading landed. Daily rates are spread over calendar days, not readings. Weekly bars group days by the week starting Monday.</li>
@@ -447,39 +447,68 @@ const STORE_RATE={base:0.78, peak:2.40};
 // the same listing inside RETURN_DAYS and both legs are removed, so a round-trip counts
 // as neither a drop nor a delivery. What never comes back is the "left in one go" figure.
 const RETURN_DAYS=28;
+// Emptied in one go (2026-12-24, Brad): a listing taken down to its last few units — at most
+// EMPTY_LEFT of what it had — at full price is judged on the same pace test from EMPTY_MIN
+// units up. Whole 5 lb listings vanishing in a day, several on the same day, is the pattern
+// this catches. Emptied at a discount it is a clearance, and stays counted.
+const EMPTY_MIN=5, EMPTY_LEFT=0.1;
 function deriveSku(s, days, cap){
-  const n=days.length, sold=new Array(n).fill(0), bulk=new Array(n).fill(0), rest=new Array(n).fill(0), ret=new Array(n).fill(0), kind=new Array(n).fill(0);
-  const span=new Array(n).fill(0);   // days since the previous usable reading
+  const n=days.length, sold=new Array(n).fill(0), bulk=new Array(n).fill(0), rest=new Array(n).fill(0), ret=new Array(n).fill(0), kind=new Array(n).fill(0), fall=new Array(n).fill(0);
+  const span=new Array(n).fill(0), prevI=new Array(n).fill(-1);   // days since, and index of, the previous usable reading
   let pv=null, pi=-1, first=-1, last=-1;
   for(let i=0;i<n;i++){
     const v=s.stock[i]; if(v==null) continue;
     const capped = cap!=null && v>=cap;
     if(!capped){ if(first<0) first=i; last=i; }
     if(pv!=null && !capped){
-      const d=v-pv; span[i]=(toT(days[i])-toT(days[pi]))/dayMs;
-      if(d<0){ const drop=-d; if(drop>=BULK_MIN && drop>=BULK_SHARE*pv){ bulk[i]=drop; kind[i]=1; } else sold[i]=drop; }
+      const d=v-pv; span[i]=(toT(days[i])-toT(days[pi]))/dayMs; prevI[i]=pi;
+      if(d<0){ const drop=-d; fall[i]=drop; if(drop>=BULK_MIN && drop>=BULK_SHARE*pv){ bulk[i]=drop; kind[i]=1; } else sold[i]=drop; }
       else if(d>0) rest[i]=d;
     }
     pv = capped ? null : v;   // never difference across a capped reading
     if(!capped) pi=i;
   }
+  // Held price first: the removal tests need to know whether a listing was on sale. A
+  // price that HELD for >= PRICE_MIN_RUN readings counts (the same rule the price log
+  // uses), carried forward across one-day buy-box flaps and gaps: a clearance lasting a
+  // few days is valued at the clearance price, a one-day flap is not. A reading with a
+  // price but no stock count (the count was missed that day) still counts toward the
+  // held price; a reading with the listing out of stock does not, because Amazon then
+  // shows another size's price. Before any held price appears, the usual price stands in.
+  const eff=new Array(n).fill(null), valid=[];
+  for(let i=0;i<n;i++) if(s.prices[i]!=null && s.stock[i]!==0) valid.push({i,p:s.prices[i]});
+  const runLen=new Array(valid.length).fill(1);
+  for(let start=0,k=1;k<=valid.length;k++) if(k===valid.length || Math.abs(valid[k].p-valid[k-1].p)>=0.005){ for(let m=start;m<k;m++) runLen[m]=k-start; start=k; }
+  let held=(s.price!=null?s.price:null), vk=0;
+  for(let i=0;i<n;i++){ if(vk<valid.length && valid[vk].i===i){ if(runLen[vk]>=PRICE_MIN_RUN) held=valid[vk].p; vk++; } eff[i]=held; }
+  s.effPrice=eff;
+  const usual=s.price||0, cut=(1-SALE_OFF)*usual+0.005;
+  // on sale when it fell: the price at the reading before, or the held price at the reading, a quarter or more off
+  const onSale=i=>{ if(!(usual>0)) return false; const pr=prevI[i]>=0?s.prices[prevI[i]]:null; return (pr!=null && pr<=cut) || (eff[i]!=null && eff[i]<=cut); };
+  const emptied=i=> s.stock[i]!=null && fall[i]>=EMPTY_MIN && s.stock[i]<=EMPTY_LEFT*(s.stock[i]+fall[i]);
   // Likely removals: candidates first (so one spike never pads another's before/after
-  // rate), then confirm each against the listing's ordinary rate either side.
-  const cand=sold.map((u,i)=>u>=REM_MIN && u>=REM_SHARE*(s.stock[i]+u) && span[i]>0 && u/span[i]>=REM_RATE);
+  // rate), then confirm each against the listing's ordinary rate either side — latest
+  // first, so a confirmed later removal is not read as a rush against an earlier one.
+  const cand=sold.map((u,i)=>{ if(!(u>0) || !(span[i]>0)) return false;
+    if(emptied(i) && !onSale(i)) return true;
+    return u>=REM_MIN && u>=REM_SHARE*(s.stock[i]+u) && u/span[i]>=REM_RATE; });
   if(first>=0 && cand.some(Boolean)){
     const t=days.map(toT);
     const beforeU=i=>cand[i]||kind[i]?0:sold[i];   // other spikes never pad the baseline
     const afterU=i=>kind[i]===1?0:sold[i];          // but a run of big days afterwards is a rush, and counts
-    for(let i=0;i<n;i++){
+    for(let i=n-1;i>=0;i--){
       if(!cand[i]) continue;
       const tj=t[i]-span[i]*dayMs;
       const t0=Math.max(tj-REM_BEFORE_DAYS*dayMs, t[first]), bcov=(tj-t0)/dayMs;
       const t1=Math.min(t[i]+REM_AFTER_DAYS*dayMs, t[last]), acov=(t1-t[i])/dayMs;
-      if(bcov<REM_MIN_COVER || acov<REM_MIN_COVER) continue;   // not enough readings yet to judge
+      if(acov<REM_MIN_COVER) continue;   // not enough readings yet to judge
       let bsum=0, asum=0;
       for(let k=0;k<n;k++){ if(t[k]>t0 && t[k]<=tj) bsum+=beforeU(k); else if(t[k]>t[i] && t[k]<=t1) asum+=afterU(k); }
-      const before=bsum/bcov, after=asum/acov, rate=sold[i]/span[i];
-      if(rate>=REM_TIMES*Math.max(before,0.5) && after<=Math.max(2.5*before, before+2)){ bulk[i]=sold[i]; sold[i]=0; kind[i]=2; }
+      const before=bcov>0?bsum/bcov:0, after=asum/acov, rate=sold[i]/span[i];
+      // with no three weeks of history before it (the record starts in June), the fortnight after stands in
+      const ok = bcov<REM_MIN_COVER ? rate>=REM_TIMES*Math.max(after,0.5)
+                                    : rate>=REM_TIMES*Math.max(before,0.5) && after<=Math.max(2.5*before, before+2);
+      if(ok){ bulk[i]=sold[i]; sold[i]=0; kind[i]=2; }
     }
   }
   const open=[];   // big drops still waiting for their stock to come back, oldest first
@@ -491,21 +520,27 @@ function deriveSku(s, days, cap){
     }
     if(bulk[i]>0) open.push({i,left:bulk[i]});
   }
-  // a remnant too small to be a big drop is ordinary selling during the round-trip
-  for(let i=0;i<n;i++) if(bulk[i]>0 && bulk[i]<(kind[i]===2?REM_MIN:BULK_MIN)){ sold[i]+=bulk[i]; bulk[i]=0; }
+  // Whatever did not come back stays set aside if it is still a sudden drop in its own
+  // right (REM_MIN units; EMPTY_MIN for a listing that was emptied). Only a smaller
+  // remnant is ordinary selling during the round-trip.
+  for(let i=0;i<n;i++) if(bulk[i]>0 && bulk[i]<(emptied(i)?EMPTY_MIN:REM_MIN)){ sold[i]+=bulk[i]; bulk[i]=0; }
   s.sold=sold; s.bulk=bulk; s.rest=rest; s.ret=ret;
-  // Value each day's sales at the price that HELD for >= PRICE_MIN_RUN in-stock
-  // readings (the same rule the price log uses), carried forward across one-day
-  // buy-box flaps and gaps: a clearance lasting a few days is valued at the
-  // clearance price, a one-day flap is not. Before any held price appears, the
-  // usual (modal) price stands in.
-  const eff=new Array(n).fill(null), valid=[];
-  for(let i=0;i<n;i++) if(s.prices[i]!=null && s.stock[i]>0) valid.push({i,p:s.prices[i]});
-  const runLen=new Array(valid.length).fill(1);
-  for(let start=0,k=1;k<=valid.length;k++) if(k===valid.length || Math.abs(valid[k].p-valid[k-1].p)>=0.005){ for(let m=start;m<k;m++) runLen[m]=k-start; start=k; }
-  let held=(s.price!=null?s.price:null), vk=0;
-  for(let i=0;i<n;i++){ if(vk<valid.length && valid[vk].i===i){ if(runLen[vk]>=PRICE_MIN_RUN) held=valid[vk].p; vk++; } eff[i]=held; }
-  s.effPrice=eff;
+  // Value each fall at the price in force while it happened. Readings a day or two apart
+  // take the held price at the reading; across a longer gap the units are spread over the
+  // prices seen in between, each stretch at the midpoint of the held prices either side
+  // of it, so a week that opened at full price and closed on a deal is valued between the
+  // two rather than at whichever end the reading happened to land on.
+  const val=eff.slice();
+  for(let i=0;i<n;i++){
+    if(prevI[i]<0 || span[i]<=1 || !(sold[i]||bulk[i])) continue;
+    let tot=0, cov=0, a=prevI[i];
+    for(let k=a+1;k<=i;k++){ if(k<i && s.prices[k]==null) continue;
+      const pa=eff[a]!=null?eff[a]:eff[k], pb=eff[k]!=null?eff[k]:pa;
+      if(pa!=null){ const dd=(toT(days[k])-toT(days[a]))/dayMs; tot+=(pa+pb)/2*dd; cov+=dd; }
+      a=k; }
+    if(cov>0) val[i]=tot/cov;
+  }
+  s.valPrice=val;
   s.last=lastKnown(s.stock);
   s.lastCapped = cap!=null && s.last!=null && s.last>=cap;
 }
@@ -548,10 +583,11 @@ function aggregate(c,[i0,i1]){
   const rows=[];
   for(const s of c.skus){
     const p=s.price||0; let sl=0,bk=0,rs=0,oo=0,rg=0,rf=0;
-    for(let i=0;i<n;i++){ const j=i0+i, ep=(s.effPrice&&s.effPrice[j]!=null)?s.effPrice[j]:p;
-      sold[i]+=s.sold[j]; bulk[i]+=s.bulk[j]; rest[i]+=s.rest[j]; retU+=s.ret[j]; gross[i]+=s.sold[j]*ep; grossBulk[i]+=s.bulk[j]*ep;
-      sl+=s.sold[j]; bk+=s.bulk[j]; rs+=s.rest[j]; rg+=(s.sold[j]+(state.bulk?s.bulk[j]:0))*ep; if(s.stock[j]===0) oo++;
-      const u=s.sold[j]+(state.bulk?s.bulk[j]:0); if(p>0 && ep<=LOW_PRICE_SHARE*p+0.005) cheapU+=u; else { full[i]+=u; rf+=u; }
+    for(let i=0;i<n;i++){ const j=i0+i, ep=(s.effPrice&&s.effPrice[j]!=null)?s.effPrice[j]:p, vp=(s.valPrice&&s.valPrice[j]!=null)?s.valPrice[j]:ep;
+      sold[i]+=s.sold[j]; bulk[i]+=s.bulk[j]; rest[i]+=s.rest[j]; retU+=s.ret[j]; gross[i]+=s.sold[j]*vp; grossBulk[i]+=s.bulk[j]*vp;
+      sl+=s.sold[j]; bk+=s.bulk[j]; rs+=s.rest[j]; rg+=(s.sold[j]+(state.bulk?s.bulk[j]:0))*vp; if(s.stock[j]===0) oo++;
+      // half-price test stays conservative: at or under half on either price basis counts as $0
+      const u=s.sold[j]+(state.bulk?s.bulk[j]:0); if(p>0 && Math.min(ep,vp)<=LOW_PRICE_SHARE*p+0.005) cheapU+=u; else { full[i]+=u; rf+=u; }
       const v = s.stock[j]!=null ? s.stock[j] : lastKnownBefore(s.stock,j); if(v!=null){ byFam[s.family][i]+=v; if(p>0){ stockU[i]+=v; if(ep<=(1-SALE_OFF)*p+0.005) saleU[i]+=v; } } }
     famSold[s.family]+=sl+(state.bulk?bk:0);
     const first=firstKnownFrom(s.stock,i0), cap=capOf(s);
@@ -721,14 +757,14 @@ function deltaHtml(curV, prevV){
   return `<span class="dl ${cls}">${arrow} ${a<10?a.toFixed(1):Math.round(a)}%</span> vs prior ${state.period}d`;
 }
 
-const BULK_TIP=`Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures.`;   // same text as the chart legend's "Left in one go" tip
+const BULK_TIP=`Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. A listing emptied in one go at full price, down to its last few units, is judged on the same test from five units up; emptied at a discount, it is a clearance and stays counted. Where the three weeks before are missing, the fortnight after stands in. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures; whatever did not come back stays set aside if it is still a sudden drop in its own right.`;   // same text as the chart legend's "Left in one go" tip
 function renderKpis(c,A,P){
   const nd=A.days.length, cd=calDays(c.days,A.i0,A.i1), units=A.units, gross=A.grossAll, net=netOf(gross,A.fullU);
   const rate=v=> nd>1?`≈ ${fmtU(v/cd)} a day`:'';
   const j=(...xs)=>xs.filter(Boolean).join(' · ');
   const storeRate=STORE_RATE[state.store], storeCost=A.onHandCuft*storeRate;
   const oh=fmtU(A.onHand)+(A.capped?'+':'');
-  const moved=A.bulkU;
+  const moved=A.bulkU, movedV=A.grossBulkU;
   // Stock value: tabs switch the price basis; the line under them states the gap to the other basis.
   const valNow=state.val==='now', gap=A.onHandVal-A.onHandValNow, gapAbs=Math.abs(gap), gapPct=A.onHandVal>0?Math.round(gapAbs/A.onHandVal*100):0;
   const valTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Asking price basis"><button type="button" data-val="usual" aria-pressed="${!valNow}">Usual</button><button type="button" data-val="now" aria-pressed="${valNow}">Current</button></span><span class="word">price</span></div>`;
@@ -744,7 +780,7 @@ function renderKpis(c,A,P){
     : `${fmtM(gapAbs)} ${gap>0?'more':'less'} than at current prices`;
   const tiles=[
     [`Units leaving <i class="info" data-tip="Units that left the listings' stock, a few at a time, between one reading and the next. The business doesn't report sales, and a stock count can't tell why a unit left: most are probably sold, but some may have been thrown away as damaged or out of date, pulled back by the seller, or moved to another warehouse or another shop. All of them look the same in the count, so all of them are included. Customer returns aren't subtracted: a returned unit comes back as stock added. It can also run low, because units leaving and a restock between two readings cancel out. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units))+bulkRow],
-    [`Value of units leaving <i class="info" data-tip="Units leaving × the price on the listing when each one left (a clearance price that held for a few days counts at that price). Not a figure from the business, and not sales: units that left without being sold brought in nothing. Even if every one was sold, this is before Amazon's fees, and Subscribe &amp; Save and coupon discounts, which we can't see, would make it lower.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/cd)} a day`:'', P&&deltaHtml(gross,P.grossAll))],
+    [`Value of units leaving <i class="info" data-tip="Units leaving × the price on the listing while they left: a clearance that held for a few days counts at the clearance price, a one-day blip does not, and when readings were days apart the units are spread across the prices seen in between. Not a figure from the business, and not sales: units that left without being sold brought in nothing. Even if every one was sold, this is before Amazon's fees, and Subscribe &amp; Save and coupon discounts, which we can't see, would make it lower.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/cd)} a day`:'', P&&deltaHtml(gross,P.grossAll), state.bulk?`includes ${fmtM(movedV)} that left in one go`:(moved?`another ${fmtM(movedV)} left in one go, not counted`:''))],
     [(state.mode==='bag'&&state.bag===1?'Profit if his $1 a bag held':'Profit '+netLabel())+` <i class="info" data-tip="${state.mode==='bag'?'Not a figure from the business, and it treats every unit leaving as a sale. Each one earns the dollar amount per bag he says he makes, except units that left at half his usual price or less, which count as $0: at those prices Amazon\'s own selling and fulfilment fees take most of the sale, so a dollar of profit on them is not plausible. The other view takes a share of the value of units leaving instead.':'Not a figure from the business: the share, set on this card, of the value of units leaving, treating every unit as sold. It does not take off Amazon\'s fees or what the stock cost him separately; the share is meant to stand for what is left after both.'}">i</i>`, fmtM(net), marginTabs+j(bag&&nd>1?`≈ ${fmtM(net/cd)} a day`:'', bag?(state.bag===1?'$1 a bag is his claim':''):`if he keeps ${state.margin}% of the value leaving`, bag&&A.cheapU?`${fmtU(A.cheapU)} that left at half price or less count as $0`:'', P&&deltaHtml(net,netOf(P.grossAll,P.fullU))), 'net'],
     [`Stock added <i class="info" data-tip="Every rise in a listing's stock from one reading to the next. Mostly deliveries, but it also includes customer returns and stock Amazon finds or moves back, so not all of it is new stock. Stock that left in one go and came back within four weeks is not counted.">i</i>`, fmtU(A.restU), j('units', P&&deltaHtml(A.restU,P.restU), A.retU?`${fmtU(A.retU)} that left and came back not counted`:'')],
     ['Units in stock now', oh, A.ohDelta?`<b>${A.ohDelta>0?'▲':'▼'} ${fmtU(Math.abs(A.ohDelta))}</b> over the period`:''],
@@ -769,7 +805,7 @@ function renderDayView(c,A,S){
   const rows=[], tot={sold:0,bulk:0,rest:0,ret:0,val:0};
   for(const s of c.skus){
     let sl=0,bk=0,rs=0,rt=0,val=0; const pp=s.price||0;
-    for(const j of js){ const ep=(s.effPrice&&s.effPrice[j]!=null)?s.effPrice[j]:pp;
+    for(const j of js){ const ep=(s.valPrice&&s.valPrice[j]!=null)?s.valPrice[j]:(s.effPrice&&s.effPrice[j]!=null)?s.effPrice[j]:pp;
       sl+=s.sold[j]; bk+=s.bulk[j]; rs+=s.rest[j]; rt+=s.ret[j]; val+=(s.sold[j]+(state.bulk?s.bulk[j]:0))*ep; }
     if(state.bulk){ sl+=bk; bk=0; }
     if(!(sl||bk||rs||rt)) continue;
@@ -883,7 +919,7 @@ function renderTable(c,A){
     <td>${r.delta==null?'—':(r.delta>0?'+':'')+fmtU(r.delta)}</td>
     <td>${fmtU(r.sold)}</td><td>${r.bulk?fmtU(r.bulk):'—'}</td><td>${r.rest?fmtU(r.rest):'—'}</td>
     <td>${spark(r.series)}</td></tr>`).join(''):`<tr><td colspan="${cols.length}" class="empty" style="text-align:center">No listings match.</td></tr>`;
-  document.getElementById('tfoot').textContent=`${rows.length} of ${A.rows.length} listings. Storage / mo is a rough monthly Amazon FBA storage cost for that listing's units in stock now (${state.store==='peak'?'Oct–Dec':'Jan–Sep'} rate), the per-listing share of the storage figure up top. Sold, Left in one go and Added are units over the period. Left in one go is a sudden fall in one item (40 or more units and at least half the listing, or a smaller step far above the listing's usual rate that it went straight back to) that did not come back within four weeks — possibly a bulk order, possibly stock moved elsewhere. Change is stock now against the first reading in the period. "?" means no usable reading yet.`;
+  document.getElementById('tfoot').textContent=`${rows.length} of ${A.rows.length} listings. Storage / mo is a rough monthly Amazon FBA storage cost for that listing's units in stock now (${state.store==='peak'?'Oct–Dec':'Jan–Sep'} rate), the per-listing share of the storage figure up top. Sold, Left in one go and Added are units over the period. Left in one go is a sudden fall in one item (40 or more units and at least half the listing, a smaller step far above the listing's usual rate that it went straight back to, or a listing emptied in one go at full price) that did not come back within four weeks — possibly a bulk order, possibly stock moved elsewhere. Change is stock now against the first reading in the period. "?" means no usable reading yet.`;
 }
 
 function renderDetail(c,A){
