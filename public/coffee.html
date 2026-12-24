@@ -75,17 +75,6 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .seg button[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff;position:relative;z-index:1}
 .seg button:hover{color:var(--text)}
 .seg button[aria-pressed="true"]:hover{color:#fff}
-.margin{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.6rem}
-.margin input[type=range]{width:160px;accent-color:var(--accent-fill)}
-.margin input[type=number]{width:4.2rem;font:inherit;font-weight:700;padding:0.28rem 0.4rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);text-align:right}
-.margin-pct{display:inline-flex;align-items:center;gap:0.6rem}
-.margin-claim{display:inline-flex;align-items:center;font-size:0.82rem;color:var(--text-dim)}
-.margin-bag{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.6rem}
-.seg.tight button{padding:0.36rem 0.62rem;font-variant-numeric:tabular-nums}
-.margin-pct[hidden],.margin-bag[hidden]{display:none}
-.check{display:flex;align-items:center;gap:0.45rem;font-size:0.82rem;color:var(--text);padding-bottom:0.25rem}
-.check input{accent-color:var(--accent-fill);width:15px;height:15px}
-.check small{color:var(--text-dim);font-size:0.72rem}
 .info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;font-size:0.68rem;font-weight:700;color:var(--text-dim);border:1px solid var(--border);cursor:help;line-height:1;margin-left:0.3rem;vertical-align:1px;font-style:normal}
 .intro{font-size:0.9rem;color:var(--text-muted);margin:0 0 1rem;max-width:62ch;line-height:1.5}
 
@@ -93,17 +82,26 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 @media (min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.95rem 1.1rem}
 .kpi-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--label);margin-bottom:0.35rem}
+.nw{white-space:nowrap}
 .kpi-num{font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums}
 .kpi-sub{font-size:0.76rem;color:var(--subtext);margin-top:0.35rem;line-height:1.35}
-.kpis-note{grid-column:1/-1;font-size:0.82rem;color:var(--text-muted);line-height:1.45;margin:-0.1rem 0 0.1rem;padding:0.65rem 0.95rem 0.65rem 1.05rem;background:var(--accent-2-bg);border:1px solid color-mix(in srgb,var(--accent-2) 30%,transparent);border-left:4px solid var(--accent-2);border-radius:12px}
-@media (min-width:760px){.kpis-note{max-width:calc(75% - 0.2rem)}}
+.kpis-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.2rem 0.7rem;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--label);margin:0.1rem 0 -0.25rem}
+.kpis-head+.kpis-head,.kpis-note+.kpis-head{margin-top:0.9rem}
+.kpis-head span{font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-dim)}
+.kpis-note{grid-column:1/-1;font-size:0.82rem;color:var(--text-muted);line-height:1.45;margin:-0.1rem 0 0;padding:0.6rem 0.95rem 0.6rem 1.05rem;background:var(--accent-2-bg);border:1px solid color-mix(in srgb,var(--accent-2) 30%,transparent);border-left:4px solid var(--accent-2);border-radius:12px}
 .kpis-note b{color:var(--text);font-weight:700}
+.kpi-check{display:block;margin:0.45rem 0 0.1rem;font-size:0.72rem;line-height:1.35;color:var(--subtext);cursor:pointer}
+.kpi-check input{accent-color:var(--accent-fill);width:14px;height:14px;margin:0 0.35rem 0 0;vertical-align:-2px}
 .kpi-num.net{color:var(--up)}
 /* Price basis tabs inside the Stock value card: usual (modal) price or today's price. */
 .kpi-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:0.3rem 0.4rem;margin:0.45rem 0 0.3rem;font-size:0.72rem;color:var(--subtext)}
 .kpi-tabs .seg button{font-size:0.68rem;padding:0.2rem 0.55rem;border-radius:0}
 .kpi-tabs .seg button:first-child{border-radius:6px 0 0 6px}
 .kpi-tabs .seg button:last-child{border-radius:0 6px 6px 0}
+.kpi-tabs .chips{display:inline-flex;gap:0.25rem}
+.kpi-tabs .chips button{appearance:none;font-family:inherit;font-size:0.68rem;font-weight:700;font-variant-numeric:tabular-nums;padding:0.2rem 0.45rem;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);color:var(--label);cursor:pointer}
+.kpi-tabs .chips button[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+.kpi-tabs input[type=number]{width:3.4rem;font:inherit;font-size:0.72rem;font-weight:700;padding:0.15rem 0.35rem;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);color:var(--text);text-align:right}
 .dl{font-weight:800;white-space:nowrap}
 .dl.up{color:var(--up)} .dl.down{color:var(--down)} .dl.flat{color:var(--text-dim)}
 
@@ -252,7 +250,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
 .empty{color:var(--text-dim);font-size:0.85rem;padding:1.2rem 0;text-align:center}
 
 #tip{position:fixed;z-index:100;pointer-events:none;background:var(--tip-bg);color:#fff;font-size:0.76rem;line-height:1.35;padding:0.4rem 0.6rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.35);max-width:260px;display:none;white-space:pre-line}
-@media (max-width:560px){body{padding:16px}.margin input[type=range]{width:120px}.kpi-num{font-size:1.5rem}.kpi-tabs .word{display:none}}
+@media (max-width:560px){body{padding:16px}.kpi{padding:0.85rem 0.95rem}.kpi-num{font-size:1.5rem}.kpi-tabs .word{display:none}.kpi-tabs .chips{gap:0.2rem}.kpi-tabs .chips button{padding:0.2rem 0.3rem}}
 </style>
 </head>
 <body>
@@ -298,24 +296,6 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
         <button type="button" data-group="day" aria-pressed="true">Day</button>
         <button type="button" data-group="week" aria-pressed="false">Week</button>
       </div></div>
-    <div class="ctl"><span class="ctl-label">Assumed profit margin</span>
-      <div class="margin">
-        <div class="seg" role="group" aria-label="Margin basis">
-          <button type="button" data-mb="pct" aria-pressed="false">% of value</button>
-          <button type="button" data-mb="bag" aria-pressed="true">$ a bag</button>
-        </div>
-        <span class="margin-pct" id="marginPct" hidden><input type="range" id="marginRange" min="0" max="100" step="1" value="15" aria-label="Margin percent">
-        <input type="number" id="marginNum" min="0" max="100" step="1" value="15" aria-label="Margin percent"><span>%</span></span>
-        <span class="margin-bag" id="marginBag"><span class="seg tight" role="group" aria-label="Profit per bag">
-          <button type="button" data-bag="1" aria-pressed="true">$1</button><button type="button" data-bag="2" aria-pressed="false">$2</button><button type="button" data-bag="3" aria-pressed="false">$3</button><button type="button" data-bag="4" aria-pressed="false">$4</button><button type="button" data-bag="5" aria-pressed="false">$5</button>
-        </span><span class="margin-claim">$1 is his claim<i class="info" data-tip="He has said he makes about a dollar a bag. In this mode every unit leaving — a box of K-cups included — is treated as a sale that earns the amount you pick, whatever its price. $1 is the figure he has given; the higher amounts let you see the totals at a larger profit per bag.">i</i></span></span>
-      </div></div>
-    <div class="ctl"><span class="ctl-label">Storage rate</span>
-      <div class="seg" role="group" aria-label="Storage season">
-        <button type="button" data-store="base" aria-pressed="false">Jan–Sep</button>
-        <button type="button" data-store="peak" aria-pressed="false">Oct–Dec</button>
-      </div></div>
-    <label class="check"><input type="checkbox" id="bulkChk"> Count sudden drops as units leaving <small>(large amounts of one item leaving at once)</small><i class="info" data-tip="Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures.">i</i></label>
   </div>
 
   <div class="kpis" id="kpis"></div>
@@ -400,7 +380,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
       <li><b>Stock</b> is how many units a listing has available, recorded every few days.</li>
       <li><b>Units leaving</b> is stock going down a few units at a time between two readings. Most of it is probably sales, but not every fall is a sale: units disposed of, sent back to the seller or moved to another warehouse a few at a time look the same in the count, so they are included too. When 40 or more units — and at least half of a listing — vanish in a single day, that is too big and sudden to read as everyday sales: it may be a single bulk order, or it may be stock moved elsewhere, and the count can't tell which. A smaller step is treated the same way when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers keeps the faster rate going, so those stay in. We show the drops we set aside separately in amber as <b>left in one go</b>, and keep them out of sales unless you tick the box.</li>
       <li><b>Stock that leaves and comes back</b> is left out of everything. A count can collapse one day and rebuild over the following weeks — for example when Amazon moves stock between its warehouses. When a listing's stock climbs back within four weeks of a big drop, neither the drop nor the return is counted.</li>
-      <li><b>Value of units leaving</b> is units leaving multiplied by the listing's price when each one left — a clearance that held for a few days counts at the clearance price, while a one-off price blip is ignored. <b>Profit</b> treats them all as sales: it is just that value times the margin you pick above, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the value figure is an actual figure from the business.</li>
+      <li><b>Value of units leaving</b> is units leaving multiplied by the listing's price when each one left — a clearance that held for a few days counts at the clearance price, while a one-off price blip is ignored. <b>Profit</b> treats them all as sales: it is just that value times the margin you pick on the Profit card, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the value figure is an actual figure from the business.</li>
       <li><b>vs prior</b> compares the period with the same number of days immediately before it, when enough readings exist.</li>
       <li><b>Sales and a delivery between readings net off.</b> Stock is counted every few days, so we see only the net change from one reading to the next, not the separate movements inside it. If 10 units sell and 20 arrive, the count rises by 10, so we record a delivery of 10 and no sale — the 10 sales are hidden inside the restock. <b>Units leaving</b> and <b>stock added</b> therefore run low wherever selling and restocking both happen between two readings. Stock removed without being sold is still counted as leaving.</li>
       <li>Bars appear only on days with a reading, and a fall since the previous reading is booked on the day the next reading landed. Daily rates are spread over calendar days, not readings. Weekly bars group days by the week starting Monday.</li>
@@ -741,6 +721,7 @@ function deltaHtml(curV, prevV){
   return `<span class="dl ${cls}">${arrow} ${a<10?a.toFixed(1):Math.round(a)}%</span> vs prior ${state.period}d`;
 }
 
+const BULK_TIP=`Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures.`;   // same text as the chart legend's "Left in one go" tip
 function renderKpis(c,A,P){
   const nd=A.days.length, cd=calDays(c.days,A.i0,A.i1), units=A.units, gross=A.grossAll, net=netOf(gross,A.fullU);
   const rate=v=> nd>1?`≈ ${fmtU(v/cd)} a day`:'';
@@ -751,21 +732,32 @@ function renderKpis(c,A,P){
   // Stock value: tabs switch the price basis; the line under them states the gap to the other basis.
   const valNow=state.val==='now', gap=A.onHandVal-A.onHandValNow, gapAbs=Math.abs(gap), gapPct=A.onHandVal>0?Math.round(gapAbs/A.onHandVal*100):0;
   const valTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Asking price basis"><button type="button" data-val="usual" aria-pressed="${!valNow}">Usual</button><button type="button" data-val="now" aria-pressed="${valNow}">Current</button></span><span class="word">price</span></div>`;
+  // In-card controls: each assumption sits on the card it drives, re-rendered with it (clicks are delegated from the grid).
+  const bulkRow=moved?`<label class="kpi-check"><input type="checkbox" data-bulk${state.bulk?' checked':''}> include the ${fmtU(moved)} left in one <span class="nw">go<i class="info" data-tip="${BULK_TIP}">i</i></span></label>`:'';
+  const bag=state.mode==='bag';
+  const marginTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Profit basis"><button type="button" data-mb="bag" aria-pressed="${bag}">$ a bag</button><button type="button" data-mb="pct" aria-pressed="${!bag}">% of value</button></span>`
+    +(bag?`<span class="chips" role="group" aria-label="Profit per bag">${[1,2,3,4,5].map(v=>`<button type="button" data-bag="${v}" aria-pressed="${state.bag===v}">$${v}</button>`).join('')}</span>`
+         :`<span class="word"><input type="number" data-margin min="0" max="100" step="1" value="${state.margin}" aria-label="Margin percent"> %</span>`)+`</div>`;
+  const storeTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Storage season"><button type="button" data-store="base" aria-pressed="${state.store==='base'}">Jan–Sep</button><button type="button" data-store="peak" aria-pressed="${state.store==='peak'}">Oct–Dec</button></span><span class="word">rate</span></div>`;
   const valNote=gapAbs<0.5 ? (valNow?'the same as at usual price':'the same as at current prices')
     : valNow ? `${fmtM(gapAbs)} (${gapPct}%) ${gap>0?'less':'more'} than at usual price`
     : `${fmtM(gapAbs)} ${gap>0?'more':'less'} than at current prices`;
   const tiles=[
-    [`Units leaving <i class="info" data-tip="Units that left the listings' stock, a few at a time, between one reading and the next. The business doesn't report sales, and a stock count can't tell why a unit left: most are probably sold, but some may have been thrown away as damaged or out of date, pulled back by the seller, or moved to another warehouse or another shop. All of them look the same in the count, so all of them are included. Customer returns aren't subtracted: a returned unit comes back as stock added. It can also run low, because units leaving and a restock between two readings cancel out. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units), state.bulk?`includes ${fmtU(moved)} that left in one go`:(moved?`another ${fmtU(moved)} left in one go, not counted`:''))],
+    [`Units leaving <i class="info" data-tip="Units that left the listings' stock, a few at a time, between one reading and the next. The business doesn't report sales, and a stock count can't tell why a unit left: most are probably sold, but some may have been thrown away as damaged or out of date, pulled back by the seller, or moved to another warehouse or another shop. All of them look the same in the count, so all of them are included. Customer returns aren't subtracted: a returned unit comes back as stock added. It can also run low, because units leaving and a restock between two readings cancel out. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units))+bulkRow],
     [`Value of units leaving <i class="info" data-tip="Units leaving × the price on the listing when each one left (a clearance price that held for a few days counts at that price). Not a figure from the business, and not sales: units that left without being sold brought in nothing. Even if every one was sold, this is before Amazon's fees, and Subscribe &amp; Save and coupon discounts, which we can't see, would make it lower.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/cd)} a day`:'', P&&deltaHtml(gross,P.grossAll))],
-    [(state.mode==='bag'&&state.bag===1?'Profit if his $1 a bag held':'Profit '+netLabel())+` <i class="info" data-tip="${state.mode==='bag'?'Not a figure from the business, and it treats every unit leaving as a sale. Each one earns the dollar amount per bag he says he makes, except units that left at half his usual price or less, which count as $0: at those prices Amazon\'s own selling and fulfilment fees take most of the sale, so a dollar of profit on them is not plausible. The other view takes a share of the value of units leaving instead.':'Not a figure from the business: the share, set in the controls above, of the value of units leaving, treating every unit as sold. It does not take off Amazon\'s fees or what the stock cost him separately; the share is meant to stand for what is left after both.'}">i</i>`, fmtM(net), j(state.mode==='bag'?`${state.bag===1?'his claim: ':''}$${state.bag} on each unit that left above half price`:`if he keeps ${state.margin}% of the value leaving`, state.mode==='bag'&&A.cheapU?`${fmtU(A.cheapU)} that left at half price or less count as $0`:'', state.mode==='bag'&&nd>1?`≈ ${fmtM(net/cd)} a day`:'', P&&deltaHtml(net,netOf(P.grossAll,P.fullU))), 'net'],
+    [(state.mode==='bag'&&state.bag===1?'Profit if his $1 a bag held':'Profit '+netLabel())+` <i class="info" data-tip="${state.mode==='bag'?'Not a figure from the business, and it treats every unit leaving as a sale. Each one earns the dollar amount per bag he says he makes, except units that left at half his usual price or less, which count as $0: at those prices Amazon\'s own selling and fulfilment fees take most of the sale, so a dollar of profit on them is not plausible. The other view takes a share of the value of units leaving instead.':'Not a figure from the business: the share, set on this card, of the value of units leaving, treating every unit as sold. It does not take off Amazon\'s fees or what the stock cost him separately; the share is meant to stand for what is left after both.'}">i</i>`, fmtM(net), marginTabs+j(bag&&nd>1?`≈ ${fmtM(net/cd)} a day`:'', bag?(state.bag===1?'$1 a bag is his claim':''):`if he keeps ${state.margin}% of the value leaving`, bag&&A.cheapU?`${fmtU(A.cheapU)} that left at half price or less count as $0`:'', P&&deltaHtml(net,netOf(P.grossAll,P.fullU))), 'net'],
     [`Stock added <i class="info" data-tip="Every rise in a listing's stock from one reading to the next. Mostly deliveries, but it also includes customer returns and stock Amazon finds or moves back, so not all of it is new stock. Stock that left in one go and came back within four weeks is not counted.">i</i>`, fmtU(A.restU), j('units', P&&deltaHtml(A.restU,P.restU), A.retU?`${fmtU(A.retU)} that left and came back not counted`:'')],
     ['Units in stock now', oh, A.ohDelta?`<b>${A.ohDelta>0?'▲':'▼'} ${fmtU(Math.abs(A.ohDelta))}</b> over the period`:''],
     [`Stock value at his asking price <i class="info" data-tip="Units in stock now × the price he asks for each listing — a total at his own prices, not what the stock cost him, is worth, or has sold for. Usual: the listing's most common in-stock price. Current: the latest price seen on it while in stock, so discounts running now are counted. On-hand stock only; it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(valNow?A.onHandValNow:A.onHandVal), valTabs+valNote],
-    [`Current est. storage / mo <i class="info" data-tip="Rough Amazon FBA storage cost: units on hand × each listing's size in cubic feet × Amazon's published monthly rate (standard-size $0.78/cu ft Jan–Sep, $2.40 Oct–Dec). Cubic feet come from the listings' stated package dimensions — the K-cup box, 12 oz and 5 lb bags measured, the 24-pack and 7 oz estimated. Base rate only: the utilization and aged-inventory surcharges are extra, so treat it as a floor. It is a monthly figure for the stock on hand right now — it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(storeCost), j('Amazon FBA · '+(state.store==='peak'?'Oct–Dec peak':'Jan–Sep')+' rate', `${fmtU(A.onHandCuft)} cu ft × $${storeRate.toFixed(2)}/cu ft`)],
+    [`Est. storage cost / month <i class="info" data-tip="Rough Amazon FBA storage cost: units on hand × each listing's size in cubic feet × Amazon's published monthly rate (standard-size $0.78/cu ft Jan–Sep, $2.40 Oct–Dec). Cubic feet come from the listings' stated package dimensions — the K-cup box, 12 oz and 5 lb bags measured, the 24-pack and 7 oz estimated. Base rate only: the utilization and aged-inventory surcharges are extra, so treat it as a floor. It is a monthly figure for the stock on hand right now — it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(storeCost), storeTabs+j('Amazon FBA', `${fmtU(A.onHandCuft)} cu ft × $${storeRate.toFixed(2)}/cu ft`)],
     ['Listings in stock', String(A.inStock), j(`of ${A.inStock+A.oos+A.unknown}`, `${A.oos} out of stock`, A.unknown?`${A.unknown} never read`:'')],
   ];
   const note=`<div class="kpis-note"><b>Units leaving, their value and the profit</b> all rest on stock that left a few at a time, which could be sales, disposals or stock moved elsewhere. The count can't tell which, so none of them is a sales figure. The profit treats every unit as sold and is a ceiling.</div>`;
-  document.getElementById('kpis').innerHTML=tiles.map((t,i)=>`<div class="kpi"><div class="kpi-label">${t[0]}</div><div class="kpi-num ${t[3]||''}">${t[1]}</div><div class="kpi-sub">${t[2]}</div></div>`+(i===3?note:'')).join('');
+  const head=(t,sub)=>`<div class="kpis-head">${t}<span>${sub}</span></div>`;
+  const periodHead=head('Over the period', nd?`${fmtD(A.days[0])} – ${fmtDY(A.days[nd-1])}`:'');
+  const nowHead=head('Right now', 'stock on hand at the latest reading · not changed by the period');
+  const glue=h=>h.replace(/(\S+) (<i class="info"[^>]*>i<\/i>)$/, '<span class="nw">$1 $2</span>');   // last word + info dot stay together
+  document.getElementById('kpis').innerHTML=periodHead+tiles.map((t,i)=>`<div class="kpi"><div class="kpi-label">${glue(t[0])}</div><div class="kpi-num ${t[3]||''}">${t[1]}</div><div class="kpi-sub">${t[2]}</div></div>`+(i===3?note+nowHead:'')).join('');
 }
 
 // The channel day indexes behind one bar (one day, or every day in the week).
@@ -1047,17 +1039,17 @@ function wire(){
   document.querySelectorAll('[data-fam]').forEach(b=>b.onclick=()=>{ state.fam=b.dataset.fam; press('[data-fam]','fam',state.fam); render(); });
   const oosChip=document.getElementById('oosChip'); oosChip.onclick=()=>{ state.oos=!state.oos; oosChip.setAttribute('aria-pressed',state.oos); render(); };
   const q=document.getElementById('q'); let qt=null; q.oninput=()=>{ clearTimeout(qt); qt=setTimeout(()=>{ state.q=q.value.trim(); render(); },120); };
-  const r=document.getElementById('marginRange'), nI=document.getElementById('marginNum');
-  const setM=v=>{ v=Math.max(0,Math.min(100,Math.round(+v||0))); state.margin=v; r.value=v; nI.value=v; render(); };
-  r.oninput=()=>setM(r.value); nI.onchange=()=>setM(nI.value);
-  const setMode=m=>{ state.mode=m; press('[data-mb]','mb',m); document.getElementById('marginPct').hidden=m==='bag'; document.getElementById('marginBag').hidden=m!=='bag'; render(); };
-  document.querySelectorAll('[data-mb]').forEach(b=>b.onclick=()=>setMode(b.dataset.mb));
-  document.querySelectorAll('[data-bag]').forEach(b=>b.onclick=()=>{ state.bag=+b.dataset.bag; press('[data-bag]','bag',b.dataset.bag); render(); });
-  document.getElementById('bulkChk').onchange=e=>{ state.bulk=e.target.checked; render(); };
-  document.querySelectorAll('[data-store]').forEach(b=>b.onclick=()=>{ state.store=b.dataset.store; press('[data-store]','store',state.store); render(); });
-  press('[data-store]','store',state.store);
-  // Stock value card: the tabs are re-rendered with the card, so delegate from the grid.
-  document.getElementById('kpis').addEventListener('click',e=>{ const b=e.target.closest('button[data-val]'); if(b&&b.dataset.val!==state.val){ state.val=b.dataset.val; render(); } });
+  // Card controls (price basis, profit basis and amount, storage season, sudden drops) are re-rendered with their cards, so delegate from the grid.
+  const kpis=document.getElementById('kpis');
+  kpis.addEventListener('click',e=>{ const b=e.target.closest('button[data-val],button[data-mb],button[data-bag],button[data-store]'); if(!b) return; const d=b.dataset;
+    if(d.val!=null){ if(d.val===state.val) return; state.val=d.val; }
+    else if(d.mb!=null){ if(d.mb===state.mode) return; state.mode=d.mb; }
+    else if(d.bag!=null){ if(+d.bag===state.bag) return; state.bag=+d.bag; }
+    else if(d.store!=null){ if(d.store===state.store) return; state.store=d.store; }
+    render(); });
+  kpis.addEventListener('change',e=>{ const t=e.target;
+    if(t.matches('input[data-bulk]')){ state.bulk=t.checked; render(); }
+    else if(t.matches('input[data-margin]')){ state.margin=Math.max(0,Math.min(100,Math.round(+t.value||0))); render(); } });
   // click a bar: open (or close) the day behind it under that chart
   document.getElementById('pricelog').addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button.more'); if(!b) return; const who=b.closest('.who'); who.querySelector('.short').hidden=true; who.querySelector('.long').hidden=false; });
   document.getElementById('plMore').addEventListener('click',e=>{ if(e.target.tagName!=='BUTTON') return; document.getElementById('pricelog').classList.add('all'); e.target.remove(); });
