@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-24
+# Topic candidates — 2026-12-25
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,13 +6,13 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 14 recent videos, 162 baseline videos
+Pool: 10 recent videos, 166 baseline videos
 
 ### Cluster 1: `against`
 
-- **Recent saturation:** 5/14 videos (**36%**)
-- **Baseline saturation:** 10/162 videos (6%)
-- **Spike ratio:** 5.5x
+- **Recent saturation:** 5/10 videos (**50%**)
+- **Baseline saturation:** 10/166 videos (6%)
+- **Spike ratio:** 8.0x
 - **Related terms:** `against`, `state`
 - **Sample recent videos:**
   - 2026-12-23 — _SHE'S GETTING WHAT SHE DESERVES!_  
@@ -25,38 +25,6 @@ Pool: 14 recent videos, 162 baseline videos
     Lithuania Charges Activist With Racial Hatred Against White Women Online
   - 2026-12-21 — _THIS IS ABSOLUTELY INSANE!_  
     Marco Rubio Targets Somali Refugees And Ilhan Omar Goes Ballistic
-
-### Cluster 2: `subway`
-
-- **Recent saturation:** 3/14 videos (**21%**)
-- **Baseline saturation:** 4/162 videos (2%)
-- **Spike ratio:** 7.8x
-- **Related terms:** `subway`
-- **Sample recent videos:**
-  - 2026-12-24 — _ABSOLUTELY INSANE UPDATE!_  
-    Two NYC Attacks, One Suspect: BRUTAL Update In The Jade Chan Case
-  - 2026-12-22 — _IT HAPPENED AGAIN!_  
-    Serial Subway Attacker Strikes AGAIN Hours After Bizarre Powder Assault
-  - 2026-12-17 — _THIS WILL BE BAD_  
-    Judge Releases Orange-Haired Teen Connected To Jacky Liang Subway Attack
-
-### Cluster 3: `your`
-
-- **Recent saturation:** 6/14 videos (**43%**)
-- **Baseline saturation:** 23/162 videos (14%)
-- **Spike ratio:** 3.0x
-- **Related terms:** `your`, `holiday`, `clearance`, `sale`, `savings`, `plus`, `christmas`, `gift`
-- **Sample recent videos:**
-  - 2026-12-23 — _NATIONWIDE CRISIS DECLARED!_  
-    Kansas Declares STATE OF EMERGENCY After Massive AI Cyberattack Hits
-  - 2026-12-18 — _HE BROKE AI WITH ONE WORD_  
-    One Phrase Instantly Exposed The AI Pretending To Be Human
-  - 2026-12-17 — _CUSTOMERS ARE ANGRY!_  
-    Costco Joins Walmart In Massive Halal Meat Labeling Backlash Online
-  - 2026-12-17 — _THIS WILL BE BAD_  
-    Judge Releases Orange-Haired Teen Connected To Jacky Liang Subway Attack
-  - 2026-12-17 — _THEY WANT WAR!_  
-    New Footage Changes Everything As Olivia Quinn Fundraiser Nears $150K
 
 ---
 
