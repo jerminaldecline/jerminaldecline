@@ -14,21 +14,21 @@
 <style>
 :root{ color-scheme:light dark;
   --brand:#6aa3ff;--bg:#0d1220;--surface:#161c2e;--surface-2:#1d2538;--border:#29314a;
-  --text:#ede8d8;--text-muted:#9aa0b3;--text-dim:#6c728a;--accent:var(--brand);--accent-fill:#2a5cbf;
+  --text:#ede8d8;--shade:rgba(0,0,0,0.55);--text-muted:#9aa0b3;--text-dim:#6c728a;--accent:var(--brand);--accent-fill:#2a5cbf;
   --up:#4dd0a0;--down:#ff6b66;--label:#b9c0d0;--subtext:#8b93a8;
   --accent-2:#e0a458;--accent-2-bg:rgba(224,164,88,0.14);--accent-2-text:#e0a458;
   --f-kcups:#c084fc;--f-ground:#6aa3ff;--f-wb:#4dd0a0;--f-other:#e0a458;
   --grid:rgba(255,255,255,0.07);--tip-bg:#0b0f1a }
 @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]):not([data-theme="light"]){
   --brand:#1b4d9f;--bg:#f6f3ec;--surface:#ffffff;--surface-2:#efebe1;--border:#e3ddd0;--accent-fill:#1b4d9f;
-  --text:#1c1a14;--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
+  --text:#1c1a14;--shade:rgba(0,0,0,0.16);--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
   --up:#1d9e75;--down:#b8302b;--label:#534e44;--subtext:#736d5f;
   --accent-2:#b07818;--accent-2-bg:rgba(176,120,24,0.12);--accent-2-text:#8a5c0e;
   --f-kcups:#7c3aed;--f-ground:#1b4d9f;--f-wb:#1d9e75;--f-other:#b07818;
   --grid:rgba(0,0,0,0.07);--tip-bg:#1c1a14 } }
 :root[data-theme="light"]{ color-scheme:light;
   --brand:#1b4d9f;--bg:#f6f3ec;--surface:#ffffff;--surface-2:#efebe1;--border:#e3ddd0;--accent-fill:#1b4d9f;
-  --text:#1c1a14;--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
+  --text:#1c1a14;--shade:rgba(0,0,0,0.16);--text-muted:#6b665a;--text-dim:#998f7c;--accent:var(--brand);
   --up:#1d9e75;--down:#b8302b;--label:#534e44;--subtext:#736d5f;
   --accent-2:#b07818;--accent-2-bg:rgba(176,120,24,0.12);--accent-2-text:#8a5c0e;
   --f-kcups:#7c3aed;--f-ground:#1b4d9f;--f-wb:#1d9e75;--f-other:#b07818;
@@ -92,7 +92,13 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .kpis-note b{color:var(--text);font-weight:700}
 .kpi-check{display:block;margin:0.45rem 0 0.1rem;font-size:0.72rem;line-height:1.35;color:var(--subtext);cursor:pointer}
 .kpi-check input{accent-color:var(--accent-fill);width:14px;height:14px;margin:0 0.35rem 0 0;vertical-align:-2px}
-.kpi-num.net{color:var(--up)}
+.kpi-num.net{color:var(--up)}.kpi-num.loss{color:var(--down)}
+.kpi-tabs .lbl{color:var(--subtext);flex-basis:100%}
+.kpi-period{display:inline-block;margin:0.4rem 0 0.05rem;padding:0.18rem 0.55rem;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);font-size:0.72rem;font-weight:700;color:var(--text);letter-spacing:0.01em}
+#unitTabs{flex-wrap:wrap}
+.unit-tbl{min-width:0;font-size:0.82rem}.unit-tbl th,.unit-tbl td{white-space:normal}.unit-tbl td:not(:first-child){white-space:nowrap}.unit-tbl th:first-child,.unit-tbl td:first-child{min-width:11rem}
+.unit-tbl tr.sum td{border-top:1px solid var(--text-dim);font-weight:700}.unit-tbl tr.total td{background:var(--surface-2)}.unit-tbl .neg{color:var(--down)}.unit-tbl .pos{color:var(--up)}
+.assume-tbl{min-width:0;font-size:0.8rem}.assume-tbl th,.assume-tbl td{white-space:normal;text-align:left;vertical-align:top;line-height:1.35}.assume-tbl td:nth-child(2){min-width:9rem}.assume-tbl td:nth-child(4){min-width:5.5rem}.assume-tbl a{color:var(--accent-2-text)}
 /* Price basis tabs inside the Stock value card: usual (modal) price or today's price. */
 .kpi-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:0.3rem 0.4rem;margin:0.45rem 0 0.3rem;font-size:0.72rem;color:var(--subtext)}
 .kpi-tabs .seg button{font-size:0.68rem;padding:0.2rem 0.55rem;border-radius:0}
@@ -109,6 +115,23 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:0.6rem}
 .panel-title{font-size:1.05rem;font-weight:800;letter-spacing:-0.01em;line-height:1.2}
 .panel-sub{font-size:0.82rem;color:var(--subtext);margin-top:0.2rem;line-height:1.35}
+/* collapsible panels: the whole header is the hit area, the pill is the control */
+.panel.fold>.panel-head{cursor:pointer;flex-wrap:nowrap;align-items:flex-start;margin-bottom:0;user-select:none;transition:margin-bottom .24s ease}
+.panel.fold.open>.panel-head{margin-bottom:0.6rem}
+.panel.fold>.panel-head>div:first-child{min-width:0}
+.panel.fold>.panel-head:hover .panel-title{color:var(--accent)}
+.panel.fold>.panel-head:hover .panel-toggle{border-color:var(--accent);color:var(--accent)}
+.panel-toggle{appearance:none;flex:none;display:inline-flex;align-items:center;gap:0.4rem;margin-top:-0.2rem;background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:0.8rem;font-weight:700;line-height:1;padding:0.42rem 0.8rem 0.42rem 0.9rem;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .14s,color .14s}
+.panel-toggle:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(106,163,255,0.28)}
+.panel-toggle .chev{width:14px;height:14px;flex:none;transition:transform .2s ease}
+.panel-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.panel-toggle[aria-expanded="true"] .t-show,.panel-toggle[aria-expanded="false"] .t-hide{display:none}
+.panel-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.panel-body>.panel-inner{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .24s;margin:0 -3px;padding:0 3px}
+.panel.open>.panel-body{grid-template-rows:1fr;padding-bottom:3px}
+.panel.open>.panel-body>.panel-inner{visibility:visible;transition:visibility 0s}
+.panel.instant>.panel-body,.panel.instant>.panel-head,.panel.instant .chev{transition:none}
+@media (prefers-reduced-motion:reduce){.panel-body,.panel-toggle .chev,.panel.fold>.panel-head{transition:none}}
 .legend{display:flex;flex-wrap:wrap;gap:0.3rem 1rem;font-size:0.76rem;color:var(--text-muted);align-items:center}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:0.35rem;vertical-align:-2px}
 .legend b{color:var(--text);font-weight:700}
@@ -163,7 +186,6 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .sale-info b{font-weight:800}
 .sale-info .pill{font-size:0.7rem;font-weight:800;color:#fff;background:var(--down);border-radius:6px;padding:0.1rem 0.4rem;margin-left:0.45rem}
 .sale-info .flat{font-size:0.7rem;color:var(--text-dim);margin-left:0.45rem}
-.sale-divider{grid-column:1/-1;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);border-top:1px solid var(--border);padding-top:0.55rem;margin-top:0.35rem}
 @media (max-width:700px){.sale-grid{grid-template-columns:minmax(120px,1fr) auto auto;gap:0.4rem 0.9rem}}
 @media (max-width:560px){.sale-grid{grid-template-columns:minmax(90px,1fr) auto auto;gap:0.35rem 0.5rem;font-size:0.8rem}.sale-info s{display:none}.sale-stock small{display:none}}
 .sale-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.7rem;margin:0.1rem 0 0.6rem}
@@ -184,7 +206,7 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .chips button:hover{color:var(--text)}
 .chips button[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
 .filters input{font:inherit;font-size:0.8rem;padding:0.3rem 0.6rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);min-width:180px}
-.tbl-wrap{overflow-x:auto;margin:0 -0.2rem}
+.tbl-wrap{overflow-x:auto;margin:0 -0.2rem;background:linear-gradient(90deg,var(--surface) 30%,rgba(0,0,0,0)) left/36px 100% no-repeat local,linear-gradient(270deg,var(--surface) 30%,rgba(0,0,0,0)) right/36px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,var(--shade),rgba(0,0,0,0)) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,var(--shade),rgba(0,0,0,0)) right/12px 100% no-repeat scroll}
 table{border-collapse:collapse;width:100%;font-size:0.82rem;min-width:840px}
 th,td{padding:0.42rem 0.55rem;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
 th{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--label);font-weight:800;position:sticky;top:0;background:var(--surface);z-index:2}
@@ -250,7 +272,36 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
 .empty{color:var(--text-dim);font-size:0.85rem;padding:1.2rem 0;text-align:center}
 
 #tip{position:fixed;z-index:100;pointer-events:none;background:var(--tip-bg);color:#fff;font-size:0.76rem;line-height:1.35;padding:0.4rem 0.6rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.35);max-width:260px;display:none;white-space:pre-line}
-@media (max-width:560px){body{padding:16px}.kpi{padding:0.85rem 0.95rem}.kpi-num{font-size:1.5rem}.kpi-tabs .word{display:none}.kpi-tabs .chips{gap:0.2rem}.kpi-tabs .chips button{padding:0.2rem 0.3rem}}
+@media (max-width:560px){#unitTabs{gap:0.25rem}#unitTabs button{border-radius:6px;margin-left:0}body{padding:16px}.kpi{padding:0.85rem 0.95rem}.kpi-num{font-size:1.5rem}.kpi-tabs .word{display:none}.kpi-tabs .chips{gap:0.2rem}.kpi-tabs .chips button{padding:0.2rem 0.3rem}}
+/* phones: wide tables pin their first column while the rest scrolls */
+@media (max-width:720px){
+#tbl td:first-child,#tbl th:first-child,.daytbl td:first-child,.daytbl th:first-child,.unit-tbl td:first-child,.unit-tbl th:first-child{position:sticky;left:0;z-index:1;background:var(--surface)}
+#tbl th:first-child,.daytbl th:first-child,.unit-tbl th:first-child{z-index:3}
+#tbl td:first-child::after,.daytbl td:first-child::after,.unit-tbl td:first-child::after,#tbl th:first-child::after,.daytbl th:first-child::after,.unit-tbl th:first-child::after{content:'';position:absolute;top:0;bottom:-1px;right:0;width:1px;background:var(--border)}
+#tbl tr.row:hover td:first-child,.daytbl tr.row:hover td:first-child{background:var(--surface-2)}
+#tbl tr.row.sel td:first-child,.daytbl tr.row.sel td:first-child{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),var(--surface)}
+.unit-tbl tr.total td:first-child{background:var(--surface-2)}
+#tbl td.name,.daytbl td.name{width:9.5rem;min-width:9.5rem;max-width:9.5rem}
+.dayview table{min-width:0}
+.unit-tbl{font-size:0.78rem}.unit-tbl th:first-child,.unit-tbl td:first-child{width:7.5rem;min-width:7.5rem}
+}
+/* phones: the assumptions table stacks into labelled blocks */
+@media (max-width:640px){
+.assume-tbl thead{display:none}
+.assume-tbl,.assume-tbl tbody,.assume-tbl tr,.assume-tbl td:nth-child(n){display:block;min-width:0;max-width:none;width:auto}
+.assume-tbl tr{padding:0.55rem 0 0.75rem;border-bottom:1px solid var(--border)}
+.assume-tbl td:nth-child(n){border:0;padding:0.1rem 0;white-space:normal;text-align:left;line-height:1.4}
+.assume-tbl td:first-child{font-weight:800;color:var(--text);font-size:0.88rem;padding-bottom:0.15rem}
+.assume-tbl td:nth-child(n+2)::before{content:attr(data-l);display:block;font-size:0.64rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--label);font-weight:800;margin-top:0.45rem}
+}
+/* phones: list names get the full width instead of being cut short */
+@media (max-width:560px){
+.top{grid-template-columns:minmax(120px,1.3fr) 1.5fr auto}.top-name small{display:block;margin-left:0}
+.lowlist{grid-template-columns:1fr;gap:0 0}
+.lowrow .nm{white-space:normal;line-height:1.25;padding-top:0.45rem}.lowrow .nm small{display:block;margin-left:1.05rem}
+.lowrow .v{text-align:left;white-space:normal;padding:0.1rem 0 0.5rem 1.05rem;border-bottom:1px solid var(--border);font-size:0.78rem}
+.lowrow:last-child .v{border-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -310,13 +361,22 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
 
   <div class="panel">
     <div class="panel-head">
-      <div><div class="panel-title">Value of units leaving, and profit</div><div class="panel-sub" id="revSub"></div><div class="panel-sub">Click a bar to see which products moved that day.</div></div>
-      <div class="legend"><span><i style="background:var(--brand);opacity:0.35"></i>Value leaving</span><span><i style="background:var(--up)"></i><span id="revNetLeg">Profit</span></span></div>
+      <div><div class="panel-title">Value of units leaving, and estimated profit</div><div class="panel-sub" id="revSub"></div><div class="panel-sub">Click a bar to see which products moved that day.</div></div>
+      <div class="legend"><span><i style="background:var(--brand);opacity:0.35"></i>Value leaving</span><span><i style="background:var(--up)"></i>Estimated profit</span><span><i style="background:var(--down)"></i>Estimated loss</span></div>
     </div>
     <div id="revChart"></div>
   </div>
 
   <div class="panel dayview" id="dayPanel" hidden></div>
+
+  <div class="panel" id="unitPanel">
+    <div class="panel-head">
+      <div><div class="panel-title">What one unit earns him</div><div class="panel-sub" id="unitSub"></div></div>
+      <div class="seg" id="unitTabs" role="group" aria-label="Product type"></div>
+    </div>
+    <div class="tbl-wrap"><table class="unit-tbl" id="unitTbl"></table></div>
+    <div class="tfoot" id="unitFoot"></div>
+  </div>
 
   <div class="panel">
     <div class="panel-head">
@@ -347,10 +407,12 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
     <div id="ohChart"></div>
   </div>
 
-  <div class="panel">
+  <div class="panel fold" id="prodPanel">
     <div class="panel-head">
-      <div><div class="panel-title">Products</div><div class="panel-sub">Click a row for its stock and price history.</div></div>
+      <div><div class="panel-title">Products</div><div class="panel-sub">Every listing we track, with its current stock and price. Click a row for its history.</div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="prodBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <div class="panel-body" id="prodBody" inert><div class="panel-inner">
     <div class="filters">
       <div class="chips" id="famChips">
         <button type="button" data-fam="all" aria-pressed="true">All</button>
@@ -365,27 +427,63 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
     <div class="tbl-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
     <div class="tfoot" id="tfoot"></div>
     <div class="detail" id="detail" hidden></div>
+    </div></div>
   </div>
 
-  <div class="panel">
+  <div class="panel fold" id="plPanel">
     <div class="panel-head">
       <div><div class="panel-title">Price changes</div><div class="panel-sub" id="plSub"></div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="plBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <div class="panel-body" id="plBody" inert><div class="panel-inner">
     <div class="pricelog" id="pricelog"></div><div class="pl-more" id="plMore"></div>
+    </div></div>
   </div>
 
-  <div class="panel notes">
-    <div class="panel-title" style="color:var(--text)">How to read this</div>
+  <div class="panel fold" id="assume">
+    <div class="panel-head">
+      <div><div class="panel-title">Assumptions and sources behind the profit estimate</div><div class="panel-sub">Every number the Estimated pre-tax profit card and the unit table rely on, where it comes from, and how sure we are. "Sure" is a published rate; "estimate" is a reasoned guess with a range.</div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="assumeBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="panel-body" id="assumeBody" inert><div class="panel-inner">
+    <div class="tbl-wrap"><table class="assume-tbl"><thead><tr><th>Assumption</th><th>Value used</th><th>Basis and source</th><th>How sure</th></tr></thead><tbody>
+      <tr><td>Amazon's selling commission on grocery</td><td>15% of the price; 8% when the price is $15 or less; $0.30 minimum</td><td>Amazon's referral fee schedule for Grocery &amp; Gourmet, as summarised by <a href="https://ecomcalctools.com/blog/fees-amazon/amazon-grocery-gourmet-fees/" target="_blank" rel="noopener">EcomCalcTools</a></td><td>Sure</td></tr>
+      <tr><td>Amazon pick, pack and delivery fee, price $10 to $50</td><td>12 oz bag $4.76 · K-Cup box $4.35 · 5 lb bag $8.00 · 24-pack $4.76 · 7 oz $4.09, all including the 3.5% surcharge</td><td>2026 US FBA rate card by size tier (<a href="https://www.goatconsulting.com/amazon-fulfillment/amazon-fba-fee-changes-for-2026" target="_blank" rel="noopener">Goat Consulting</a>); the 3.5% fuel and logistics surcharge from 17 April 2026 (<a href="https://www.supplychaindive.com/news/amazon-fba-mcf-buy-with-prime-2026-fulfillment-increase/803113/" target="_blank" rel="noopener">Supply Chain Dive</a>)</td><td>Sure</td></tr>
+      <tr><td>The same fee when the price is under $10</td><td>12 oz bag $3.91 · K-Cup box $3.50 · 24-pack $3.91 · 7 oz $3.24</td><td>Amazon's reduced low-price column of the same rate card (<a href="https://www.goatconsulting.com/amazon-fulfillment/amazon-fba-fee-changes-for-2026" target="_blank" rel="noopener">Goat Consulting</a>)</td><td>Sure</td></tr>
+      <tr><td>Getting stock into Amazon: freight plus the inbound placement fee</td><td>$0.80 a bag or box · $1.00 a 24-pack · $1.50 a 5 lb bag</td><td>Placement fee rate card (<a href="https://blog.sellermagnet.com/post/amazon-inbound-placement-service-fee-2026/en" target="_blank" rel="noopener">Sellermagnet</a>) plus typical pallet freight from the roaster</td><td>Estimate</td></tr>
+      <tr><td>Storage while it waits to sell</td><td>$0.25 a bag · $0.60 a K-Cup box · $1.05 a 5 lb bag · $1.00 a 24-pack · $0.15 a 7 oz: about four months at the listings' package sizes</td><td>Monthly storage of $0.78 per cubic foot January to September and $2.40 October to December (<a href="https://blog.sellermagnet.com/post/amazon-fba-storage-fees-2026/en" target="_blank" rel="noopener">Sellermagnet</a>)</td><td>Fairly sure</td></tr>
+      <tr><td>Penalty for stock older than six months</td><td>Left out: about 4 cents a box a month from 181 days, rising to about 40 cents after nine months</td><td>Aged inventory surcharge tiers (<a href="https://www.sku.io/amazon-fba-storage-fees/" target="_blank" rel="noopener">sku.io</a>); too small to move the result</td><td>Sure, but tiny</td></tr>
+      <tr><td>Returns and damaged goods</td><td>2% of the price</td><td>Industry rule of thumb for packaged food sold online</td><td>Estimate</td></tr>
+      <tr><td>Price from supplier, 12 oz bag</td><td>$7.50 · Lower $6.53 · Higher $9.00</td><td>He buys finished, packed coffee from a contract roaster and does not publish what he pays. Built up from green coffee at about $2.70 a pound (<a href="https://www.ico.org/documents/cy2025-26/cmr-0326-e.pdf" target="_blank" rel="noopener">ICO, March 2026</a>), roughly $2.50 of beans in a bag, plus roasting, flavouring, bag, label and labour at a small roaster; private-label trade pricing normally runs near half of a roaster's own retail price</td><td>Biggest unknown</td></tr>
+      <tr><td>Price from supplier, K-Cup box of 12</td><td>$5.50 · Lower $4.79 · Higher $6.60</td><td>Published co-packing rates of 26 to 45 cents a pod (<a href="https://www.peacemakercoffeecompany.com/co-packaging" target="_blank" rel="noopener">Peacemaker Coffee</a>) plus a printed carton; toward the upper end because the flavours are custom and the runs small</td><td>Estimate</td></tr>
+      <tr><td>Price from supplier, 5 lb bag</td><td>$30.00 · Lower $26.10 · Higher $36.00</td><td>Scaled from the 12 oz bag by weight, with less packaging per pound</td><td>Estimate</td></tr>
+      <tr><td>Price from supplier, other sizes</td><td>Cocoa $5.00 · K-Cup 24-pack $11.00 · Kona 7 oz $12.00, with Lower and Higher scaling the same way</td><td>Cocoa mix is cheaper to make than coffee; the 24-pack is two boxes of pods; Kona green coffee costs several times the commodity price</td><td>Estimate</td></tr>
+      <tr><td>Lower / Likely / Higher</td><td>Lower is 13% below Likely, Higher is 20% above; only the supplier price moves</td><td>Lower is what a large white-label buyer pays for commodity beans in stock bags; Higher is specialty-grade beans or short custom runs with printed bags</td><td>A choice you make</td></tr>
+      <tr><td>Binning a unit instead of selling it</td><td>Amazon's removal or disposal fee of $1.04 a unit under half a pound, $1.53 from half a pound to a pound</td><td><a href="https://sellercentral.amazon.com/gp/help/external/200678710" target="_blank" rel="noopener">Amazon FBA removal order fees</a></td><td>Sure</td></tr>
+      <tr><td>What counts as a sale</td><td>Every unit that left a listing's stock a few at a time; units that left in one go are set aside unless the box on the Units leaving card is ticked</td><td>See 'How to read this' below</td><td>Method</td></tr>
+    </tbody></table></div>
+    <div class="tfoot">What the estimate leaves out: his running costs (advertising, software, design, accountancy), income tax, his own time, coupons and Subscribe &amp; Save discounts we cannot see, and interest on the money tied up in stock. It treats every unit leaving as a sale, which the cards say out loud. Sales tax is collected and paid by Amazon, not by him. None of these are figures from the business.</div>
+    </div></div>
+  </div>
+
+  <div class="panel notes fold" id="notesPanel">
+    <div class="panel-head">
+      <div><div class="panel-title" style="color:var(--text)">How to read this</div><div class="panel-sub">What each count and estimate means, and what it leaves out.</div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="notesBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="panel-body" id="notesBody" inert><div class="panel-inner">
     <ul>
       <li><b>Stock</b> is how many units a listing has available, recorded every few days.</li>
       <li><b>Units leaving</b> is stock going down a few units at a time between two readings. Most of it is probably sales, but not every fall is a sale: units disposed of, sent back to the seller or moved to another warehouse a few at a time look the same in the count, so they are included too. When 40 or more units — and at least half of a listing — vanish in a single day, that is too big and sudden to read as everyday sales: it may be a single bulk order, or it may be stock moved elsewhere, and the count can't tell which. A smaller step is treated the same way when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers keeps the faster rate going, so those stay in. A listing emptied in one go at full price, down to its last few units, is judged on the same test from five units up — whole 5 lb listings vanishing in a day, several on the same day, is the pattern — while one emptied at a discount is a clearance and stays in. We show the drops we set aside separately in amber as <b>left in one go</b>, and keep them out of sales unless you tick the box.</li>
       <li><b>Stock that leaves and comes back</b> is left out of everything. A count can collapse one day and rebuild over the following weeks — for example when Amazon moves stock between its warehouses. When a listing's stock climbs back within four weeks of a big drop, neither the drop nor the return is counted.</li>
-      <li><b>Value of units leaving</b> is units leaving multiplied by the listing's price while they left — a clearance that held for a few days counts at the clearance price, a one-off price blip is ignored, and when readings were days apart the units are spread across the prices seen in between, so a week that opened at full price and closed on a deal is valued between the two. <b>Profit</b> treats them all as sales: it is just that value times the margin you pick on the Profit card, or a flat $1 to $5 a unit in the $-a-bag mode; it starts at the $1 a unit he has said he makes. That is an illustrative figure you set — not a calculation of his real costs, Amazon's fees or tax — and neither it nor the value figure is an actual figure from the business.</li>
+      <li><b>Value of units leaving</b> is units leaving multiplied by the listing's price while they left — a clearance that held for a few days counts at the clearance price, a one-off price blip is ignored, and when readings were days apart the units are spread across the prices seen in between, so a week that opened at full price and closed on a deal is valued between the two. <b>Estimated pre-tax profit</b> is our estimate of what he kept from those units, before tax and before his running costs, treating every one as a sale: the price each unit left at, less Amazon's commission and its pick, pack and delivery fee for that size, less a returns allowance, less what the unit cost him from his supplier plus freight, Amazon's placement fee and storage. <b>What one unit earns him</b> shows that sum line by line for one unit at each price, and <a href="#assume">Assumptions and sources</a> lists every rate with where it came from. Neither it nor the value figure is an actual figure from the business.</li>
+      <li><b>Loss built into marked-down stock</b> applies the same per-unit estimate to the stock on hand, at each listing's current price, and adds up the listings where it comes out as a loss. Amazon's fees do not fall with the price, so a deep discount can leave less in his pocket than the unit cost to buy, ship and store; that loss lands when the units sell, not before.</li>
       <li><b>vs prior</b> compares the period with the same number of days immediately before it, when enough readings exist.</li>
       <li><b>Sales and a delivery between readings net off.</b> Stock is counted every few days, so we see only the net change from one reading to the next, not the separate movements inside it. If 10 units sell and 20 arrive, the count rises by 10, so we record a delivery of 10 and no sale — the 10 sales are hidden inside the restock. <b>Units leaving</b> and <b>stock added</b> therefore run low wherever selling and restocking both happen between two readings. Stock removed without being sold is still counted as leaving.</li>
       <li>Bars appear only on days with a reading, and a fall since the previous reading is booked on the day the next reading landed. Daily rates are spread over calendar days, not readings. Weekly bars group days by the week starting Monday.</li>
       <li>Amazon lists each coffee once per size with the same name. Size is inferred from the usual price (5 lb bags around $85). Amazon often shows a different size's price while the default size is out of stock, so the <b>price log</b> only reports a change once the new price has held for three consecutive in-stock readings.</li>
     </ul>
+    </div></div>
   </div>
 </div>
 <div id="tip" role="tooltip"></div>
@@ -407,16 +505,36 @@ const REM_MIN=20, REM_SHARE=0.2, REM_RATE=8, REM_TIMES=6, REM_BEFORE_DAYS=21, RE
 // day when its listing's held price is SALE_OFF or more below the usual price; a run of
 // days where at least SALE_WINDOW of all units in stock are on sale is shaded as a window.
 const SALE_OFF=0.25, SALE_WINDOW=0.2;
-// Units sold at half the usual price or less earn nothing under the $-a-bag profit view:
-// at those prices Amazon's own selling and fulfilment fees take most of the sale, so
-// applying his $1-a-unit claim to them flattered the profit card. By Dec 2026 nearly
-// half the units sold in a fortnight went at half price or less. (2026-12-19, Brad.)
-const LOW_PRICE_SHARE=0.5;
-const state={period:0,margin:15,mode:'bag',bag:1,bulk:false,store:(new Date().getMonth()>=9?'peak':'base'),val:'now',day:null,daySort:{key:'sl',dir:'desc'},group:'auto',sort:{key:'sold',dir:'desc'},sel:null,fam:'all',oos:false,q:''};
+// Estimated profit per unit (2026-12-26, Brad): what he likely kept from each unit that left,
+// from the price it left at and the listing's size. Off the price come Amazon's referral fee
+// (grocery: 8% at or under $15, 15% above, $0.30 minimum), Amazon's 2026 US FBA pick-pack-post
+// fee for the size tier (the reduced under-$10 rate when the price is under $10; both include
+// the 3.5% surcharge), a 2% returns allowance, and an assumed landed cost: what the coffee costs
+// him from the contract roaster / pod co-packer plus freight in, Amazon's placement fee and
+// about four months' storage. The cost of the coffee is the soft number, so the card offers a
+// lower / likely / higher setting that scales that part only. Sources and reasoning are in the
+// 'How to read this' panel. Replaces the $-a-bag / % margin the reader used to set.
+const FEES={   // size: [standard pick-pack-post fee ($10–50 price band), reduced fee (price under $10)]
+  '12oz':[4.76,3.91], '12-pack':[4.35,3.50], '24-pack':[4.76,3.91], '5lb':[8.00,8.00], '7oz':[4.09,3.24] };
+const LANDED={ // size: [price from the supplier, freight in, Amazon's placement fee, about four months' storage]
+  '12oz':[7.50,0.40,0.40,0.25], '12-pack':[5.50,0.40,0.40,0.60], '24-pack':[11.00,0.50,0.50,1.00], '5lb':[30.00,1.00,0.50,1.05], '7oz':[12.00,0.40,0.40,0.15] };
+const COCOA_COST=5.00;                              // 'Other' 12 oz cocoa: cheaper to make than coffee
+const COST_SCALE={low:0.87, mid:1, high:1.2};       // Lower / Likely / Higher price from the supplier
+const sizeKey=s=>FEES[s.size]?s.size:'12oz';
+const supplierCost=s=>{ const sz=sizeKey(s); return ((s.family==='Other'&&sz==='12oz')?COCOA_COST:LANDED[sz][0])*COST_SCALE[state.cost]; };
+// Every line of one unit's life at price p: what was spent before the sale, then the sale itself.
+function unitLines(s,p){
+  const sz=sizeKey(s), L=LANDED[sz], buy=supplierCost(s), ref=Math.max(0.30,p*(p<=15?0.08:0.15)), fee=FEES[sz][p<10?1:0], ret=0.02*p;
+  const spent=buy+L[1]+L[2]+L[3], cash=p-ref-fee-ret;
+  return {buy,freight:L[1],place:L[2],store:L[3],spent,price:p,ref,fee,ret,cash,net:cash-spent};
+}
+const unitProfit=(s,p)=>p>0?unitLines(s,p).net:0;
+const state={period:0,cost:'mid',unit:'12-pack',bulk:false,store:(new Date().getMonth()>=9?'peak':'base'),val:'now',day:null,daySort:{key:'sl',dir:'desc'},group:'auto',sort:{key:'sold',dir:'desc'},sel:null,fam:'all',oos:false,q:''};
 let DATA=null, CH={};
 
 const fmtU=n=>Math.round(n).toLocaleString('en-US');
 const fmtM=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmtS=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');   // signed money: a loss reads −$…
 const fmtP=n=>n==null?'—':'$'+n.toFixed(2);
 const fmtD=d=>{const p=d.split('-');return (+p[2])+' '+MONTHS[+p[1]-1]};
 const fmtDY=d=>{const p=d.split('-');return (+p[2])+' '+MONTHS[+p[1]-1]+' '+p[0]};
@@ -426,10 +544,6 @@ const dayMs=864e5, toT=d=>Date.parse(d+'T00:00:00Z');
 // before it, so the span starts there. Scans are not daily, so never count readings as days.
 function calDays(days,i0,i1){ const from=i0>0?toT(days[i0-1]):toT(days[i0])-dayMs; return Math.max(1,Math.round((toT(days[i1])-from)/dayMs)); }
 const sum=a=>a.reduce((x,y)=>x+y,0);
-// Net is either a share of the value of units leaving, or his own claim of a dollar a
-// unit. Both treat every unit leaving as a sale, which the cards say out loud (2026-12-20).
-const netOf=(gross,units)=>state.mode==='bag'?units*state.bag:gross*state.margin/100;
-const netLabel=()=>state.mode==='bag'?'at $'+state.bag+' a bag':'at '+state.margin+'%';
 
 // Est. FBA storage cost: per-unit cubic feet by size × Amazon's published monthly storage
 // rate. 12-pack / 12oz / 5lb cu ft are from the listings' stated package dimensions; 24-pack
@@ -577,31 +691,34 @@ function prevWindow(c,i0){
 // ---- aggregate a window --------------------------------------------------------
 function aggregate(c,[i0,i1]){
   const days=c.days.slice(i0,i1+1), n=days.length;
-  const sold=new Array(n).fill(0), bulk=new Array(n).fill(0), rest=new Array(n).fill(0), gross=new Array(n).fill(0), grossBulk=new Array(n).fill(0), full=new Array(n).fill(0), saleU=new Array(n).fill(0), stockU=new Array(n).fill(0);
+  const sold=new Array(n).fill(0), bulk=new Array(n).fill(0), rest=new Array(n).fill(0), gross=new Array(n).fill(0), grossBulk=new Array(n).fill(0), net=new Array(n).fill(0), netBulk=new Array(n).fill(0), saleU=new Array(n).fill(0), stockU=new Array(n).fill(0);
   const byFam={}, famSold={}; FAM.forEach(f=>{byFam[f[0]]=new Array(n).fill(0); famSold[f[0]]=0;});
-  let onHand=0,onHandVal=0,onHandValNow=0,onHandCuft=0,capped=0,inStock=0,oos=0,unknown=0,retU=0,ohDelta=0,cheapU=0;
+  let onHand=0,onHandVal=0,onHandValNow=0,onHandCuft=0,capped=0,inStock=0,oos=0,unknown=0,retU=0,ohDelta=0,netFull=0,netDisc=0,fullU=0,discU=0,mdLoss=0,mdUnits=0,mdListings=0;
   const rows=[];
   for(const s of c.skus){
-    const p=s.price||0; let sl=0,bk=0,rs=0,oo=0,rg=0,rf=0;
+    const p=s.price||0; let sl=0,bk=0,rs=0,oo=0,rg=0,rn=0;
     for(let i=0;i<n;i++){ const j=i0+i, ep=(s.effPrice&&s.effPrice[j]!=null)?s.effPrice[j]:p, vp=(s.valPrice&&s.valPrice[j]!=null)?s.valPrice[j]:ep;
       sold[i]+=s.sold[j]; bulk[i]+=s.bulk[j]; rest[i]+=s.rest[j]; retU+=s.ret[j]; gross[i]+=s.sold[j]*vp; grossBulk[i]+=s.bulk[j]*vp;
       sl+=s.sold[j]; bk+=s.bulk[j]; rs+=s.rest[j]; rg+=(s.sold[j]+(state.bulk?s.bulk[j]:0))*vp; if(s.stock[j]===0) oo++;
-      // half-price test stays conservative: at or under half on either price basis counts as $0
-      const u=s.sold[j]+(state.bulk?s.bulk[j]:0); if(p>0 && Math.min(ep,vp)<=LOW_PRICE_SHARE*p+0.005) cheapU+=u; else { full[i]+=u; rf+=u; }
+      // estimated profit at the price the units left at; full-price vs discounted split feeds the card
+      const u=s.sold[j]+(state.bulk?s.bulk[j]:0), up=unitProfit(s,vp); net[i]+=s.sold[j]*up; netBulk[i]+=s.bulk[j]*up; rn+=u*up;
+      if(u){ if(p>0 && vp<p-0.005){ discU+=u; netDisc+=u*up; } else { fullU+=u; netFull+=u*up; } }
       const v = s.stock[j]!=null ? s.stock[j] : lastKnownBefore(s.stock,j); if(v!=null){ byFam[s.family][i]+=v; if(p>0){ stockU[i]+=v; if(ep<=(1-SALE_OFF)*p+0.005) saleU[i]+=v; } } }
     famSold[s.family]+=sl+(state.bulk?bk:0);
     const first=firstKnownFrom(s.stock,i0), cap=capOf(s);
     if(first!=null&&s.last!=null&&!(cap!=null&&(first>=cap||s.last>=cap))) ohDelta+=s.last-first;
     rows.push({s, name:s.name+(s.variant?' · '+s.variant:''), fam:s.family, size:s.size, price:s.price, channel:s.channel,
       stock:s.last, capped:cap!=null&&s.last!=null&&s.last>=cap, delta:(first!=null&&s.last!=null)?s.last-first:null,
-      sold:sl+(state.bulk?bk:0), full:rf, bulk:bk, rest:rs, oos:oo, gross:rg, series:s.stock.slice(i0,i1+1)});
+      sold:sl+(state.bulk?bk:0), net:rn, bulk:bk, rest:rs, oos:oo, gross:rg, series:s.stock.slice(i0,i1+1)});
     if(s.last==null){unknown++;continue;}
     if(s.last>0) inStock++; else oos++;
     // Value on hand at the usual price, and at each listing's current price (the same
     // "now" price the On-sale panel shows) so the two agree.
     onHand+=s.last; onHandVal+=s.last*p; onHandValNow+=s.last*(currentPrice(s)||p); onHandCuft+=s.last*cuftOf(s); if(s.lastCapped) capped++;
+    // Loss built into marked-down stock: units on hand whose current price is below what they cost him, at the card's per-unit estimate.
+    const upNow=unitProfit(s,currentPrice(s)||p); if(s.last>0 && upNow<0){ mdLoss+=s.last*upNow; mdUnits+=s.last; mdListings++; }
   }
-  return {days,i0,i1,sold,bulk,rest,gross,grossBulk,full,saleU,stockU,byFam,famSold,rows,onHand,onHandVal,onHandValNow,onHandCuft,capped,inStock,oos,unknown,retU,ohDelta,cheapU,fullU:sum(full),
+  return {days,i0,i1,sold,bulk,rest,gross,grossBulk,net,netBulk,saleU,stockU,byFam,famSold,rows,onHand,onHandVal,onHandValNow,onHandCuft,capped,inStock,oos,unknown,retU,ohDelta,netFull,netDisc,fullU,discU,mdLoss,mdUnits,mdListings,netAll:sum(net)+(state.bulk?sum(netBulk):0),
     soldU:sum(sold),bulkU:sum(bulk),restU:sum(rest),grossU:sum(gross),grossBulkU:sum(grossBulk),
     units:sum(sold)+(state.bulk?sum(bulk):0), grossAll:sum(gross)+(state.bulk?sum(grossBulk):0)};
 }
@@ -612,9 +729,9 @@ function effGroup(A){ return state.group==='auto' ? (A.days.length>WEEK_ABOVE?'w
 function series(A){
   if(effGroup(A)!=='week') return A;
   const keys=[], m=new Map();
-  A.days.forEach((d,i)=>{ const k=weekStart(d); if(!m.has(k)){ m.set(k,{n:0,sold:0,bulk:0,rest:0,gross:0,grossBulk:0,full:0,saleU:0,stockU:0}); keys.push(k);} const g=m.get(k); g.n++; g.full+=A.full[i]; g.saleU+=A.saleU[i]; g.stockU+=A.stockU[i]; g.sold+=A.sold[i]; g.bulk+=A.bulk[i]; g.rest+=A.rest[i]; g.gross+=A.gross[i]; g.grossBulk+=A.grossBulk[i]; });
+  A.days.forEach((d,i)=>{ const k=weekStart(d); if(!m.has(k)){ m.set(k,{n:0,sold:0,bulk:0,rest:0,gross:0,grossBulk:0,net:0,netBulk:0,saleU:0,stockU:0}); keys.push(k);} const g=m.get(k); g.n++; g.net+=A.net[i]; g.netBulk+=A.netBulk[i]; g.saleU+=A.saleU[i]; g.stockU+=A.stockU[i]; g.sold+=A.sold[i]; g.bulk+=A.bulk[i]; g.rest+=A.rest[i]; g.gross+=A.gross[i]; g.grossBulk+=A.grossBulk[i]; });
   const pick=k=>keys.map(x=>m.get(x)[k]);
-  return {weekly:true, days:keys, counts:pick('n'), sold:pick('sold'), bulk:pick('bulk'), rest:pick('rest'), gross:pick('gross'), grossBulk:pick('grossBulk'), full:pick('full'), saleU:pick('saleU'), stockU:pick('stockU')};
+  return {weekly:true, days:keys, counts:pick('n'), sold:pick('sold'), bulk:pick('bulk'), rest:pick('rest'), gross:pick('gross'), grossBulk:pick('grossBulk'), net:pick('net'), netBulk:pick('netBulk'), saleU:pick('saleU'), stockU:pick('stockU')};
 }
 const when=(S,i)=> S.weekly ? `Week of ${fmtDY(S.days[i])} (${S.counts[i]} day${S.counts[i]===1?'':'s'} with data)` : fmtDY(S.days[i]);
 const picked=(S,i)=> state.day&&state.day.key===S.days[i] ? ' picked' : '';
@@ -691,17 +808,56 @@ function movementsChart(S){
 function revenueChart(S){
   const n=S.days.length; if(!n) return '<div class="empty">No readings in this period.</div>';
   const W=cw('revChart',900), narrow=W<600, H=narrow?210:240, pl=narrow?48:56, pr=12, pt=14, pb=26;
-  const inc=state.bulk, gross=S.gross.map((v,i)=>v+(inc?S.grossBulk[i]:0)), units=S.full;   // units that earn the $-a-bag profit
-  const M=niceMax(Math.max(...gross)), ih=H-pt-pb, sc=ih/M, y0=pt+ih;
+  const inc=state.bulk, gross=S.gross.map((v,i)=>v+(inc?S.grossBulk[i]:0)), net=S.net.map((v,i)=>v+(inc?S.netBulk[i]:0));
+  // Estimated profit goes negative on clearance-heavy days, so the baseline moves up to leave room below it.
+  const M=niceMax(Math.max(...gross)), worst=Math.max(0,...net.map(v=>-v)), Mn=worst>0?niceMax(worst):0;
+  const ih=H-pt-pb, sc=ih/(M+Mn), y0=pt+M*sc;
   const step=(W-pl-pr)/n, bw=Math.max(2,step*0.72), x=i=>pl+i*step+step/2;
   let bars='';
   for(let i=0;i<n;i++){
-    const xl=(x(i)-bw/2).toFixed(1), w=bw.toFixed(1), gv=gross[i], nv=netOf(gv,units[i]);
-    if(gv>0){ bars+=`<rect x="${xl}" y="${(y0-gv*sc).toFixed(1)}" width="${w}" height="${(gv*sc).toFixed(1)}" rx="1.5" fill="var(--brand)" opacity="0.35"/>`;
-      if(nv>0) bars+=`<rect x="${xl}" y="${(y0-nv*sc).toFixed(1)}" width="${w}" height="${(nv*sc).toFixed(1)}" rx="1.5" fill="var(--up)"/>`; }
-    bars+=`<rect class="hit${picked(S,i)}" data-key="${S.days[i]}" x="${(pl+i*step).toFixed(1)}" y="${pt}" width="${step.toFixed(1)}" height="${ih}" data-tip="${esc(`${when(S,i)}\nValue leaving: ${fmtM(gv)}\nProfit ${netLabel()}: ${fmtM(nv)}`)}"/>`;
+    const xl=(x(i)-bw/2).toFixed(1), w=bw.toFixed(1), gv=gross[i], nv=net[i];
+    if(gv>0) bars+=`<rect x="${xl}" y="${(y0-gv*sc).toFixed(1)}" width="${w}" height="${(gv*sc).toFixed(1)}" rx="1.5" fill="var(--brand)" opacity="0.35"/>`;
+    if(nv>0) bars+=`<rect x="${xl}" y="${(y0-nv*sc).toFixed(1)}" width="${w}" height="${(nv*sc).toFixed(1)}" rx="1.5" fill="var(--up)"/>`;
+    else if(nv<0) bars+=`<rect x="${xl}" y="${y0.toFixed(1)}" width="${w}" height="${(-nv*sc).toFixed(1)}" rx="1.5" fill="var(--down)"/>`;
+    bars+=`<rect class="hit${picked(S,i)}" data-key="${S.days[i]}" x="${(pl+i*step).toFixed(1)}" y="${pt}" width="${step.toFixed(1)}" height="${ih}" data-tip="${esc(`${when(S,i)}\nValue leaving: ${fmtM(gv)}\nEstimated profit: ${fmtS(nv)}`)}"/>`;
   }
-  return frame(W,H)+hgrid(M,4,pl,W,pr,y0,sc,fmtM)+`<line class="axis" x1="${pl}" x2="${W-pr}" y1="${y0}" y2="${y0}"/>`+bars+xLabels(S.days,x,W,H-8)+'</svg>';
+  const below=Mn>0?`<text x="${pl-6}" y="${(y0+Mn*sc+4).toFixed(1)}" text-anchor="end">${fmtS(-Mn)}</text>`:'';
+  return frame(W,H)+hgrid(M,4,pl,W,pr,y0,sc,fmtM)+below+`<line class="axis" x1="${pl}" x2="${W-pr}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}"/>`+bars+xLabels(S.days,x,W,H-8)+'</svg>';
+}
+
+// What one unit earns him: the life of one unit of each product type, at its full price and at
+// each price it is on sale at right now, using the same lines as unitLines(). Columns come from
+// the data, so a new markdown appears here the day it is read.
+const UNIT_GROUPS=[ // [key, tab label, name in text, which listings]
+  ['12oz','12 oz bag','12 oz bag',s=>s.size==='12oz'&&s.family!=='Other'],['12-pack','K-Cup box','K-Cup box',s=>s.size==='12-pack'],['5lb','5 lb bag','5 lb bag',s=>s.size==='5lb'&&s.family!=='Other'],
+  ['cocoa','Cocoa','12 oz cocoa',s=>s.size==='12oz'&&s.family==='Other'],['24-pack','K-Cup 24-pack','K-Cup 24-pack',s=>s.size==='24-pack'],['7oz','Kona 7 oz','7 oz Kona',s=>s.size==='7oz']];
+function renderUnit(c){
+  const groups=UNIT_GROUPS.filter(g=>c.skus.some(g[3])); if(!groups.length){ document.getElementById('unitPanel').hidden=true; return; }
+  if(!groups.some(g=>g[0]===state.unit)) state.unit=groups[0][0];
+  document.getElementById('unitTabs').innerHTML=groups.map(g=>`<button type="button" data-unit="${g[0]}" aria-pressed="${state.unit===g[0]}">${g[1]}</button>`).join('');
+  const g=groups.find(x=>x[0]===state.unit), skus=c.skus.filter(g[3]), rep=skus[0], name=g[2];
+  const usualC={}; skus.forEach(s=>{ if(s.price>0) usualC[s.price]=(usualC[s.price]||0)+1; });
+  const usual=+Object.keys(usualC).sort((a,b)=>usualC[b]-usualC[a]||b-a)[0]||rep.price||0;
+  const nowP=new Set(); skus.forEach(s=>{ const cp=currentPrice(s); if(s.last>0 && cp>0 && cp<usual-0.005) nowP.add(+cp.toFixed(2)); });
+  const cols=[{p:usual,lab:'At full price'}].concat([...nowP].sort((a,b)=>b-a).slice(0,4).map(p=>({p,lab:'On sale now'})));
+  const L=cols.map(col=>unitLines(rep,col.p));
+  const neg=v=>'−$'+Math.abs(v).toFixed(2), pos=v=>'+$'+Math.abs(v).toFixed(2), signed=v=>v<0?`<span class="neg">${neg(v)}</span>`:`<span class="pos">${pos(v)}</span>`;
+  const row=(lab,f,cls='')=>`<tr class="${cls}"><td>${lab}</td>${L.map(l=>`<td>${f(l)}</td>`).join('')}</tr>`;
+  document.getElementById('unitTbl').innerHTML=`<thead><tr><th>Life of one ${esc(name)}</th>${cols.map(col=>`<th>${col.lab}<br>${fmtP(col.p)}</th>`).join('')}</tr></thead><tbody>`
+    +row('Bought from the supplier',l=>neg(l.buy))
+    +row('Freight to Amazon\'s warehouses',l=>neg(l.freight))
+    +row('Amazon\'s inbound placement fee',l=>neg(l.place))
+    +row('Storage while it waits to sell, about four months',l=>neg(l.store))
+    +row('Spent before the sale',l=>`<b>${neg(l.spent)}</b>`,'sum')
+    +row('Customer pays',l=>pos(l.price))
+    +row('Amazon\'s commission, 8% at or under $15, 15% above',l=>neg(l.ref))
+    +row('Amazon pick, pack and delivery (a reduced rate applies under $10)',l=>neg(l.fee))
+    +row('Returns and damage allowance, 2%',l=>neg(l.ret))
+    +row('Cash from the sale',l=>`<b>${signed(l.cash)}</b>`,'sum')
+    +row('Net outcome for the unit',l=>`<b>${signed(l.net)}</b>`,'sum total')+'</tbody>';
+  const sale=cols.length>1?` and at each price it is on sale at right now`:'';
+  document.getElementById('unitSub').textContent=`Every dollar in and out of one ${name}, at its full price${sale}. The supplier price follows the Lower / Likely / Higher setting on the Estimated pre-tax profit card.`;
+  document.getElementById('unitFoot').innerHTML=`Fees are Amazon's published 2026 US rates including the 3.5% surcharge; the supplier price is an assumption — see <a href="#assume">Assumptions and sources</a>. Throwing a unit away instead costs Amazon's removal fee of $1.04 to $1.53 for anything under a pound, so selling at a loss still beats the bin until the cash from the sale falls below that. Not figures from the business.`;
 }
 
 function onHandChart(A){
@@ -759,7 +915,7 @@ function deltaHtml(curV, prevV){
 
 const BULK_TIP=`Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. A listing emptied in one go at full price, down to its last few units, is judged on the same test from five units up; emptied at a discount, it is a clearance and stays counted. Where the three weeks before are missing, the fortnight after stands in. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures; whatever did not come back stays set aside if it is still a sudden drop in its own right.`;   // same text as the chart legend's "Left in one go" tip
 function renderKpis(c,A,P){
-  const nd=A.days.length, cd=calDays(c.days,A.i0,A.i1), units=A.units, gross=A.grossAll, net=netOf(gross,A.fullU);
+  const nd=A.days.length, cd=calDays(c.days,A.i0,A.i1), units=A.units, gross=A.grossAll, net=A.netAll;
   const rate=v=> nd>1?`≈ ${fmtU(v/cd)} a day`:'';
   const j=(...xs)=>xs.filter(Boolean).join(' · ');
   const storeRate=STORE_RATE[state.store], storeCost=A.onHandCuft*storeRate;
@@ -770,10 +926,9 @@ function renderKpis(c,A,P){
   const valTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Asking price basis"><button type="button" data-val="usual" aria-pressed="${!valNow}">Usual</button><button type="button" data-val="now" aria-pressed="${valNow}">Current</button></span><span class="word">price</span></div>`;
   // In-card controls: each assumption sits on the card it drives, re-rendered with it (clicks are delegated from the grid).
   const bulkRow=moved?`<label class="kpi-check"><input type="checkbox" data-bulk${state.bulk?' checked':''}> include the ${fmtU(moved)} left in one <span class="nw">go<i class="info" data-tip="${BULK_TIP}">i</i></span></label>`:'';
-  const bag=state.mode==='bag';
-  const marginTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Profit basis"><button type="button" data-mb="bag" aria-pressed="${bag}">$ a bag</button><button type="button" data-mb="pct" aria-pressed="${!bag}">% of value</button></span>`
-    +(bag?`<span class="chips" role="group" aria-label="Profit per bag">${[1,2,3,4,5].map(v=>`<button type="button" data-bag="${v}" aria-pressed="${state.bag===v}">$${v}</button>`).join('')}</span>`
-         :`<span class="word"><input type="number" data-margin min="0" max="100" step="1" value="${state.margin}" aria-label="Margin percent"> %</span>`)+`</div>`;
+  const costTabs=`<div class="kpi-tabs"><span class="lbl">Price from supplier · ${fmtP(LANDED['12oz'][0]*COST_SCALE[state.cost])} a 12 oz bag</span><span class="seg" role="group" aria-label="Price from supplier">${[['low','Lower'],['mid','Likely'],['high','Higher']].map(([k,l])=>`<button type="button" data-cost="${k}" aria-pressed="${state.cost===k}">${l}</button>`).join('')}</span></div>`;
+  // The profit card names its own period, so the number is never read without one.
+  const periodPill=nd?`<div class="kpi-period">${state.period?`Last ${state.period} days`:'All time'} · ${fmtD(A.days[0])} – ${fmtDY(A.days[nd-1])}</div>`:'';
   const storeTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Storage season"><button type="button" data-store="base" aria-pressed="${state.store==='base'}">Jan–Sep</button><button type="button" data-store="peak" aria-pressed="${state.store==='peak'}">Oct–Dec</button></span><span class="word">rate</span></div>`;
   const valNote=gapAbs<0.5 ? (valNow?'the same as at usual price':'the same as at current prices')
     : valNow ? `${fmtM(gapAbs)} (${gapPct}%) ${gap>0?'less':'more'} than at usual price`
@@ -781,14 +936,14 @@ function renderKpis(c,A,P){
   const tiles=[
     [`Units leaving <i class="info" data-tip="Units that left the listings' stock, a few at a time, between one reading and the next. The business doesn't report sales, and a stock count can't tell why a unit left: most are probably sold, but some may have been thrown away as damaged or out of date, pulled back by the seller, or moved to another warehouse or another shop. All of them look the same in the count, so all of them are included. Customer returns aren't subtracted: a returned unit comes back as stock added. It can also run low, because units leaving and a restock between two readings cancel out. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units))+bulkRow],
     [`Value of units leaving <i class="info" data-tip="Units leaving × the price on the listing while they left: a clearance that held for a few days counts at the clearance price, a one-day blip does not, and when readings were days apart the units are spread across the prices seen in between. Not a figure from the business, and not sales: units that left without being sold brought in nothing. Even if every one was sold, this is before Amazon's fees, and Subscribe &amp; Save and coupon discounts, which we can't see, would make it lower.">i</i>`, fmtM(gross), j(nd>1?`≈ ${fmtM(gross/cd)} a day`:'', P&&deltaHtml(gross,P.grossAll), state.bulk?`includes ${fmtM(movedV)} that left in one go`:(moved?`another ${fmtM(movedV)} left in one go, not counted`:''))],
-    [(state.mode==='bag'&&state.bag===1?'Profit if his $1 a bag held':'Profit '+netLabel())+` <i class="info" data-tip="${state.mode==='bag'?'Not a figure from the business, and it treats every unit leaving as a sale. Each one earns the dollar amount per bag he says he makes, except units that left at half his usual price or less, which count as $0: at those prices Amazon\'s own selling and fulfilment fees take most of the sale, so a dollar of profit on them is not plausible. The other view takes a share of the value of units leaving instead.':'Not a figure from the business: the share, set on this card, of the value of units leaving, treating every unit as sold. It does not take off Amazon\'s fees or what the stock cost him separately; the share is meant to stand for what is left after both.'}">i</i>`, fmtM(net), marginTabs+j(bag&&nd>1?`≈ ${fmtM(net/cd)} a day`:'', bag?(state.bag===1?'$1 a bag is his claim':''):`if he keeps ${state.margin}% of the value leaving`, bag&&A.cheapU?`${fmtU(A.cheapU)} that left at half price or less count as $0`:'', P&&deltaHtml(net,netOf(P.grossAll,P.fullU))), 'net'],
+    [`Estimated pre-tax profit <i class="info" data-tip="Our estimate of what he kept from the units that left, before tax and before his running costs. Not a figure from the business. For each unit: the price it left at, less Amazon's selling commission (8% at or under $15, 15% above) and Amazon's 2026 pick, pack and post fee for that size (lower when the price is under $10), less a small allowance for returns, less what the unit cost him from his supplier plus freight, Amazon's placement fee and storage. At full price a 12 oz bag makes about $3, a K-Cup box about $4.50 and a 5 lb bag about $30. Discounts come straight out of that: Amazon's fees stay the same while the price drops, so a K-Cup box at $4.75 loses about $6 even though the sale itself brings in a dollar. It treats every unit leaving as a sale and leaves out adverts, accounts, design and tax. The price he pays his supplier is the one number we have to assume, so the buttons let you try a lower or higher one. 'What one unit earns him' below shows the sum for one unit, and 'Assumptions and sources' lists every rate.">i</i>`, fmtS(net), periodPill+costTabs+j(P&&deltaHtml(net,P.netAll)), net<0?'loss':'net'],
     [`Stock added <i class="info" data-tip="Every rise in a listing's stock from one reading to the next. Mostly deliveries, but it also includes customer returns and stock Amazon finds or moves back, so not all of it is new stock. Stock that left in one go and came back within four weeks is not counted.">i</i>`, fmtU(A.restU), j('units', P&&deltaHtml(A.restU,P.restU), A.retU?`${fmtU(A.retU)} that left and came back not counted`:'')],
-    ['Units in stock now', oh, A.ohDelta?`<b>${A.ohDelta>0?'▲':'▼'} ${fmtU(Math.abs(A.ohDelta))}</b> over the period`:''],
+    ['Units in stock now', oh, j(`${A.inStock} of ${A.inStock+A.oos+A.unknown} listings in stock`, A.oos?`${A.oos} out of stock`:'', A.unknown?`${A.unknown} never read`:'', A.ohDelta?`<b>${A.ohDelta>0?'▲':'▼'} ${fmtU(Math.abs(A.ohDelta))}</b> over the period`:'')],
     [`Stock value at his asking price <i class="info" data-tip="Units in stock now × the price he asks for each listing — a total at his own prices, not what the stock cost him, is worth, or has sold for. Usual: the listing's most common in-stock price. Current: the latest price seen on it while in stock, so discounts running now are counted. On-hand stock only; it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(valNow?A.onHandValNow:A.onHandVal), valTabs+valNote],
+    [`Loss built into marked-down stock <i class="info" data-tip="For each listing in stock now, the estimated profit on one unit at its current price, worked out the same way as the Estimated profit card, times the units on hand, added up over the listings where that comes out as a loss. It is a loss waiting to happen: it lands when those units sell, not before. A K-Cup box on clearance at $4.75, for example, brings back about a dollar of the roughly $7 spent getting it onto the shelf. Stock on hand only, so it does not change with the period filter. Not a figure from the business.">i</i>`, A.mdLoss<0?fmtS(A.mdLoss):'$0', A.mdLoss<0?j(`${fmtU(A.mdUnits)} units in ${A.mdListings} listing${A.mdListings===1?'':'s'} priced below what they cost him`, 'lands when they sell'):'nothing in stock is priced below what it cost him', A.mdLoss<0?'loss':''],
     [`Est. storage cost / month <i class="info" data-tip="Rough Amazon FBA storage cost: units on hand × each listing's size in cubic feet × Amazon's published monthly rate (standard-size $0.78/cu ft Jan–Sep, $2.40 Oct–Dec). Cubic feet come from the listings' stated package dimensions — the K-cup box, 12 oz and 5 lb bags measured, the 24-pack and 7 oz estimated. Base rate only: the utilization and aged-inventory surcharges are extra, so treat it as a floor. It is a monthly figure for the stock on hand right now — it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(storeCost), storeTabs+j('Amazon FBA', `${fmtU(A.onHandCuft)} cu ft × $${storeRate.toFixed(2)}/cu ft`)],
-    ['Listings in stock', String(A.inStock), j(`of ${A.inStock+A.oos+A.unknown}`, `${A.oos} out of stock`, A.unknown?`${A.unknown} never read`:'')],
   ];
-  const note=`<div class="kpis-note"><b>Units leaving, their value and the profit</b> all rest on stock that left a few at a time, which could be sales, disposals or stock moved elsewhere. The count can't tell which, so none of them is a sales figure. The profit treats every unit as sold and is a ceiling.</div>`;
+  const note=`<div class="kpis-note"><b>Units leaving, their value and the profit</b> all rest on stock that left a few at a time, which could be sales, disposals or stock moved elsewhere. The count can't tell which, so none of them is a sales figure. The profit is our estimate, before tax, from published Amazon fees and an assumed supplier price; it treats every unit as sold and leaves out his running costs.</div>`;
   const head=(t,sub)=>`<div class="kpis-head">${t}<span>${sub}</span></div>`;
   const periodHead=head('Over the period', nd?`${fmtD(A.days[0])} – ${fmtDY(A.days[nd-1])}`:'');
   const nowHead=head('Right now', 'stock on hand at the latest reading · not changed by the period');
@@ -919,6 +1074,7 @@ function renderTable(c,A){
     <td>${r.delta==null?'—':(r.delta>0?'+':'')+fmtU(r.delta)}</td>
     <td>${fmtU(r.sold)}</td><td>${r.bulk?fmtU(r.bulk):'—'}</td><td>${r.rest?fmtU(r.rest):'—'}</td>
     <td>${spark(r.series)}</td></tr>`).join(''):`<tr><td colspan="${cols.length}" class="empty" style="text-align:center">No listings match.</td></tr>`;
+  foldCount('prodPanel', `${A.rows.length} listings`);
   document.getElementById('tfoot').textContent=`${rows.length} of ${A.rows.length} listings. Storage / mo is a rough monthly Amazon FBA storage cost for that listing's units in stock now (${state.store==='peak'?'Oct–Dec':'Jan–Sep'} rate), the per-listing share of the storage figure up top. Sold, Left in one go and Added are units over the period. Left in one go is a sudden fall in one item (40 or more units and at least half the listing, a smaller step far above the listing's usual rate that it went straight back to, or a listing emptied in one go at full price) that did not come back within four weeks — possibly a bulk order, possibly stock moved elsewhere. Change is stock now against the first reading in the period. "?" means no usable reading yet.`;
 }
 
@@ -928,7 +1084,7 @@ function renderDetail(c,A){
   const s=r.s, days=A.days, cap=capOf(s);
   el.hidden=false;
   el.innerHTML=`<div class="detail-head"><div><div class="panel-title">${esc(s.name)}${s.variant?' · '+esc(s.variant):''}</div>
-      <div class="detail-stats">${esc(s.family)}${s.size?' · '+esc(s.size):''} · usual price <b>${fmtP(s.price)}</b> · period: left <b>${fmtU(r.sold)}</b>${r.bulk&&!state.bulk?`, left in one go <b>${fmtU(r.bulk)}</b>`:''}, added <b>${fmtU(r.rest)}</b> · value leaving <b>${fmtM(r.gross)}</b>, profit ${netLabel()} <b>${fmtM(netOf(r.gross,r.full))}</b> · <a href="${esc(s.url)}" target="_blank" rel="noopener">listing ↗</a></div></div>
+      <div class="detail-stats">${esc(s.family)}${s.size?' · '+esc(s.size):''} · usual price <b>${fmtP(s.price)}</b> · period: left <b>${fmtU(r.sold)}</b>${r.bulk&&!state.bulk?`, left in one go <b>${fmtU(r.bulk)}</b>`:''}, added <b>${fmtU(r.rest)}</b> · value leaving <b>${fmtM(r.gross)}</b>, estimated profit <b>${fmtS(r.net)}</b> · <a href="${esc(s.url)}" target="_blank" rel="noopener">listing ↗</a></div></div>
       <button type="button" class="detail-close" id="detailClose">Close</button></div>
     <div class="two"><div><div class="panel-sub">Stock on hand</div>${lineChart(days,s.stock.slice(A.i0,A.i1+1),{color:'var(--brand)',label:'Stock',cap})}</div>
       <div><div class="panel-sub">Price as read</div>${lineChart(days,s.prices.slice(A.i0,A.i1+1),{color:'var(--accent-2)',label:'Price',money:true})}</div></div>`;
@@ -970,6 +1126,7 @@ function renderPriceLog(c){
   const groups=[...gm.values()].sort((a,b)=>b.d.localeCompare(a.d)||b.items.length-a.items.length||b.from-a.from);
   const SHOW=24, NAMES=6;
   const el=document.getElementById('pricelog');
+  foldCount('plPanel', `${groups.length} repricings`);
   document.getElementById('plSub').textContent = out.length ? `Prices that held for at least three in-stock readings, newest first. Listings repriced together share a row: ${out.length} changes in ${groups.length} repricings.` : 'No sustained price changes recorded yet.';
   let lastD=null;
   el.innerHTML=groups.map((g,gi)=>{
@@ -1008,7 +1165,6 @@ function renderSale(c){
     return {s,name:s.name,fam:s.family,size:s.size,usual,now,pct,st:lastKnown(s.stock)};
   });
   const onSale=rows.filter(r=>r.pct>=1).sort((a,b)=>b.pct-a.pct||a.name.localeCompare(b.name));
-  const rest=rows.filter(r=>r.pct<1).sort((a,b)=>a.name.localeCompare(b.name));
   // Share of in-stock inventory VOLUME on discounted listings. Weighted by units, not
   // listings: the discounted lines tend to be the high-stock ones, so this sits well
   // above the simple count of listings on sale.
@@ -1033,7 +1189,7 @@ function renderSale(c){
     ? `Across ${onSale.length} of ${rows.length} listings.`
     : '';
   document.getElementById('saleSub').textContent=onSale.length
-    ? `Each listing's current price against its usual (most common in-stock) price, with units in stock — biggest discount first. Listings at their usual price follow.`
+    ? `Each listing's current price against its usual (most common in-stock) price, with units in stock — biggest discount first.`
     : `Nothing is below its usual price right now (of ${rows.length} listings).`;
   const row=r=>`<div class="sale-row" role="button" tabindex="0" data-id="${esc(r.s.channel+'|'+r.s.id)}">
     <div class="sale-name"><span class="fam" style="background:${famColor(r.fam)}"></span>${esc(r.name)}<small>${esc(r.fam)}${r.size?' · '+esc(r.size):''}</small></div>
@@ -1041,9 +1197,7 @@ function renderSale(c){
     <div class="sale-info">${r.pct>=1?`<s>${fmtP(r.usual)}</s>`:''}<b>${fmtP(r.now)}</b>${r.pct>=1?`<span class="pill">−${Math.round(r.pct)}%</span>`:'<span class="flat">usual</span>'}</div>
   </div>`;
   const el=document.getElementById('saleList');
-  el.innerHTML=(onSale.map(row).join('')
-    +(rest.length?`<div class="sale-divider">At usual price · ${rest.length}</div>`+rest.map(row).join(''):''))
-    || '<div class="empty">No listings.</div>';
+  el.innerHTML=onSale.map(row).join('') || '<div class="empty">No listings.</div>';
 }
 
 function render(){
@@ -1053,10 +1207,10 @@ function render(){
   renderKpis(c,A,P);
   document.getElementById('movSub').textContent=periodLabel(A,S)+'. Both lanes share one scale, so a taller bar always means more units. Top: units leaving a few at a time, mostly sales. Bottom: stock added (grey, mostly deliveries but also customer returns) and any large sudden drops (amber) — amounts big enough that they might be bulk orders or stock being moved rather than ordinary sales. Amber shading across the top lane marks sale windows: a fifth or more of the stock discounted by a quarter or more.'+(A.retU?` ${fmtU(A.retU)} units that left and came back within four weeks are left out of both.`:'');
   document.getElementById('movChart').innerHTML=movementsChart(S);
-  document.getElementById('revSub').textContent=`Units leaving × the price on the listing when each one left. The solid part is the profit ${netLabel()}${state.mode==='bag'&&state.bag===1?' — the figure he says he makes — ':' '}if every unit leaving was a sale${state.mode==='bag'?', counting nothing on units that left at half price or less':''}${state.bulk?'; big sudden drops are counted as leaving':''}${S.weekly?' · by week':''}.`;
-  document.getElementById('revNetLeg').textContent='Profit '+netLabel();
+  document.getElementById('revSub').textContent="Units leaving × the price on the listing when each one left. The solid green part is the estimated profit after Amazon's fees and the likely cost of the coffee, if every unit leaving was sold. Red below the line is a day the discounting lost money.";
   document.getElementById('revChart').innerHTML=revenueChart(S);
   renderDayView(c,A,S);
+  renderUnit(c);
   renderTop(c,A);
   renderSale(c);
   document.getElementById('ohSub').textContent='What each listing reports as available, added up by type. The legend shows the latest day.';
@@ -1068,24 +1222,39 @@ function render(){
 
 // ---- wiring --------------------------------------------------------------------
 function press(sel, attr, val){ document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed', x.dataset[attr]===val)); }
-function select(id){ state.sel=state.sel===id?null:id; render(); if(state.sel) document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+function select(id){ state.sel=state.sel===id?null:id; if(state.sel) openFor(document.getElementById('prodPanel'), true); render(); if(state.sel) document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+// collapsible panels: .panel.fold > .panel-head (hit area, holds the .panel-toggle pill) + .panel-body (inert while closed)
+function setOpen(panel, open, instant){ if(!panel||panel.classList.contains('open')===open) return;
+  if(instant){ panel.classList.add('instant'); requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.remove('instant'))); }
+  panel.classList.toggle('open', open);
+  const b=panel.querySelector('.panel-toggle'); if(b) b.setAttribute('aria-expanded', String(open));
+  const body=panel.querySelector('.panel-body'); if(body){ if(open) body.removeAttribute('inert'); else body.setAttribute('inert',''); } }
+function openFor(el, instant){ const p=el&&el.closest&&el.closest('.panel.fold'); if(p) setOpen(p, true, instant); }
+function foldCount(id, text){ const c=document.querySelector('#'+id+' .panel-toggle .cnt'); if(c) c.textContent=text?' '+text:''; }
 function wire(){
+  document.querySelectorAll('.panel.fold>.panel-head').forEach(h=>h.addEventListener('click',e=>{ if(e.target.closest('a')) return; const p=h.parentElement; setOpen(p, !p.classList.contains('open')); }));
+  // a link to a folded section opens it before the browser jumps there
+  document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; const t=document.getElementById(a.getAttribute('href').slice(1)); if(t) openFor(t, true); });
+  const byHash=()=>{ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); if(t) openFor(t, true); }; byHash(); window.addEventListener('hashchange', byHash);
+  foldCount('assume', document.querySelectorAll('#assume tbody tr').length+' assumptions');
+  foldCount('notesPanel', document.querySelectorAll('#notesPanel li').length+' notes');
+  { const hs=[...document.querySelectorAll('#assume thead th')].map(h=>h.textContent.trim());
+    document.querySelectorAll('#assume tbody tr').forEach(tr=>[...tr.children].forEach((td,k)=>{ if(hs[k]) td.dataset.l=hs[k]; })); }
   document.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{ state.period=+b.dataset.per; state.day=null; press('[data-per]','per',b.dataset.per); render(); });
   document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{ state.group=b.dataset.group; state.day=null; render(); });
   document.querySelectorAll('[data-fam]').forEach(b=>b.onclick=()=>{ state.fam=b.dataset.fam; press('[data-fam]','fam',state.fam); render(); });
   const oosChip=document.getElementById('oosChip'); oosChip.onclick=()=>{ state.oos=!state.oos; oosChip.setAttribute('aria-pressed',state.oos); render(); };
   const q=document.getElementById('q'); let qt=null; q.oninput=()=>{ clearTimeout(qt); qt=setTimeout(()=>{ state.q=q.value.trim(); render(); },120); };
-  // Card controls (price basis, profit basis and amount, storage season, sudden drops) are re-rendered with their cards, so delegate from the grid.
+  // Card controls (price basis, cost of the coffee, storage season, sudden drops) are re-rendered with their cards, so delegate from the grid.
   const kpis=document.getElementById('kpis');
-  kpis.addEventListener('click',e=>{ const b=e.target.closest('button[data-val],button[data-mb],button[data-bag],button[data-store]'); if(!b) return; const d=b.dataset;
+  kpis.addEventListener('click',e=>{ const b=e.target.closest('button[data-val],button[data-cost],button[data-store]'); if(!b) return; const d=b.dataset;
     if(d.val!=null){ if(d.val===state.val) return; state.val=d.val; }
-    else if(d.mb!=null){ if(d.mb===state.mode) return; state.mode=d.mb; }
-    else if(d.bag!=null){ if(+d.bag===state.bag) return; state.bag=+d.bag; }
+    else if(d.cost!=null){ if(d.cost===state.cost) return; state.cost=d.cost; }
     else if(d.store!=null){ if(d.store===state.store) return; state.store=d.store; }
     render(); });
+  document.getElementById('unitTabs').addEventListener('click',e=>{ const b=e.target.closest('button[data-unit]'); if(!b||b.dataset.unit===state.unit) return; state.unit=b.dataset.unit; renderUnit(cur()); });
   kpis.addEventListener('change',e=>{ const t=e.target;
-    if(t.matches('input[data-bulk]')){ state.bulk=t.checked; render(); }
-    else if(t.matches('input[data-margin]')){ state.margin=Math.max(0,Math.min(100,Math.round(+t.value||0))); render(); } });
+    if(t.matches('input[data-bulk]')){ state.bulk=t.checked; render(); } });
   // click a bar: open (or close) the day behind it under that chart
   document.getElementById('pricelog').addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button.more'); if(!b) return; const who=b.closest('.who'); who.querySelector('.short').hidden=true; who.querySelector('.long').hidden=false; });
   document.getElementById('plMore').addEventListener('click',e=>{ if(e.target.tagName!=='BUTTON') return; document.getElementById('pricelog').classList.add('all'); e.target.remove(); });
