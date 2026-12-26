@@ -79,7 +79,7 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .intro{font-size:0.9rem;color:var(--text-muted);margin:0 0 1rem;max-width:62ch;line-height:1.5}
 
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:0.8rem;margin-bottom:1.2rem}
-@media (min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(12,1fr)}.kpi{grid-column:span 3}.kpi.per,.kpi.per.wide{grid-column:span 4}}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.95rem 1.1rem}
 .kpi.wide{grid-column:span 2}
 .kpi-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--label);margin-bottom:0.35rem}
@@ -953,7 +953,7 @@ function renderKpis(c,A,P){
   const periodHead=head('Over the period', nd?`${fmtD(A.days[0])} – ${fmtDY(A.days[nd-1])}`:'');
   const nowHead=head('Right now', 'stock on hand at the latest reading · not changed by the period');
   const glue=h=>h.replace(/(\S+) (<i class="info"[^>]*>i<\/i>)$/, '<span class="nw">$1 $2</span>');   // last word + info dot stay together
-  document.getElementById('kpis').innerHTML=periodHead+tiles.map((t,i)=>`<div class="kpi${t[4]?' '+t[4]:''}"><div class="kpi-label">${glue(t[0])}</div><div class="kpi-num ${t[3]||''}">${t[1]}</div><div class="kpi-sub">${t[2]}</div></div>`+(i===2?note+nowHead:'')).join('');
+  document.getElementById('kpis').innerHTML=periodHead+tiles.map((t,i)=>`<div class="kpi${i<3?' per':''}${t[4]?' '+t[4]:''}"><div class="kpi-label">${glue(t[0])}</div><div class="kpi-num ${t[3]||''}">${t[1]}</div><div class="kpi-sub">${t[2]}</div></div>`+(i===2?note+nowHead:'')).join('');
 }
 
 // The channel day indexes behind one bar (one day, or every day in the week).
