@@ -115,6 +115,23 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:0.6rem}
 .panel-title{font-size:1.05rem;font-weight:800;letter-spacing:-0.01em;line-height:1.2}
 .panel-sub{font-size:0.82rem;color:var(--subtext);margin-top:0.2rem;line-height:1.35}
+/* collapsible panels: the whole header is the hit area, the pill is the control */
+.panel.fold>.panel-head{cursor:pointer;flex-wrap:nowrap;align-items:flex-start;margin-bottom:0;user-select:none;transition:margin-bottom .24s ease}
+.panel.fold.open>.panel-head{margin-bottom:0.6rem}
+.panel.fold>.panel-head>div:first-child{min-width:0}
+.panel.fold>.panel-head:hover .panel-title{color:var(--accent)}
+.panel.fold>.panel-head:hover .panel-toggle{border-color:var(--accent);color:var(--accent)}
+.panel-toggle{appearance:none;flex:none;display:inline-flex;align-items:center;gap:0.4rem;margin-top:-0.2rem;background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:0.8rem;font-weight:700;line-height:1;padding:0.42rem 0.8rem 0.42rem 0.9rem;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .14s,color .14s}
+.panel-toggle:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(106,163,255,0.28)}
+.panel-toggle .chev{width:14px;height:14px;flex:none;transition:transform .2s ease}
+.panel-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.panel-toggle[aria-expanded="true"] .t-show,.panel-toggle[aria-expanded="false"] .t-hide{display:none}
+.panel-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.panel-body>.panel-inner{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .24s;margin:0 -3px;padding:0 3px}
+.panel.open>.panel-body{grid-template-rows:1fr;padding-bottom:3px}
+.panel.open>.panel-body>.panel-inner{visibility:visible;transition:visibility 0s}
+.panel.instant>.panel-body,.panel.instant>.panel-head,.panel.instant .chev{transition:none}
+@media (prefers-reduced-motion:reduce){.panel-body,.panel-toggle .chev,.panel.fold>.panel-head{transition:none}}
 .legend{display:flex;flex-wrap:wrap;gap:0.3rem 1rem;font-size:0.76rem;color:var(--text-muted);align-items:center}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:0.35rem;vertical-align:-2px}
 .legend b{color:var(--text);font-weight:700}
@@ -362,10 +379,12 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
     <div id="ohChart"></div>
   </div>
 
-  <div class="panel">
+  <div class="panel fold" id="prodPanel">
     <div class="panel-head">
-      <div><div class="panel-title">Products</div><div class="panel-sub">Click a row for its stock and price history.</div></div>
+      <div><div class="panel-title">Products</div><div class="panel-sub">Every listing we track, with its current stock and price. Click a row for its history.</div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="prodBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <div class="panel-body" id="prodBody" inert><div class="panel-inner">
     <div class="filters">
       <div class="chips" id="famChips">
         <button type="button" data-fam="all" aria-pressed="true">All</button>
@@ -380,19 +399,25 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
     <div class="tbl-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
     <div class="tfoot" id="tfoot"></div>
     <div class="detail" id="detail" hidden></div>
+    </div></div>
   </div>
 
-  <div class="panel">
+  <div class="panel fold" id="plPanel">
     <div class="panel-head">
       <div><div class="panel-title">Price changes</div><div class="panel-sub" id="plSub"></div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="plBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <div class="panel-body" id="plBody" inert><div class="panel-inner">
     <div class="pricelog" id="pricelog"></div><div class="pl-more" id="plMore"></div>
+    </div></div>
   </div>
 
-  <div class="panel" id="assume">
+  <div class="panel fold" id="assume">
     <div class="panel-head">
       <div><div class="panel-title">Assumptions and sources behind the profit estimate</div><div class="panel-sub">Every number the Estimated pre-tax profit card and the unit table rely on, where it comes from, and how sure we are. "Sure" is a published rate; "estimate" is a reasoned guess with a range.</div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="assumeBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <div class="panel-body" id="assumeBody" inert><div class="panel-inner">
     <div class="tbl-wrap"><table class="assume-tbl"><thead><tr><th>Assumption</th><th>Value used</th><th>Basis and source</th><th>How sure</th></tr></thead><tbody>
       <tr><td>Amazon's selling commission on grocery</td><td>15% of the price; 8% when the price is $15 or less; $0.30 minimum</td><td>Amazon's referral fee schedule for Grocery &amp; Gourmet, as summarised by <a href="https://ecomcalctools.com/blog/fees-amazon/amazon-grocery-gourmet-fees/" target="_blank" rel="noopener">EcomCalcTools</a></td><td>Sure</td></tr>
       <tr><td>Amazon pick, pack and delivery fee, price $10 to $50</td><td>12 oz bag $4.76 · K-Cup box $4.35 · 5 lb bag $8.00 · 24-pack $4.76 · 7 oz $4.09, all including the 3.5% surcharge</td><td>2026 US FBA rate card by size tier (<a href="https://www.goatconsulting.com/amazon-fulfillment/amazon-fba-fee-changes-for-2026" target="_blank" rel="noopener">Goat Consulting</a>); the 3.5% fuel and logistics surcharge from 17 April 2026 (<a href="https://www.supplychaindive.com/news/amazon-fba-mcf-buy-with-prime-2026-fulfillment-increase/803113/" target="_blank" rel="noopener">Supply Chain Dive</a>)</td><td>Sure</td></tr>
@@ -410,10 +435,15 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
       <tr><td>What counts as a sale</td><td>Every unit that left a listing's stock a few at a time; units that left in one go are set aside unless the box on the Units leaving card is ticked</td><td>See 'How to read this' below</td><td>Method</td></tr>
     </tbody></table></div>
     <div class="tfoot">What the estimate leaves out: his running costs (advertising, software, design, accountancy), income tax, his own time, coupons and Subscribe &amp; Save discounts we cannot see, and interest on the money tied up in stock. It treats every unit leaving as a sale, which the cards say out loud. Sales tax is collected and paid by Amazon, not by him. None of these are figures from the business.</div>
+    </div></div>
   </div>
 
-  <div class="panel notes">
-    <div class="panel-title" style="color:var(--text)">How to read this</div>
+  <div class="panel notes fold" id="notesPanel">
+    <div class="panel-head">
+      <div><div class="panel-title" style="color:var(--text)">How to read this</div><div class="panel-sub">What each count and estimate means, and what it leaves out.</div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="notesBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="panel-body" id="notesBody" inert><div class="panel-inner">
     <ul>
       <li><b>Stock</b> is how many units a listing has available, recorded every few days.</li>
       <li><b>Units leaving</b> is stock going down a few units at a time between two readings. Most of it is probably sales, but not every fall is a sale: units disposed of, sent back to the seller or moved to another warehouse a few at a time look the same in the count, so they are included too. When 40 or more units — and at least half of a listing — vanish in a single day, that is too big and sudden to read as everyday sales: it may be a single bulk order, or it may be stock moved elsewhere, and the count can't tell which. A smaller step is treated the same way when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers keeps the faster rate going, so those stay in. A listing emptied in one go at full price, down to its last few units, is judged on the same test from five units up — whole 5 lb listings vanishing in a day, several on the same day, is the pattern — while one emptied at a discount is a clearance and stays in. We show the drops we set aside separately in amber as <b>left in one go</b>, and keep them out of sales unless you tick the box.</li>
@@ -425,6 +455,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
       <li>Bars appear only on days with a reading, and a fall since the previous reading is booked on the day the next reading landed. Daily rates are spread over calendar days, not readings. Weekly bars group days by the week starting Monday.</li>
       <li>Amazon lists each coffee once per size with the same name. Size is inferred from the usual price (5 lb bags around $85). Amazon often shows a different size's price while the default size is out of stock, so the <b>price log</b> only reports a change once the new price has held for three consecutive in-stock readings.</li>
     </ul>
+    </div></div>
   </div>
 </div>
 <div id="tip" role="tooltip"></div>
@@ -1015,6 +1046,7 @@ function renderTable(c,A){
     <td>${r.delta==null?'—':(r.delta>0?'+':'')+fmtU(r.delta)}</td>
     <td>${fmtU(r.sold)}</td><td>${r.bulk?fmtU(r.bulk):'—'}</td><td>${r.rest?fmtU(r.rest):'—'}</td>
     <td>${spark(r.series)}</td></tr>`).join(''):`<tr><td colspan="${cols.length}" class="empty" style="text-align:center">No listings match.</td></tr>`;
+  foldCount('prodPanel', `${A.rows.length} listings`);
   document.getElementById('tfoot').textContent=`${rows.length} of ${A.rows.length} listings. Storage / mo is a rough monthly Amazon FBA storage cost for that listing's units in stock now (${state.store==='peak'?'Oct–Dec':'Jan–Sep'} rate), the per-listing share of the storage figure up top. Sold, Left in one go and Added are units over the period. Left in one go is a sudden fall in one item (40 or more units and at least half the listing, a smaller step far above the listing's usual rate that it went straight back to, or a listing emptied in one go at full price) that did not come back within four weeks — possibly a bulk order, possibly stock moved elsewhere. Change is stock now against the first reading in the period. "?" means no usable reading yet.`;
 }
 
@@ -1066,6 +1098,7 @@ function renderPriceLog(c){
   const groups=[...gm.values()].sort((a,b)=>b.d.localeCompare(a.d)||b.items.length-a.items.length||b.from-a.from);
   const SHOW=24, NAMES=6;
   const el=document.getElementById('pricelog');
+  foldCount('plPanel', `${groups.length} repricings`);
   document.getElementById('plSub').textContent = out.length ? `Prices that held for at least three in-stock readings, newest first. Listings repriced together share a row: ${out.length} changes in ${groups.length} repricings.` : 'No sustained price changes recorded yet.';
   let lastD=null;
   el.innerHTML=groups.map((g,gi)=>{
@@ -1164,8 +1197,22 @@ function render(){
 
 // ---- wiring --------------------------------------------------------------------
 function press(sel, attr, val){ document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed', x.dataset[attr]===val)); }
-function select(id){ state.sel=state.sel===id?null:id; render(); if(state.sel) document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+function select(id){ state.sel=state.sel===id?null:id; if(state.sel) openFor(document.getElementById('prodPanel'), true); render(); if(state.sel) document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+// collapsible panels: .panel.fold > .panel-head (hit area, holds the .panel-toggle pill) + .panel-body (inert while closed)
+function setOpen(panel, open, instant){ if(!panel||panel.classList.contains('open')===open) return;
+  if(instant){ panel.classList.add('instant'); requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.remove('instant'))); }
+  panel.classList.toggle('open', open);
+  const b=panel.querySelector('.panel-toggle'); if(b) b.setAttribute('aria-expanded', String(open));
+  const body=panel.querySelector('.panel-body'); if(body){ if(open) body.removeAttribute('inert'); else body.setAttribute('inert',''); } }
+function openFor(el, instant){ const p=el&&el.closest&&el.closest('.panel.fold'); if(p) setOpen(p, true, instant); }
+function foldCount(id, text){ const c=document.querySelector('#'+id+' .panel-toggle .cnt'); if(c) c.textContent=text?' '+text:''; }
 function wire(){
+  document.querySelectorAll('.panel.fold>.panel-head').forEach(h=>h.addEventListener('click',e=>{ if(e.target.closest('a')) return; const p=h.parentElement; setOpen(p, !p.classList.contains('open')); }));
+  // a link to a folded section opens it before the browser jumps there
+  document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; const t=document.getElementById(a.getAttribute('href').slice(1)); if(t) openFor(t, true); });
+  const byHash=()=>{ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); if(t) openFor(t, true); }; byHash(); window.addEventListener('hashchange', byHash);
+  foldCount('assume', document.querySelectorAll('#assume tbody tr').length+' assumptions');
+  foldCount('notesPanel', document.querySelectorAll('#notesPanel li').length+' notes');
   document.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{ state.period=+b.dataset.per; state.day=null; press('[data-per]','per',b.dataset.per); render(); });
   document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{ state.group=b.dataset.group; state.day=null; render(); });
   document.querySelectorAll('[data-fam]').forEach(b=>b.onclick=()=>{ state.fam=b.dataset.fam; press('[data-fam]','fam',state.fam); render(); });
