@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-27
+# Topic candidates — 2026-12-28
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,13 +6,13 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 9 recent videos, 158 baseline videos
+Pool: 9 recent videos, 153 baseline videos
 
 ### Cluster 1: `against`
 
 - **Recent saturation:** 5/9 videos (**56%**)
-- **Baseline saturation:** 10/158 videos (6%)
-- **Spike ratio:** 8.4x
+- **Baseline saturation:** 10/153 videos (7%)
+- **Spike ratio:** 8.1x
 - **Related terms:** `against`, `state`
 - **Sample recent videos:**
   - 2026-12-23 — _SHE'S GETTING WHAT SHE DESERVES!_  
