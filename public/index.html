@@ -2775,6 +2775,172 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
 .wordcloud-toggle-text::before{display:none!important}
 .wordcloud-panel{border-left-color:var(--ac)!important}
 </style>
+<style>
+/* Dashboard layout. Keep the report controls and their existing event handlers. */
+body{font-variant-numeric:tabular-nums}
+#stickyHead{padding-top:12px;margin-bottom:22px}
+#stickyHead .util-bar{display:flex;flex-flow:row nowrap;align-items:center;gap:12px;margin-bottom:14px}
+#stickyHead .util-brand{flex:1;display:flex;align-items:center;min-width:0}
+#stickyHead .brand-logo{width:42px;height:42px}
+#stickyHead .util-brand-name{font-size:1.35rem;letter-spacing:-.05em}
+#stickyHead .util-brand-tagline{font-size:.82rem}
+#stickyHead .util-updated{font-size:.82rem;color:var(--label);white-space:nowrap}
+.jd-menu{position:relative}
+.jd-menu summary,.jd-tools,.jd-link,.jd-share{font:inherit;font-size:.86rem;font-weight:700;color:var(--accent);padding:10px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);cursor:pointer;list-style:none}
+.jd-menu summary::-webkit-details-marker{display:none}
+.jd-menu summary:after,.jd-tools:after{content:' ▾'}
+.jd-menu[open] summary:after,.jd-tools[aria-expanded=true]:after{content:' ▴'}
+.jd-popup{position:absolute;right:0;top:calc(100% + 8px);width:min(335px,90vw);background:var(--surface);border:1px solid var(--border);box-shadow:0 16px 42px #0004;z-index:99;padding:16px;border-radius:14px;display:grid;gap:14px}
+.jd-popup .sister,.jd-popup .util-cluster{display:flex!important;margin:0;width:100%;justify-content:space-evenly;flex-wrap:wrap;gap:8px}
+.jd-popup .sister-label{display:none}
+.jd-popup .sister-link{font-size:.88rem}
+.jd-popup .util-stack{display:grid;gap:8px}
+.jd-popup .util-social.kofi{width:36px;padding:0}
+.jd-popup .kofi-label{display:none}
+.jd-popup a.jd-link{text-align:center;text-decoration:none}
+#dsTabs{gap:2px}
+#dsTabs .ds-tab{background:transparent;border-radius:0;font-size:.94rem;font-weight:650;min-height:42px;padding:10px 13px}
+#dsTabs .ds-tab:is(:hover,[aria-selected=true]){color:var(--accent);background:var(--surface)}
+#stickyHead .mq-btn{padding:6px 10px}
+#stickyHead .mq-main{font-size:.7rem}
+#stickyHead .mq-sub{display:none}
+#stickyHead .bar-sel{border:1px solid var(--border);background-color:var(--surface);color:var(--text);min-height:36px}
+#stickyHead .tabbar-row{align-items:center;flex-wrap:wrap;gap:8px}
+#report .report-head{border:0;align-items:center;margin-bottom:14px;padding:0}
+#report .report-head h2{letter-spacing:-.045em;font-size:clamp(1.45rem,3vw,2.15rem)}
+#report .report-head-sub-inline{display:none}
+#report .hero-card{padding:17px;min-width:0;border-radius:12px}
+#report .hero-num{font-size:clamp(1.75rem,3vw,2.35rem)}
+#report .hero-num.rev{font-size:clamp(1.05rem,1.65vw,1.36rem)}
+#report .hero-label{font-size:.77rem;font-weight:700}
+#report .hero-sub,#report .peak-sub{color:var(--label)}
+#report .hero.cols4{gap:12px}
+#report .jd-primary{border:1px solid var(--border);border-radius:16px;background:var(--surface);overflow:hidden;margin-bottom:22px}
+#report .jd-primary .hero{margin:0;gap:0}
+#report .jd-primary .hero-card{border:none;border-radius:0;background:transparent;padding:18px;border-right:1px solid var(--border)}
+#report .jd-primary .hero-card:last-child{border:none}
+#report .jd-primary .hero-card:first-child .hero-num{color:var(--accent)}
+#report .jd-primary .hero-num:not(.rev){font-size:clamp(2rem,3.3vw,2.9rem)}
+.jd-chart{border-top:1px solid var(--border);padding:18px 22px 12px}
+.jd-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.jd-title strong{font-size:1rem;letter-spacing:-.02em}
+.jd-chart p,.jd-caption{font-size:.84rem;color:var(--label);margin:6px 0;line-height:1.5}
+.jd-link{background:none;padding:5px;border:none;text-decoration:underline;text-underline-offset:4px}
+.jd-chart svg{display:block;width:100%;height:182px;overflow:visible}
+.jd-months{display:grid;grid-template-columns:repeat(12,1fr);text-align:center;font-size:.78rem;color:var(--label)}
+.jd-point:focus,.jd-point:hover{stroke:var(--text);outline:none}
+.jd-point{cursor:pointer}
+.jd-records{padding:0 18px 14px}
+.jd-records h3,.jd-heading{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--label);margin:14px 0}
+#report .peak-headline{border-top:1px solid var(--border);margin:0;padding:12px 0 0}
+#report .peak-label{font-size:.77rem}
+#report .peak-num{font-size:1.45rem}
+.jd-spark{width:100%;height:30px;margin-top:10px}
+.jd-tools{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center}
+#panelVideos #vtabs[hidden]{display:none}
+.jd-invest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.jd-invest button{display:grid;gap:8px;text-align:left;font:inherit;background:var(--surface);border-radius:14px;border:1px solid var(--border);color:var(--text);padding:22px;cursor:pointer}
+.jd-invest button:hover,.jd-tools:hover,.jd-menu summary:hover,.jd-share:hover{border-color:var(--accent)}
+.jd-invest strong{font-size:1.17rem}
+.jd-invest small{color:var(--accent);font-weight:750;letter-spacing:.08em}
+.jd-invest span{font-size:.94rem;color:var(--label);line-height:1.5}
+#anMetricToggle{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#anMetricToggle::before{display:none}
+#panelAnalysis .an-chart-controls #anMetricToggle{width:100%;max-width:none;flex:1}
+#report .jd-primary .hero-label [data-goto-videos]{font-size:.75rem}
+#report .hero-sub .nowrap{white-space:normal}
+#panelOverview #report .ov-dv-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#panelOverview .ov-dv-row .ov-dailyviews-card{min-width:0}
+#report .hero-sub{overflow-wrap:anywhere}
+@media(max-width:370px){
+ #report .jd-primary .hero-card,#report .hero-card{padding:9px}
+ #report .hero-card .avg-toggle button{padding-inline:4px;font-size:.63rem}
+ #panelOverview .ov-dv-row .ov-dailyviews-card{padding:10px}
+ #panelOverview .ov-dv-row .dailyviews-body{overflow-x:auto;max-width:100%}
+ #report .hl-labelrow{flex-wrap:wrap}
+ #stickyHead .month-quick .mq-main{font-size:.64rem}
+ #report .jd-point:last-child span{right:0}
+ #report .hero-rowlabel .basis-row{flex-wrap:wrap}
+}
+#report .hero-card .mini{white-space:normal;flex-wrap:wrap;row-gap:2px}
+#report .hero-card .ml{color:var(--label)}
+#report .hero-card .mv{white-space:nowrap}
+#report .hero-card .deltas{min-width:0;row-gap:6px}
+#report .hero-card .hero-label{flex-wrap:wrap}
+.jd-invest{margin-top:18px}
+.jd-caption{margin-top:0}
+#anChartTitle{scroll-margin-top:185px}
+#panelVideos #jdTools{gap:8px}
+#panelVideos .jd-dismiss{padding:8px 12px;border:1px solid var(--border);border-radius:8px;color:var(--label);background:var(--surface);cursor:pointer}
+#panelVideos .jd-toolstrip{display:flex;gap:6px}
+@media(min-width:1001px) and (max-width:1200px){
+ #dsTabs .ds-tab{font-size:.86rem;padding-inline:8px}
+ #dsTabs .tab-x{display:none}
+ #stickyHead .mq-btn{padding-inline:6px}
+}
+.jd-group{display:flex;flex-direction:column;gap:5px}
+.jd-group b{font-size:.74rem;text-transform:uppercase;color:var(--label);letter-spacing:.08em;margin-bottom:4px}
+.jd-group .an-metric-btn{flex:0 0 auto;text-align:left;font-size:.85rem;padding:8px 10px}
+.jd-group .an-metric-btn.active{background:var(--accent);color:var(--bg)}
+@media(min-width:761px){#anMetricToggle{display:grid}#panelAnalysis .an-metric-select-wrap{display:none}}
+@media(max-width:1000px){#stickyHead .tabbar-row{flex-direction:column;align-items:stretch}#stickyControls .bar-controls:not([hidden]){width:100%}}
+@media(max-width:760px){
+ body{padding:0 14px calc(80px + env(safe-area-inset-bottom))}
+ #stickyHead{position:relative;padding:14px 0 0;margin-bottom:14px;box-shadow:none}
+ #stickyHead .util-brand-name{font-size:1.08rem}
+ #stickyHead .brand-logo{width:34px;height:34px}
+ #stickyHead .util-brand-tagline{font-size:.73rem}
+ #stickyHead .util-updated{font-size:.71rem;margin:2px 0 0}
+ #stickyHead .util-brand-text{display:block}
+ #stickyHead .tabbar-row{border:0}
+ #stickyHead .sticky-controls{width:100%;padding:0}
+ #stickyHead .bar-controls:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #stickyHead .bar-sel{width:100%;min-width:0;max-width:none;font-size:.83rem}
+ #stickyHead .month-quick{display:grid;grid-template-columns:1fr 1fr;grid-column:1/-1;gap:6px}
+ #stickyHead .mq-btn{width:100%;padding:5px;min-height:31px}
+ #dsTabs{position:fixed;inset:auto 0 0;z-index:80;background:var(--bg);padding:4px 3px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--border);display:flex;flex-flow:row nowrap;justify-content:space-around;box-shadow:0 -5px 20px #0001}
+ #dsTabs .tab-x,#dsTabs #associatesTab{display:none}
+ #dsTabs .ds-tab{font-size:clamp(.67rem,3.1vw,.85rem);padding:7px 2px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+ #dsTabs svg{width:19px;height:19px}
+ #report .report-head{gap:6px}
+ #report .dying-ticker{display:flex;gap:5px;align-items:center;flex-wrap:wrap;text-align:left;margin:0}
+ #report .dying-ticker-lead,#report .dying-ticker-excuse{font-size:.78rem}
+ #report .dying-ticker-new{display:none}
+ #report .hero.cols4{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #report .jd-primary .hero.cols4{gap:0}
+ #report .jd-primary .hero-card,#report .hero-card{padding:12px}
+ #report .jd-primary .hero-card:nth-child(even){border-right:0}
+ #report .jd-primary .hero-card:nth-child(n+3){border-top:1px solid var(--border)}
+ #report .jd-primary .hero-num:not(.rev),#report .hero-num{font-size:1.75rem}
+ #report .hero-num.rev{font-size:1rem}
+ #report .hero-label{font-size:.68rem;flex-wrap:wrap}
+ #report .hero-sub{font-size:.75rem}
+ .jd-spark{display:none}
+ #report .hero-card .mini{font-size:.72rem}
+ #report .hero-card .hero-chart-link{margin-left:0}
+ #report .hero-rowlabel{flex-wrap:wrap}
+ #report .jd-primary .hero-num.rev{overflow-wrap:anywhere}
+ #report .dying-ticker{justify-content:flex-start;width:100%}
+ .jd-chart{padding:14px}
+ .jd-chart svg{height:130px}
+ .jd-months{font-size:.68rem}
+ .jd-months span:nth-child(even):not(:last-child){visibility:hidden}
+ .jd-invest{grid-template-columns:1fr}
+ #anMetricToggle{display:none}
+ #panelAnalysis .an-metric-select-wrap{display:flex}
+}
+@media(min-width:761px){#dsTabs svg{display:none}}
+@media(prefers-reduced-motion:no-preference){.jd-primary{animation:jd-entry .22s ease-out}@keyframes jd-entry{from{opacity:.6;transform:translateY(3px)}}}
+.jd-plot{position:relative;margin-top:14px}
+.jd-plot .jd-point{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,5vw,38px);height:36px;display:grid;place-items:center;border:none;background:none;cursor:pointer;padding:0;color:var(--text)}
+.jd-plot .jd-point:after{content:'';height:8px;width:8px;border:2px solid var(--surface);border-radius:50%;background:var(--accent)}
+.jd-point:is(:focus,:hover):after{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 30%,transparent)}
+.jd-point span{position:absolute;bottom:82%;font-weight:800;font-size:.8rem;background:var(--surface)}
+.jd-readout{font-weight:700;padding-top:8px}
+.jd-chart .jd-link{font-size:.8rem}
+@media(max-width:760px){.jd-point span{font-size:.68rem}.jd-point:not(:last-child) span{display:none}}
+
+</style>
 </head>
 <body>
 <!-- Funeral mode rain overlay (CSS-only) -->
@@ -2860,6 +3026,7 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
     <button class="ds-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button class="ds-tab" role="tab" data-tab="analysis" aria-selected="false">Charts<span class="tab-x"> &amp; Analysis</span></button>
     <button class="ds-tab" role="tab" data-tab="videos" aria-selected="false">Videos</button>
+    <button class="ds-tab" role="tab" data-tab="investigations" aria-selected="false">Investigate</button>
     <a class="ds-tab" role="tab" href="/coffee" title="Coffee Brand Coffee: stock, prices and estimated sales on Amazon, tracked daily">Coffee</a>
     <!-- Associates: PREVIEW ONLY. Hidden on jerminaldecline.com so a promote can't
          ship a link to a page that only exists on staging (associates.html is not
@@ -3040,9 +3207,25 @@ a.ds-tab{display:inline-block;text-decoration:none;line-height:normal}
     </div>
   </section>
 
+  <section class="ds-tabpanel" data-panel="investigations" hidden>
+    <h2>Investigations</h2>
+    <p class="jd-caption">Explore the evidence behind the numbers. Open a topic to choose a channel and see the underlying records.</p>
+    <div class="jd-invest">
+      <button data-tool="promos"><small>01 / ADVERTISING</small><strong>Paid promotion →</strong><span>See which videos appeared in ads and when campaigns ran.</span></button>
+      <button data-tool="removed"><small>02 / ARCHIVE</small><strong>The disappearing act →</strong><span>Find uploads that left public view and their last recorded counts.</span></button>
+      <button data-tool="reposts"><small>03 / SHORTS</small><strong>Reposted clips →</strong><span>Compare flagged Shorts with their original sources.</span></button>
+      <button data-goto-benchmark><small>04 / MEASUREMENT</small><strong>The counting change →</strong><span>Explore what happened to reported views on 27 August 2026.</span></button>
+      <button data-tool="topics"><small>05 / COVERAGE</small><strong>Topic obsession →</strong><span>Which subjects keep coming back, and how many views do they get?</span></button>
+      <button data-tool="velocity"><small>06 / MOMENTUM</small><strong>View velocity →</strong><span>Follow changes in views after publication and examine unusual jumps.</span></button>
+    </div>
+  </section>
   <section class="ds-tabpanel dv-host" data-panel="videos" id="panelVideos" hidden>
     <div class="insights" id="vInsights">
-      <div class="vtabs" id="vtabs" role="tablist" aria-label="Video insights">
+      <div class="jd-toolstrip">
+        <button id="jdTools" type="button" class="jd-tools" aria-controls="vtabs" aria-expanded="false">Video analysis tools</button>
+        <button id="jdDismiss" class="jd-dismiss" type="button" hidden>Close</button>
+      </div>
+      <div class="vtabs" hidden id="vtabs" role="tablist" aria-label="Video insights">
         <button type="button" class="vtab" aria-selected="false" aria-controls="vBody" data-t="velocity" role="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>View Velocity <span class="vtab-cnt" data-cnt="velocity" hidden></span></button>
         <button type="button" class="vtab" aria-selected="false" aria-controls="vBody" data-t="topics" role="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Topics</button>
         <button type="button" class="vtab" aria-selected="false" aria-controls="vBody" data-t="tags" role="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0l-7-7A2 2 0 013 12V5a2 2 0 012-2h7a2 2 0 011.4.6l7.2 7.2a2 2 0 010 2.6z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Video tags</button>
@@ -4300,6 +4483,62 @@ window.__setViewBasis = function(useEngaged){
 // change instead of showing the step. The first click on any basis control
 // defines the flag and every tab follows it from then on.
 window.__chartEngaged = function(){ return window.__viewEngaged === undefined ? true : !!window.__viewEngaged; };
+// Use the same monthly series and counting basis as the report. A gap is
+// different from a zero, and the current month is deliberately marked partial.
+function reportTrend(data,end,engaged){
+  if(!end || !/^\d{4}-\d{2}$/.test(end)) return '';
+  const months=[end];
+  while(months.length<12) months.unshift(prevMonth(months[0]));
+  const points=months.map(key=>{
+    const row=data[key];
+    return row && (engaged ? row.engaged : row.tot);
+  });
+  const values=points.filter(Number.isFinite);
+  if(values.length<2)return '';
+  const max=Math.max(1,...values);
+  const x=i=>40+80*i, y=v=>164-134*v/max;
+  const basis=engaged?'Estimated engaged':'Reported';
+  const labels=months.map((key,i)=>monthName(key)+' · '+(Number.isFinite(points[i])?fmtFull(points[i])+' views':'No data')+(key===CURRENT_MONTH_KEY?' · in progress':''));
+  const complete=points.filter((v,i)=>Number.isFinite(v)&&months[i]!==CURRENT_MONTH_KEY);
+  const best=points.findIndex((v,i)=>months[i]!==CURRENT_MONTH_KEY&&v===Math.max(...complete));
+  const segments=points.map((v,i)=>{
+    if(!Number.isFinite(v)||!Number.isFinite(points[i-1]))return '';
+    const last=months[i]===CURRENT_MONTH_KEY;
+    const line='M'+x(i-1)+' '+y(points[i-1])+' L'+x(i)+' '+y(v);
+    return '<path d="'+line+' V164 H'+x(i-1)+' Z" fill="url(#jdWash)"/><path d="'+line+'" stroke="var(--accent)" stroke-width="3" vector-effect="non-scaling-stroke" '+(last?'stroke-dasharray="5 5"':'')+'/>';
+  }).join('');
+  const dots=points.map((v,i)=>Number.isFinite(v)?
+    `<button class="jd-point" type="button" style="left:${x(i)/9.6}%;top:${y(v)/1.8}%" aria-label="${labels[i]}" title="${labels[i]}"><span>${i===best||i===11?fmt(v):''}</span></button>`:'').join('');
+  const spansChange=months[0]<'2026-08' && end>='2026-08';
+  return `<div class="jd-chart">
+    <div class="jd-title"><strong>12 months of long-form views</strong><button class="jd-link" data-goto-analysis data-mt-channel="${scope}" data-mt-period="12m">Explore charts →</button></div>
+    <p>${basis} views by upload month · ${monthName(months[0])} – ${monthName(end)}</p>
+    <div class="jd-plot">
+      <svg viewBox="0 0 960 180" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="jdWash" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".24"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".015"/></linearGradient></defs>
+        ${[30,75,120,164].map(h=>'<path d="M0 '+h+'H960" stroke="var(--border)"/>').join('')}
+        ${segments}
+      </svg>${dots}
+    </div>
+    <div class="jd-months">${months.map(key=>'<span>'+monthName(key).slice(0,3)+'</span>').join('')}</div>
+    <p class="jd-readout" aria-live="polite">${best>=0&&complete.length>1?'Highest completed month shown · '+labels[best]:labels[11]}</p>
+    ${spansChange?'<p>'+(engaged?'Adjusted for the August counting change.':'YouTube changed how it counts views on 27 August 2026. Reported totals across that date aren’t directly comparable.')+' <button type="button" class="jd-link" data-goto-benchmark>How it works</button></p>':''}
+  </div>`;
+}
+
+function shortSpark(data,end,field,label){
+  if(!end)return '';
+  const values=[];
+  for(let key=end;values.length<12;key=prevMonth(key))values.unshift(data[key]?.shorts?.[field]);
+  const max=Math.max(...values.filter(Number.isFinite));
+  if(!(max>0))return '';
+  const bars=values.map((v,i)=>{
+    if(!Number.isFinite(v))return '';
+    const h=28*v/max;
+    return `<rect x="${10*i}" y="${29-h}" width="7" height="${h}" rx="1" fill="var(--accent)" opacity="${i===11?1:.48}"/>`;
+  });
+  return `<svg class="jd-spark" viewBox="0 0 120 30" preserveAspectRatio="none" role="img" aria-label="${label} by month through ${monthName(end)}"><title>${label} · 12 months through ${monthName(end)}</title>${bars.join('')}</svg>`;
+}
 function render(m){
   ovCurrent = m;
   const D=SCOPES[scope];
@@ -4673,25 +4912,8 @@ function render(m){
     </div>
     ${(isPartial && !lfl) ? `<div class="partial-banner">⏳ <strong>${mLabel} is still in progress.</strong> The month-over-month and year-over-year comparisons below may not be meaningful until the month is complete.</div>` : ''}
 
-    ${(()=>{ const pk=PEAKS&&PEAKS[scope]; if(!pk) return '';
-      return `<div class="peak-headline">
-        <div class="peak-item">
-          <div class="peak-label">All-time peak <span class="peak-when">— ${monthName(pk.peakMonth)}</span></div>
-          <div class="peak-val"><span class="peak-num">${fmt(useEng&&pk.peakViewsEng!=null?pk.peakViewsEng:pk.peakViews)}</span> long-form views</div>
-        </div>
-        <div class="peak-item">
-          <div class="peak-label">Lowest since peak <span class="peak-when">— ${monthName(pk.lowMonth)}</span></div>
-          <div class="peak-val"><span class="peak-num">${fmt(useEng&&pk.lowViewsEng!=null?pk.lowViewsEng:pk.lowViews)}</span> long-form views <span class="peak-delta">▼ ${Math.abs(useEng&&pk.pctFromPeakEng!=null?pk.pctFromPeakEng:pk.pctFromPeak)}% from peak</span></div>
-          ${pk.lastSeenMonth ? `<div class="peak-sub">Last seen at this level: <strong>${monthName(pk.lastSeenMonth)}</strong> · ${yearsAgoStr(pk.lastSeenMonth)}</div>` : ''}
-        </div>
-        ${pk.latestMonth && pk.latestMonth !== pk.lowMonth ? `
-        <div class="peak-item">
-          <div class="peak-label">Latest complete month <span class="peak-when">— ${monthName(pk.latestMonth)}</span></div>
-          <div class="peak-val"><span class="peak-num">${fmt(useEng&&pk.latestViewsEng!=null?pk.latestViewsEng:pk.latestViews)}</span> long-form views <span class="peak-delta">▼ ${Math.abs(useEng&&pk.pctFromPeakLatestEng!=null?pk.pctFromPeakLatestEng:pk.pctFromPeakLatest)}% from peak</span></div>
-        </div>` : ''}
-      </div>`;
-    })()}
     <div class="hero-rowlabel">Long-form${basisToggle}</div>
+    <div class="jd-primary">
     <div class="hero cols4">
       <div class="hero-card">
         <div class="hero-label">Total views</div>
@@ -4712,7 +4934,7 @@ function render(m){
                  : heroDeltas(lfMean,lfMeanPrev,lfMeanYoy,null,'js-mean',basisTag)}
       </div>
       <div class="hero-card">
-        <div class="hero-label">Uploads ${mForLinks ? `<button type="button" class="hero-chart-link" data-goto-videos="long" data-vid-month="${mForLinks}">see all ${MONTHS[parseInt(mForLinks.split('-')[1],10)-1]}'s videos →</button>` : ''}</div>
+        <div class="hero-label">Uploads ${mForLinks ? `<button type="button" class="hero-chart-link" data-goto-videos="long" data-vid-month="${mForLinks}">Videos →</button>` : ''}</div>
         <div class="hero-num">${d.n||0}</div>
         <div class="hero-sub">long-form videos${d.gone&&d.gone.n?` · ${d.gone.n===d.n?'all':d.gone.n} since removed`:''}</div>
         ${heroDeltas(d.n,p&&p.n,y&&y.n,{unit:'',dec:0})}
@@ -4724,11 +4946,34 @@ function render(m){
         ${heroDeltas(d.lrevlo,p&&p.lrevlo,y&&y.lrevlo)}
       </div>
     </div>
+    ${reportTrend(D,monthKey,useEng)}
+    ${PEAKS&&PEAKS[scope]?'<div class="jd-records"><h3>Records &amp; milestones</h3>':''}
+    ${(()=>{ const pk=PEAKS&&PEAKS[scope]; if(!pk) return '';
+      return `<div class="peak-headline">
+        <div class="peak-item">
+          <div class="peak-label">All-time peak <span class="peak-when">— ${monthName(pk.peakMonth)}</span></div>
+          <div class="peak-val"><span class="peak-num">${fmt(useEng&&pk.peakViewsEng!=null?pk.peakViewsEng:pk.peakViews)}</span> long-form views</div>
+        </div>
+        <div class="peak-item">
+          <div class="peak-label">Lowest since peak <span class="peak-when">— ${monthName(pk.lowMonth)}</span></div>
+          <div class="peak-val"><span class="peak-num">${fmt(useEng&&pk.lowViewsEng!=null?pk.lowViewsEng:pk.lowViews)}</span> long-form views <span class="peak-delta">▼ ${Math.abs(useEng&&pk.pctFromPeakEng!=null?pk.pctFromPeakEng:pk.pctFromPeak)}% from peak</span></div>
+          ${pk.lastSeenMonth ? `<div class="peak-sub">Last seen at this level: <strong>${monthName(pk.lastSeenMonth)}</strong> · ${yearsAgoStr(pk.lastSeenMonth)}</div>` : ''}
+        </div>
+        ${pk.latestMonth && pk.latestMonth !== pk.lowMonth ? `
+        <div class="peak-item">
+          <div class="peak-label">Latest complete month <span class="peak-when">— ${monthName(pk.latestMonth)}</span></div>
+          <div class="peak-val"><span class="peak-num">${fmt(useEng&&pk.latestViewsEng!=null?pk.latestViewsEng:pk.latestViews)}</span> long-form views <span class="peak-delta">▼ ${Math.abs(useEng&&pk.pctFromPeakLatestEng!=null?pk.pctFromPeakLatestEng:pk.pctFromPeakLatest)}% from peak</span></div>
+        </div>` : ''}
+      </div>`;
+    })()}
+    ${PEAKS&&PEAKS[scope]?'</div>':''}
+    </div>
     <div class="hero-rowlabel">Shorts</div>
     <div class="hero cols4">
       <div class="hero-card">
         <div class="hero-label">Total views</div>
         <div class="hero-num" title="${fmtFull(SD.v)} views">${fmt(SD.v)}</div>
+        ${isAgg?'':shortSpark(D,m,'v','Shorts views')}
         ${SD.gone&&SD.gone.n?`<div class="hero-sub">${SD.gone.n===SD.n?`all ${SD.n} Short${SD.n===1?'':'s'} since removed`:`includes ${fmt(SD.gone.v)} on ${SD.gone.n} Short${SD.gone.n===1?'':'s'} since removed`}</div>`:''}
         ${heroDeltas(SD.v,p&&p.shorts&&p.shorts.v,y&&y.shorts&&y.shorts.v)}
       </div>
@@ -4743,6 +4988,7 @@ function render(m){
       <div class="hero-card">
         <div class="hero-label">Uploads ${mForLinks ? `<button type="button" class="hero-chart-link" data-goto-videos="short" data-vid-month="${mForLinks}">see all ${MONTHS[parseInt(mForLinks.split('-')[1],10)-1]}'s videos →</button>` : ''}</div>
         <div class="hero-num">${SD.n}</div>
+        ${isAgg?'':shortSpark(D,m,'n','Shorts uploads')}
         <div class="hero-sub">Shorts${SD.gone&&SD.gone.n?` · ${SD.gone.n===SD.n?'all':SD.gone.n} since removed`:''}</div>
         ${heroDeltas(SD.n,p&&p.shorts&&p.shorts.n,y&&y.shorts&&y.shorts.n,{unit:'',dec:0})}
       </div>
@@ -12042,7 +12288,7 @@ function renderWindowList(startDate, endDate) {
 
 
 (function tabShell(){
-  const TABS = ['overview','analysis','videos'];
+  const TABS = ['overview','analysis','videos','investigations'];
   // Only the in-page tabs (data-tab); the Coffee tab is a plain link to /coffee.
   const tabs = document.querySelectorAll('.ds-tab[data-tab]');
   const panels = document.querySelectorAll('.ds-tabpanel');
@@ -14560,4 +14806,93 @@ function renderWindowList(startDate, endDate) {
 })();
 </script>
 <button type="button" id="creatorTagsFloatCollapse" class="ctag-float-collapse" hidden aria-label="Collapse video tags">↑ Collapse tags</button>
+<script>
+(() => {
+  const byId=id=>document.getElementById(id);
+  const bar=document.querySelector('#stickyHead .util-bar');
+  const menu=document.createElement('details');
+  menu.className='jd-menu';
+  menu.innerHTML='<summary>Tools</summary><div class="jd-popup"></div>';
+  const popup=menu.lastElementChild;
+  popup.append(bar.querySelector('.sister'),bar.querySelector('.util-cluster'));
+  if(!byId('associatesTab').hidden){
+    popup.insertAdjacentHTML('beforeend','<a href="/associates" class="jd-link">Associates preview</a><a href="/2026" class="jd-link">Year in Decline preview</a>');
+  }
+  bar.append(menu);
+  const size=matchMedia('(max-width:760px)');
+  function placeStatus(){
+    if(size.matches)bar.querySelector('.util-brand-text').append(byId('lastUpdated'));
+    else menu.before(byId('lastUpdated'));
+  }
+  placeStatus();
+  size.addEventListener('change',placeStatus);
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false;});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}
+  });
+  const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 4V21H22M6 15L11 9L15 12L21 4','M3 4H21V20H3ZM10 9L15 12L10 15Z','M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L22 22','M3 8H17V14Q17 20 11 20H9Q3 20 3 14ZM17 9H19A3 3 0 0 1 19 15H17M7 2V5M12 2V5'];
+  document.querySelectorAll('#dsTabs .ds-tab:not(#associatesTab)').forEach((el,i)=>{
+    el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>');
+    if(el.dataset.tab)el.addEventListener('click',()=>window.scrollTo(0,0));
+  });
+  const groups=[
+    ['Performance','views','median_views','views_uploads'],
+    ['Engagement','views_likes','engagement_variance','subs'],
+    ['Duration','views_length','median_length','all_videos'],
+    ['Research','tag_blocks','counting_change']
+  ];
+  const toggle=byId('anMetricToggle'),select=byId('anMetricSelect');
+  for(const [name,...metrics] of groups){
+    const group=document.createElement('div'),opt=document.createElement('optgroup');
+    group.className='jd-group';group.innerHTML='<b>'+name+'</b>';opt.label=name;
+    for(const m of metrics){
+      group.append(toggle.querySelector('[data-metric="'+m+'"]'));
+      opt.append(select.querySelector('option[value="'+m+'"]'));
+    }
+    toggle.append(group);select.append(opt);
+  }
+  select.value=toggle.querySelector('.active')?.dataset.metric||'views';
+  const tools=byId('jdTools'),tabs=byId('vtabs');
+  function expand(open){
+    tabs.hidden=!open;
+    tools.setAttribute('aria-expanded',String(open));
+  }
+  tools.onclick=()=>expand(tabs.hidden);
+  const dismiss=byId('jdDismiss');
+  function syncTools(){
+    const selected=tabs.querySelector('.vtab.active');
+    tools.textContent=selected?'Analysis · '+selected.textContent.trim().replace(/\d+$/,'').trim():'Video analysis tools';
+    dismiss.hidden=!selected;
+  }
+  new MutationObserver(syncTools).observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  dismiss.onclick=()=>{
+    tabs.querySelector('.vtab.active')?.click();
+    expand(false);
+    tools.focus();
+  };
+  tabs.addEventListener('click',e=>{
+    if(size.matches&&e.target.closest('.vtab')){
+      expand(false);
+      tools.focus({preventScroll:true});
+    }
+  });
+  document.querySelector('.jd-invest').addEventListener('click',e=>{
+    const item=e.target.closest('[data-tool]');
+    if(!item)return;
+    window.__showTab('videos');
+    expand(true);
+    const target=tabs.querySelector('[data-t="'+item.dataset.tool+'"]');
+    if(!target.classList.contains('active'))target.click();
+    expand(false);
+    tools.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  });
+  const report=byId('report');
+  function inspect(e){
+    const dot=e.target.closest('.jd-point');
+    if(dot)report.querySelector('.jd-readout').textContent=dot.getAttribute('aria-label');
+  }
+  for(const event of ['pointerover','focusin','click'])report.addEventListener(event,inspect);
+})();
+</script>
 </body></html>
