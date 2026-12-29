@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-28
+# Topic candidates — 2026-12-29
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,25 +6,21 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 9 recent videos, 153 baseline videos
+Pool: 11 recent videos, 154 baseline videos
 
-### Cluster 1: `against`
+### Cluster 1: `york`
 
-- **Recent saturation:** 5/9 videos (**56%**)
-- **Baseline saturation:** 10/153 videos (7%)
-- **Spike ratio:** 8.1x
-- **Related terms:** `against`, `state`
+- **Recent saturation:** 3/11 videos (**27%**)
+- **Baseline saturation:** 11/154 videos (7%)
+- **Spike ratio:** 3.7x
+- **Related terms:** `york`
 - **Sample recent videos:**
-  - 2026-12-23 — _SHE'S GETTING WHAT SHE DESERVES!_  
-    Kamisha Menns’ Lawsuit Hits a WALL as Rihanna’s Repost Vanishes!
-  - 2026-12-23 — _NATIONWIDE CRISIS DECLARED!_  
-    Kansas Declares STATE OF EMERGENCY After Massive AI Cyberattack Hits
-  - 2026-12-22 — _THIS IS CRAZY!_  
-    Judge OVERTURNS Democrat Election Win And Hands Seat To Republican!
-  - 2026-12-21 — _THEY ACTUALLY CHARGED HER!_  
-    Lithuania Charges Activist With Racial Hatred Against White Women Online
-  - 2026-12-21 — _THIS IS ABSOLUTELY INSANE!_  
-    Marco Rubio Targets Somali Refugees And Ilhan Omar Goes Ballistic
+  - 2026-12-28 — _MASSIVE NEW BOYCOTTS_  
+    The Halal Meat Debate ERUPTS Over What Grocery Labels Leave Out
+  - 2026-12-28 — _SHE'S ABSOLUTELY PANICKING!_  
+    Ilhan Omar Federal Probe WIDENS—At Least 80 Subpoenas Reported
+  - 2026-12-22 — _IT HAPPENED AGAIN!_  
+    Serial Subway Attacker Strikes AGAIN Hours After Bizarre Powder Assault
 
 ---
 
