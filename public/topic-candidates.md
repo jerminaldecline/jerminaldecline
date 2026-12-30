@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-29
+# Topic candidates — 2026-12-30
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,21 +6,59 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 11 recent videos, 154 baseline videos
+Pool: 12 recent videos, 154 baseline videos
 
-### Cluster 1: `york`
+### Cluster 1: `store`
 
-- **Recent saturation:** 3/11 videos (**27%**)
-- **Baseline saturation:** 11/154 videos (7%)
-- **Spike ratio:** 3.7x
-- **Related terms:** `york`
+- **Recent saturation:** 5/12 videos (**42%**)
+- **Baseline saturation:** 10/154 videos (6%)
+- **Spike ratio:** 6.2x
+- **Related terms:** `store`, `down`
 - **Sample recent videos:**
+  - 2026-12-30 — _THEY FOUND OUT!_  
+    He Grabbed a Man in the Middle of the Store. It Was All on Camera.
+  - 2026-12-29 — _SHE'S FINISHED NOW!_  
+    Jennifer Welch DOUBLES DOWN on Erika Kirk in Wild CNN Interview
+  - 2026-12-29 — _THIS CAN'T KEEP HAPPENING!_  
+    Oregon Officer Fatally Shot Katie Timmerman. Investigators Say She Was UNARMED
+  - 2026-12-29 — _Walmart In HUGE Trouble!_  
+    Could Walmart’s Digital Price Tags Change What You Pay?
+  - 2026-12-28 — _MILLIONS MUST GO!_  
+    Little Caesars SHUTS DOWN Ontario Store After Barefoot Photo Goes Viral!
+
+### Cluster 2: `say`
+
+- **Recent saturation:** 4/12 videos (**33%**)
+- **Baseline saturation:** 3/154 videos (2%)
+- **Spike ratio:** 14.8x
+- **Related terms:** `say`
+- **Sample recent videos:**
+  - 2026-12-29 — _SHE'S FINISHED NOW!_  
+    Jennifer Welch DOUBLES DOWN on Erika Kirk in Wild CNN Interview
+  - 2026-12-29 — _THIS CAN'T KEEP HAPPENING!_  
+    Oregon Officer Fatally Shot Katie Timmerman. Investigators Say She Was UNARMED
   - 2026-12-28 — _MASSIVE NEW BOYCOTTS_  
     The Halal Meat Debate ERUPTS Over What Grocery Labels Leave Out
-  - 2026-12-28 — _SHE'S ABSOLUTELY PANICKING!_  
-    Ilhan Omar Federal Probe WIDENS—At Least 80 Subpoenas Reported
-  - 2026-12-22 — _IT HAPPENED AGAIN!_  
-    Serial Subway Attacker Strikes AGAIN Hours After Bizarre Powder Assault
+  - 2026-12-24 — _ABSOLUTELY INSANE UPDATE!_  
+    Two NYC Attacks, One Suspect: BRUTAL Update In The Jade Chan Case
+
+## @QuarteringLive
+
+Pool: 3 recent videos, 33 baseline videos
+
+### Cluster 1: `anthropic`
+
+- **Recent saturation:** 3/3 videos (**100%**)
+- **Baseline saturation:** 0/33 videos (0%)
+- **Spike ratio:** 68.0x
+- **Related terms:** `anthropic`
+- **Sample recent videos:**
+  - 2026-12-29 — _THEY GOT CAUGHT!_  
+    Claude Desktop Was Quietly Collecting Device Data. Anthropic Pulled the Plug.
+  - 2026-12-28 — _WE CAN'T STOP THE SINGULARITY!_  
+    Anthropic Engineer Says Claude AI Should Be Allowed to KILL
+  - 2026-12-23 — _THE SINGULARITY IS COMING!_  
+    Can Humans Still Keep AI Under Control? New Audit Sounds the Alarm
 
 ---
 
