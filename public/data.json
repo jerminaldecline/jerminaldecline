@@ -1262,9 +1262,9 @@
       ],
       "meta": {
         "videoCount": 11783,
-        "longFormCount": 9972,
+        "longFormCount": 9971,
         "shortsCount": 19,
-        "unavailableCount": 1792,
+        "unavailableCount": 1793,
         "unlistedCount": 1,
         "oldestVideoDate": "2017-07-14T02:23:12.000Z",
         "newestVideoDate": "2026-12-31T01:31:46.000Z",
@@ -7412,7 +7412,7 @@
         },
         {
           "date": "2026-12-31",
-          "channelViews": 71223,
+          "channelViews": 71231,
           "subscriberCount": 4890,
           "videoCount": 13
         }
@@ -7430,11 +7430,11 @@
     }
   },
   "meta": {
-    "lastUpdated": "2026-12-31T09:12:00.004Z",
+    "lastUpdated": "2026-12-31T10:33:28.375Z",
     "videoCount": 17197,
-    "longFormCount": 13835,
+    "longFormCount": 13834,
     "shortsCount": 59,
-    "unavailableCount": 3303,
+    "unavailableCount": 3304,
     "oldestVideoDate": "2010-08-27T21:12:09.000Z",
     "newestVideoDate": "2026-12-31T01:31:46.000Z",
     "shortsCutoffSec": 180
@@ -7449,7 +7449,9 @@
       "views": 2046,
       "likes": 289,
       "comments": 76,
-      "isShort": false
+      "isShort": false,
+      "unavailable": true,
+      "unavailableSince": "2026-12-31T10:33:28.157Z"
     },
     {
       "id": "RCkjwqTPUbU",
@@ -7457,9 +7459,9 @@
       "title": "WERE AT WAR!",
       "publishedAt": "2026-12-30T22:50:36.000Z",
       "durationSec": 798,
-      "views": 38515,
-      "likes": 2509,
-      "comments": 644,
+      "views": 70145,
+      "likes": 3343,
+      "comments": 817,
       "isShort": false
     },
     {
@@ -7468,9 +7470,9 @@
       "title": "THEY CAN'T BE SERIOUS!",
       "publishedAt": "2026-12-30T22:04:39.000Z",
       "durationSec": 608,
-      "views": 6947,
-      "likes": 362,
-      "comments": 150,
+      "views": 10433,
+      "likes": 455,
+      "comments": 189,
       "isShort": false
     },
     {
@@ -7479,9 +7481,9 @@
       "title": "SHE JUST WON!",
       "publishedAt": "2026-12-30T21:21:06.000Z",
       "durationSec": 875,
-      "views": 41615,
-      "likes": 1960,
-      "comments": 480,
+      "views": 67065,
+      "likes": 2591,
+      "comments": 636,
       "isShort": false
     },
     {
@@ -7490,9 +7492,9 @@
       "title": "YOU WON'T BELIEVE WHAT HAPPENED!",
       "publishedAt": "2026-12-30T19:24:17.000Z",
       "durationSec": 788,
-      "views": 64099,
-      "likes": 3610,
-      "comments": 596,
+      "views": 75148,
+      "likes": 3870,
+      "comments": 621,
       "isShort": false
     },
     {
@@ -7501,9 +7503,9 @@
       "title": "THEY FOUND OUT!",
       "publishedAt": "2026-12-30T00:21:02.000Z",
       "durationSec": 719,
-      "views": 84067,
-      "likes": 2464,
-      "comments": 370,
+      "views": 86129,
+      "likes": 2499,
+      "comments": 371,
       "isShort": false
     },
     {
@@ -7512,9 +7514,9 @@
       "title": "Arrested For Mailing Pork?",
       "publishedAt": "2026-12-29T23:00:03.000Z",
       "durationSec": 84,
-      "views": 4382,
-      "likes": 440,
-      "comments": 192,
+      "views": 4553,
+      "likes": 450,
+      "comments": 195,
       "isShort": true
     },
     {
@@ -7523,9 +7525,9 @@
       "title": "HE'S GOING SCORCHED EARTH!",
       "publishedAt": "2026-12-29T22:21:30.000Z",
       "durationSec": 709,
-      "views": 16492,
-      "likes": 669,
-      "comments": 62,
+      "views": 16814,
+      "likes": 681,
+      "comments": 63,
       "isShort": false
     },
     {
@@ -7534,9 +7536,9 @@
       "title": "SHE'S FINISHED NOW!",
       "publishedAt": "2026-12-29T22:15:24.000Z",
       "durationSec": 795,
-      "views": 107312,
-      "likes": 3666,
-      "comments": 427,
+      "views": 112654,
+      "likes": 3810,
+      "comments": 446,
       "isShort": false
     },
     {
@@ -7545,9 +7547,9 @@
       "title": "Is There A Coverup?",
       "publishedAt": "2026-12-29T21:54:15.000Z",
       "durationSec": 100,
-      "views": 3462,
-      "likes": 309,
-      "comments": 72,
+      "views": 3619,
+      "likes": 317,
+      "comments": 73,
       "isShort": true
     },
     {
@@ -7556,8 +7558,8 @@
       "title": "THEY GOT CAUGHT!",
       "publishedAt": "2026-12-29T21:16:09.000Z",
       "durationSec": 673,
-      "views": 11415,
-      "likes": 397,
+      "views": 11737,
+      "likes": 407,
       "comments": 24,
       "isShort": false
     },
@@ -7567,9 +7569,9 @@
       "title": "THIS CAN'T KEEP HAPPENING!",
       "publishedAt": "2026-12-29T20:26:43.000Z",
       "durationSec": 766,
-      "views": 75881,
-      "likes": 2860,
-      "comments": 700,
+      "views": 77452,
+      "likes": 2900,
+      "comments": 705,
       "isShort": false
     },
     {
@@ -7578,9 +7580,9 @@
       "title": "MAMDANI COMMITS TREASON!",
       "publishedAt": "2026-12-29T20:06:57.000Z",
       "durationSec": 701,
-      "views": 24970,
-      "likes": 1677,
-      "comments": 247,
+      "views": 25484,
+      "likes": 1704,
+      "comments": 249,
       "isShort": false
     },
     {
@@ -7589,9 +7591,9 @@
       "title": "THEY'RE IN REAL TROUBLE NOW",
       "publishedAt": "2026-12-29T18:00:15.000Z",
       "durationSec": 897,
-      "views": 142736,
-      "likes": 10059,
-      "comments": 1688,
+      "views": 145957,
+      "likes": 10187,
+      "comments": 1696,
       "isShort": false
     },
     {
@@ -7600,9 +7602,9 @@
       "title": "Walmart In HUGE Trouble!",
       "publishedAt": "2026-12-29T00:15:00.000Z",
       "durationSec": 784,
-      "views": 177708,
-      "likes": 6500,
-      "comments": 1065,
+      "views": 182575,
+      "likes": 6575,
+      "comments": 1071,
       "isShort": false
     },
     {
@@ -7611,8 +7613,8 @@
       "title": "One Person Every 29 Minutes Is Euthanized",
       "publishedAt": "2026-12-28T23:21:54.000Z",
       "durationSec": 71,
-      "views": 1636,
-      "likes": 143,
+      "views": 1700,
+      "likes": 151,
       "comments": 37,
       "isShort": true
     },
@@ -7622,9 +7624,9 @@
       "title": "MASSIVE NEW BOYCOTTS",
       "publishedAt": "2026-12-28T23:02:25.000Z",
       "durationSec": 898,
-      "views": 114844,
-      "likes": 4066,
-      "comments": 763,
+      "views": 118619,
+      "likes": 4157,
+      "comments": 768,
       "isShort": false
     },
     {
@@ -7633,9 +7635,9 @@
       "title": "MAGA GRIFTERS DESTROYED",
       "publishedAt": "2026-12-28T23:00:33.000Z",
       "durationSec": 711,
-      "views": 30068,
-      "likes": 1733,
-      "comments": 247,
+      "views": 30565,
+      "likes": 1746,
+      "comments": 249,
       "isShort": false
     },
     {
@@ -7644,8 +7646,8 @@
       "title": "WE CAN'T STOP THE SINGULARITY!",
       "publishedAt": "2026-12-28T21:40:41.000Z",
       "durationSec": 673,
-      "views": 11490,
-      "likes": 304,
+      "views": 11543,
+      "likes": 306,
       "comments": 44,
       "isShort": false
     },
@@ -7655,8 +7657,8 @@
       "title": "THEY'RE BIG MAD!",
       "publishedAt": "2026-12-28T21:00:22.000Z",
       "durationSec": 730,
-      "views": 16379,
-      "likes": 538,
+      "views": 16502,
+      "likes": 539,
       "comments": 74,
       "isShort": false
     },
@@ -7666,9 +7668,9 @@
       "title": "MILLIONS MUST GO!",
       "publishedAt": "2026-12-28T20:15:07.000Z",
       "durationSec": 721,
-      "views": 196334,
-      "likes": 6446,
-      "comments": 1109,
+      "views": 199044,
+      "likes": 6529,
+      "comments": 1117,
       "isShort": false
     },
     {
@@ -7677,9 +7679,9 @@
       "title": "HE'S FINALLY FINISHED!",
       "publishedAt": "2026-12-28T18:57:11.000Z",
       "durationSec": 703,
-      "views": 21519,
-      "likes": 1447,
-      "comments": 90,
+      "views": 21712,
+      "likes": 1453,
+      "comments": 92,
       "isShort": false
     },
     {
@@ -7688,8 +7690,8 @@
       "title": "Trump Declares War On Mexico",
       "publishedAt": "2026-12-28T18:30:29.000Z",
       "durationSec": 82,
-      "views": 11259,
-      "likes": 538,
+      "views": 11319,
+      "likes": 540,
       "comments": 163,
       "isShort": true
     },
@@ -7699,8 +7701,8 @@
       "title": "SHE'S ABSOLUTELY PANICKING!",
       "publishedAt": "2026-12-28T18:22:00.000Z",
       "durationSec": 801,
-      "views": 42421,
-      "likes": 1893,
+      "views": 42528,
+      "likes": 1896,
       "comments": 176,
       "isShort": false
     },
@@ -7710,7 +7712,7 @@
       "title": "Trump Just TORCHED A Reporter Over Cuba",
       "publishedAt": "2026-12-28T17:36:35.000Z",
       "durationSec": 84,
-      "views": 2868,
+      "views": 2875,
       "likes": 207,
       "comments": 35,
       "isShort": true
@@ -7721,9 +7723,9 @@
       "title": "Trump BOMBS Cuba!",
       "publishedAt": "2026-12-28T16:30:26.000Z",
       "durationSec": 814,
-      "views": 38171,
-      "likes": 1526,
-      "comments": 525,
+      "views": 38314,
+      "likes": 1533,
+      "comments": 526,
       "isShort": false
     },
     {
@@ -7732,8 +7734,8 @@
       "title": "Harry Potter Series Debuts & Gets ROASTED Over Snape",
       "publishedAt": "2026-12-26T18:43:04.000Z",
       "durationSec": 84,
-      "views": 9293,
-      "likes": 246,
+      "views": 9316,
+      "likes": 248,
       "comments": 101,
       "isShort": true
     },
@@ -7743,7 +7745,7 @@
       "title": "The Burnt Peanut Joins ICE!",
       "publishedAt": "2026-12-25T18:27:49.000Z",
       "durationSec": 96,
-      "views": 10423,
+      "views": 10470,
       "likes": 251,
       "comments": 40,
       "isShort": true
@@ -7754,7 +7756,7 @@
       "title": "Buc-ee’s Boycott Backfires",
       "publishedAt": "2026-12-24T02:50:27.000Z",
       "durationSec": 88,
-      "views": 3939,
+      "views": 3944,
       "likes": 475,
       "comments": 67,
       "isShort": true
@@ -7765,8 +7767,8 @@
       "title": "ABSOLUTELY INSANE UPDATE!",
       "publishedAt": "2026-12-24T00:25:19.000Z",
       "durationSec": 695,
-      "views": 122693,
-      "likes": 4203,
+      "views": 122736,
+      "likes": 4205,
       "comments": 726,
       "isShort": false
     },
@@ -7776,8 +7778,8 @@
       "title": "SHE'S GETTING WHAT SHE DESERVES!",
       "publishedAt": "2026-12-23T22:08:58.000Z",
       "durationSec": 717,
-      "views": 123088,
-      "likes": 4862,
+      "views": 123173,
+      "likes": 4864,
       "comments": 470,
       "isShort": false
     },
@@ -7787,8 +7789,8 @@
       "title": "THE SINGULARITY IS COMING!",
       "publishedAt": "2026-12-23T21:32:25.000Z",
       "durationSec": 547,
-      "views": 8232,
-      "likes": 284,
+      "views": 8235,
+      "likes": 285,
       "comments": 66,
       "isShort": false
     },
@@ -7798,7 +7800,7 @@
       "title": "NEW YORK IS LOST!",
       "publishedAt": "2026-12-23T19:52:46.000Z",
       "durationSec": 519,
-      "views": 19440,
+      "views": 19444,
       "likes": 1038,
       "comments": 98,
       "isShort": false
@@ -7809,8 +7811,8 @@
       "title": "THEY REGRETTED THIS BIG TIME!",
       "publishedAt": "2026-12-23T19:10:21.000Z",
       "durationSec": 724,
-      "views": 140029,
-      "likes": 5207,
+      "views": 140089,
+      "likes": 5209,
       "comments": 869,
       "isShort": false
     },
@@ -7820,9 +7822,9 @@
       "title": "All This Over a Snowball Fight?",
       "publishedAt": "2026-12-23T17:42:38.000Z",
       "durationSec": 113,
-      "views": 91434,
-      "likes": 4106,
-      "comments": 707,
+      "views": 91620,
+      "likes": 4119,
+      "comments": 710,
       "isShort": true
     },
     {
@@ -7831,7 +7833,7 @@
       "title": "Thomas Massie Destroyed By Melania Trump #DonaldTrump #MelaniaTrump  #drama #politics",
       "publishedAt": "2026-12-23T17:23:59.000Z",
       "durationSec": 100,
-      "views": 2014,
+      "views": 2015,
       "likes": 181,
       "comments": 35,
       "isShort": true
@@ -7842,8 +7844,8 @@
       "title": "Clint Eastwood Has Died",
       "publishedAt": "2026-12-23T02:14:49.000Z",
       "durationSec": 84,
-      "views": 24689,
-      "likes": 1803,
+      "views": 24696,
+      "likes": 1804,
       "comments": 260,
       "isShort": true
     },
@@ -7853,7 +7855,7 @@
       "title": "NATIONWIDE CRISIS DECLARED!",
       "publishedAt": "2026-12-23T00:21:31.000Z",
       "durationSec": 839,
-      "views": 116145,
+      "views": 116160,
       "likes": 4056,
       "comments": 584,
       "isShort": false
@@ -7864,7 +7866,7 @@
       "title": "HE'S ABSOLUTELY LOST IT!",
       "publishedAt": "2026-12-22T23:00:26.000Z",
       "durationSec": 757,
-      "views": 18695,
+      "views": 18701,
       "likes": 769,
       "comments": 62,
       "isShort": false
@@ -7875,8 +7877,8 @@
       "title": "IT HAPPENED AGAIN!",
       "publishedAt": "2026-12-22T22:07:22.000Z",
       "durationSec": 863,
-      "views": 143640,
-      "likes": 7037,
+      "views": 143683,
+      "likes": 7040,
       "comments": 1088,
       "isShort": false
     },
@@ -7886,8 +7888,8 @@
       "title": "THEY ARE GOING CRAZY!",
       "publishedAt": "2026-12-22T21:00:38.000Z",
       "durationSec": 755,
-      "views": 34866,
-      "likes": 1293,
+      "views": 34893,
+      "likes": 1294,
       "comments": 71,
       "isShort": false
     },
@@ -7897,7 +7899,7 @@
       "title": "SHUT THEM ALL DOWN",
       "publishedAt": "2026-12-22T20:49:49.000Z",
       "durationSec": 827,
-      "views": 19925,
+      "views": 19937,
       "likes": 1001,
       "comments": 173,
       "isShort": false
@@ -7908,8 +7910,8 @@
       "title": "THIS IS CRAZY!",
       "publishedAt": "2026-12-22T18:51:52.000Z",
       "durationSec": 774,
-      "views": 239626,
-      "likes": 16103,
+      "views": 239665,
+      "likes": 16107,
       "comments": 1017,
       "isShort": false
     },
@@ -7919,7 +7921,7 @@
       "title": "ICE AGENTS HIT BACK #viral #ice #immigration #drama",
       "publishedAt": "2026-12-22T17:33:50.000Z",
       "durationSec": 56,
-      "views": 2339,
+      "views": 2340,
       "likes": 231,
       "comments": 17,
       "isShort": true
@@ -7941,7 +7943,7 @@
       "title": "Lauren Boebert QUITS Congress",
       "publishedAt": "2026-12-21T23:14:03.000Z",
       "durationSec": 53,
-      "views": 3228,
+      "views": 3229,
       "likes": 160,
       "comments": 19,
       "isShort": true
@@ -7952,8 +7954,8 @@
       "title": "THEY ACTUALLY CHARGED HER!",
       "publishedAt": "2026-12-21T23:03:16.000Z",
       "durationSec": 779,
-      "views": 386872,
-      "likes": 14252,
+      "views": 387044,
+      "likes": 14256,
       "comments": 1528,
       "isShort": false
     },
@@ -7963,7 +7965,7 @@
       "title": "THIS IS UNBELIEVABLE!",
       "publishedAt": "2026-12-21T22:52:19.000Z",
       "durationSec": 595,
-      "views": 76319,
+      "views": 76321,
       "likes": 1771,
       "comments": 78,
       "isShort": false
@@ -7974,7 +7976,7 @@
       "title": "SOCIETY HAS COLLAPSED",
       "publishedAt": "2026-12-21T21:00:02.000Z",
       "durationSec": 666,
-      "views": 7664,
+      "views": 7673,
       "likes": 365,
       "comments": 56,
       "isShort": false
@@ -7985,8 +7987,8 @@
       "title": "AN EXPLOSIVE RELEASE!",
       "publishedAt": "2026-12-21T20:29:26.000Z",
       "durationSec": 833,
-      "views": 132164,
-      "likes": 5869,
+      "views": 132174,
+      "likes": 5871,
       "comments": 951,
       "isShort": false
     },
@@ -7996,7 +7998,7 @@
       "title": "USERS ARE ERUPTING!",
       "publishedAt": "2026-12-21T18:25:30.000Z",
       "durationSec": 776,
-      "views": 29758,
+      "views": 29767,
       "likes": 1025,
       "comments": 133,
       "isShort": false
@@ -8007,8 +8009,8 @@
       "title": "THIS IS ABSOLUTELY INSANE!",
       "publishedAt": "2026-12-21T18:04:06.000Z",
       "durationSec": 1020,
-      "views": 105161,
-      "likes": 4596,
+      "views": 105173,
+      "likes": 4597,
       "comments": 605,
       "isShort": false
     },
@@ -8018,8 +8020,8 @@
       "title": "HE BROKE AI WITH ONE WORD",
       "publishedAt": "2026-12-18T21:36:05.000Z",
       "durationSec": 773,
-      "views": 139250,
-      "likes": 3352,
+      "views": 139266,
+      "likes": 3354,
       "comments": 486,
       "isShort": false
     },
@@ -8029,8 +8031,8 @@
       "title": "CUSTOMERS ARE ANGRY!",
       "publishedAt": "2026-12-17T23:23:49.000Z",
       "durationSec": 877,
-      "views": 120725,
-      "likes": 3959,
+      "views": 120743,
+      "likes": 3960,
       "comments": 813,
       "isShort": false
     },
@@ -8040,8 +8042,8 @@
       "title": "THEY FINALLY GOT HER!",
       "publishedAt": "2026-12-17T23:03:21.000Z",
       "durationSec": 679,
-      "views": 16882,
-      "likes": 981,
+      "views": 16884,
+      "likes": 980,
       "comments": 102,
       "isShort": false
     },
@@ -8051,8 +8053,8 @@
       "title": "THIS WILL BE BAD",
       "publishedAt": "2026-12-17T22:01:40.000Z",
       "durationSec": 824,
-      "views": 66219,
-      "likes": 2369,
+      "views": 66229,
+      "likes": 2368,
       "comments": 631,
       "isShort": false
     },
@@ -8073,8 +8075,8 @@
       "title": "THEY WANT WAR!",
       "publishedAt": "2026-12-17T18:26:54.000Z",
       "durationSec": 946,
-      "views": 75399,
-      "likes": 3069,
+      "views": 75403,
+      "likes": 3070,
       "comments": 738,
       "isShort": false
     },
@@ -8084,7 +8086,7 @@
       "title": "FINALLY THE TRUTH!",
       "publishedAt": "2026-12-17T16:27:01.000Z",
       "durationSec": 947,
-      "views": 72436,
+      "views": 72441,
       "likes": 2664,
       "comments": 357,
       "isShort": false
@@ -8095,8 +8097,8 @@
       "title": "SHE DROPPED A TRUTH NUKE",
       "publishedAt": "2026-12-16T23:02:45.000Z",
       "durationSec": 985,
-      "views": 78269,
-      "likes": 3178,
+      "views": 78275,
+      "likes": 3180,
       "comments": 413,
       "isShort": false
     },
@@ -8106,7 +8108,7 @@
       "title": "HE'S GETTING DESTROYED",
       "publishedAt": "2026-12-16T21:30:23.000Z",
       "durationSec": 916,
-      "views": 40634,
+      "views": 40642,
       "likes": 1759,
       "comments": 481,
       "isShort": false
@@ -8117,8 +8119,8 @@
       "title": "THE BACKLASH IS INSANE!",
       "publishedAt": "2026-12-16T20:30:23.000Z",
       "durationSec": 917,
-      "views": 69671,
-      "likes": 2234,
+      "views": 69675,
+      "likes": 2235,
       "comments": 531,
       "isShort": false
     },
@@ -8128,8 +8130,8 @@
       "title": "A NATIONWIDE ARREST WARRANT!?",
       "publishedAt": "2026-12-16T17:54:57.000Z",
       "durationSec": 897,
-      "views": 55395,
-      "likes": 2187,
+      "views": 55400,
+      "likes": 2188,
       "comments": 559,
       "isShort": false
     },
@@ -8139,7 +8141,7 @@
       "title": "THEY'RE TAKING A STAND!",
       "publishedAt": "2026-12-16T00:00:27.000Z",
       "durationSec": 908,
-      "views": 119486,
+      "views": 119491,
       "likes": 3507,
       "comments": 665,
       "isShort": false
@@ -8150,8 +8152,8 @@
       "title": "IT'S ALL COLLAPSING",
       "publishedAt": "2026-12-15T23:00:34.000Z",
       "durationSec": 738,
-      "views": 37371,
-      "likes": 1462,
+      "views": 37373,
+      "likes": 1461,
       "comments": 482,
       "isShort": false
     },
@@ -8161,8 +8163,8 @@
       "title": "THEY'RE IN SERIOUS TROUBLE!",
       "publishedAt": "2026-12-15T22:00:23.000Z",
       "durationSec": 963,
-      "views": 95204,
-      "likes": 4246,
+      "views": 95210,
+      "likes": 4247,
       "comments": 649,
       "isShort": false
     },
@@ -8172,8 +8174,8 @@
       "title": "HE GOT ABSOLUTELY DESTROYED!",
       "publishedAt": "2026-12-15T20:10:05.000Z",
       "durationSec": 940,
-      "views": 63108,
-      "likes": 2227,
+      "views": 63111,
+      "likes": 2228,
       "comments": 204,
       "isShort": false
     },
@@ -8194,7 +8196,7 @@
       "title": "THE INTERNET ENDS TODAY!",
       "publishedAt": "2026-12-15T18:00:24.000Z",
       "durationSec": 572,
-      "views": 6119,
+      "views": 6120,
       "likes": 401,
       "comments": 94,
       "isShort": false
@@ -8205,7 +8207,7 @@
       "title": "A WAR IS COMING!",
       "publishedAt": "2026-12-15T16:42:40.000Z",
       "durationSec": 922,
-      "views": 265310,
+      "views": 265317,
       "likes": 7960,
       "comments": 1531,
       "isShort": false
@@ -8227,8 +8229,8 @@
       "title": "THEY'RE FREAKING OUT!",
       "publishedAt": "2026-12-15T00:10:38.000Z",
       "durationSec": 924,
-      "views": 57993,
-      "likes": 1948,
+      "views": 58001,
+      "likes": 1949,
       "comments": 311,
       "isShort": false
     },
@@ -8238,7 +8240,7 @@
       "title": "NO COMING BACK NOW!",
       "publishedAt": "2026-12-14T23:00:03.000Z",
       "durationSec": 812,
-      "views": 19478,
+      "views": 19479,
       "likes": 931,
       "comments": 192,
       "isShort": false
@@ -8249,7 +8251,7 @@
       "title": "THIS IS DIGUSTING!",
       "publishedAt": "2026-12-14T21:30:39.000Z",
       "durationSec": 820,
-      "views": 22384,
+      "views": 22387,
       "likes": 1092,
       "comments": 75,
       "isShort": false
@@ -8260,8 +8262,8 @@
       "title": "CITIES WILL BURN!",
       "publishedAt": "2026-12-14T21:08:49.000Z",
       "durationSec": 1141,
-      "views": 62609,
-      "likes": 2865,
+      "views": 62616,
+      "likes": 2864,
       "comments": 705,
       "isShort": false
     },
@@ -8286,7 +8288,7 @@
       "title": "PLANES WILL FALL FROM THE SKY",
       "publishedAt": "2026-12-14T19:49:12.000Z",
       "durationSec": 905,
-      "views": 47517,
+      "views": 47520,
       "likes": 1397,
       "comments": 264,
       "isShort": false
@@ -8298,7 +8300,7 @@
       "publishedAt": "2026-12-14T18:15:10.000Z",
       "durationSec": 977,
       "views": 24678,
-      "likes": 1574,
+      "likes": 1573,
       "comments": 165,
       "isShort": false
     },
@@ -8308,7 +8310,7 @@
       "title": "THIS CHANGES EVERYTHING",
       "publishedAt": "2026-12-14T16:20:43.000Z",
       "durationSec": 1130,
-      "views": 104123,
+      "views": 104126,
       "likes": 4199,
       "comments": 698,
       "isShort": false
@@ -8319,7 +8321,7 @@
       "title": "I'M NOT BUYING THIS",
       "publishedAt": "2026-12-12T18:09:43.000Z",
       "durationSec": 770,
-      "views": 35919,
+      "views": 35920,
       "likes": 1683,
       "comments": 338,
       "isShort": false
@@ -8352,7 +8354,7 @@
       "title": "THIS IS JUST OUTRAGEOUS!",
       "publishedAt": "2026-12-11T21:23:25.000Z",
       "durationSec": 959,
-      "views": 91888,
+      "views": 91893,
       "likes": 2430,
       "comments": 790,
       "isShort": false
@@ -8363,7 +8365,7 @@
       "title": "NO COMING BACK FROM THIS!",
       "publishedAt": "2026-12-11T20:37:29.000Z",
       "durationSec": 971,
-      "views": 15967,
+      "views": 15968,
       "likes": 693,
       "comments": 74,
       "isShort": false
@@ -8385,8 +8387,8 @@
       "title": "THIS IS ENRAGING!",
       "publishedAt": "2026-12-11T18:36:28.000Z",
       "durationSec": 938,
-      "views": 157968,
-      "likes": 7484,
+      "views": 157975,
+      "likes": 7482,
       "comments": 1109,
       "isShort": false
     },
@@ -8396,8 +8398,8 @@
       "title": "THOUSANDS MORE SUBSCRIBERS LOST!",
       "publishedAt": "2026-12-11T00:59:13.000Z",
       "durationSec": 922,
-      "views": 88782,
-      "likes": 2172,
+      "views": 88837,
+      "likes": 2171,
       "comments": 120,
       "isShort": false
     },
@@ -8407,7 +8409,7 @@
       "title": "THINGS JUST GOT SERIOUS!",
       "publishedAt": "2026-12-10T23:29:36.000Z",
       "durationSec": 980,
-      "views": 68800,
+      "views": 68805,
       "likes": 2211,
       "comments": 243,
       "isShort": false
@@ -8418,7 +8420,7 @@
       "title": "CHAOS ERUPTS!",
       "publishedAt": "2026-12-10T23:10:46.000Z",
       "durationSec": 736,
-      "views": 49677,
+      "views": 49678,
       "likes": 2990,
       "comments": 338,
       "isShort": false
@@ -8429,7 +8431,7 @@
       "title": "SHE'S ABSOLUTELY MELTING DOWN!",
       "publishedAt": "2026-12-10T22:00:02.000Z",
       "durationSec": 1019,
-      "views": 72667,
+      "views": 72670,
       "likes": 3616,
       "comments": 279,
       "isShort": false
@@ -8440,7 +8442,7 @@
       "title": "BACKLASH OFF THE CHARTS!",
       "publishedAt": "2026-12-10T21:03:34.000Z",
       "durationSec": 1112,
-      "views": 17992,
+      "views": 17993,
       "likes": 627,
       "comments": 134,
       "isShort": false
@@ -8451,7 +8453,7 @@
       "title": "THIS IS ABSOLUTELY TERRIFYING!",
       "publishedAt": "2026-12-10T19:25:30.000Z",
       "durationSec": 803,
-      "views": 7347,
+      "views": 7348,
       "likes": 416,
       "comments": 61,
       "isShort": false
@@ -8462,8 +8464,8 @@
       "title": "IT'S TOTALLY OVER!",
       "publishedAt": "2026-12-10T18:57:47.000Z",
       "durationSec": 968,
-      "views": 139699,
-      "likes": 4192,
+      "views": 139706,
+      "likes": 4191,
       "comments": 374,
       "isShort": false
     },
@@ -8473,7 +8475,7 @@
       "title": "ASMONGOLD ON THE WARPATH!",
       "publishedAt": "2026-12-10T17:50:43.000Z",
       "durationSec": 698,
-      "views": 30945,
+      "views": 30947,
       "likes": 1091,
       "comments": 97,
       "isShort": false
@@ -8495,8 +8497,8 @@
       "title": "The View Meltdown #theview #daytimetv #trump #danawhite",
       "publishedAt": "2026-12-10T15:15:33.000Z",
       "durationSec": 180,
-      "views": 5185,
-      "likes": 567,
+      "views": 5201,
+      "likes": 570,
       "comments": 48,
       "isShort": true
     },
@@ -8506,8 +8508,8 @@
       "title": "Kimmel Is Deranged! #jimmykimmel #comedy #drama #viral",
       "publishedAt": "2026-12-10T14:15:25.000Z",
       "durationSec": 179,
-      "views": 15295,
-      "likes": 1129,
+      "views": 15353,
+      "likes": 1134,
       "comments": 109,
       "isShort": true
     },
@@ -8517,7 +8519,7 @@
       "title": "THIS IS BEYOND TRAGIC!",
       "publishedAt": "2026-12-10T00:50:15.000Z",
       "durationSec": 512,
-      "views": 40766,
+      "views": 40767,
       "likes": 2110,
       "comments": 435,
       "isShort": false
@@ -8528,7 +8530,7 @@
       "title": "CUSTOMERS ARE FURIOUS!",
       "publishedAt": "2026-12-10T00:19:32.000Z",
       "durationSec": 876,
-      "views": 107238,
+      "views": 107240,
       "likes": 5502,
       "comments": 681,
       "isShort": false
@@ -8539,7 +8541,7 @@
       "title": "He Lost His Mind! #crazy #viral #psychic #drama",
       "publishedAt": "2026-12-09T23:16:49.000Z",
       "durationSec": 175,
-      "views": 1698,
+      "views": 1699,
       "likes": 129,
       "comments": 29,
       "isShort": true
@@ -8550,7 +8552,7 @@
       "title": "THEY'RE POISONING US",
       "publishedAt": "2026-12-09T23:07:36.000Z",
       "durationSec": 884,
-      "views": 50264,
+      "views": 50294,
       "likes": 2256,
       "comments": 659,
       "isShort": false
@@ -8561,7 +8563,7 @@
       "title": "THIS CHANGES EVERYTHING!",
       "publishedAt": "2026-12-09T22:22:53.000Z",
       "durationSec": 767,
-      "views": 23118,
+      "views": 23120,
       "likes": 969,
       "comments": 105,
       "isShort": false
@@ -8572,7 +8574,7 @@
       "title": "THE BACKLASH IS MASSIVE!",
       "publishedAt": "2026-12-09T21:32:55.000Z",
       "durationSec": 824,
-      "views": 40693,
+      "views": 40696,
       "likes": 1150,
       "comments": 70,
       "isShort": false
@@ -8583,7 +8585,7 @@
       "title": "SOMETHING SCARY IS COMING",
       "publishedAt": "2026-12-09T20:15:11.000Z",
       "durationSec": 903,
-      "views": 132606,
+      "views": 132613,
       "likes": 6187,
       "comments": 1112,
       "isShort": false
@@ -8605,8 +8607,8 @@
       "title": "THIS IS TERRIFYING!",
       "publishedAt": "2026-12-09T17:34:26.000Z",
       "durationSec": 904,
-      "views": 103844,
-      "likes": 5346,
+      "views": 103846,
+      "likes": 5345,
       "comments": 950,
       "isShort": false
     },
@@ -8616,8 +8618,8 @@
       "title": "RACE WAR GOES NUCLEAR!",
       "publishedAt": "2026-12-09T01:00:33.000Z",
       "durationSec": 748,
-      "views": 39410,
-      "likes": 1165,
+      "views": 39412,
+      "likes": 1164,
       "comments": 136,
       "isShort": false
     },
@@ -8627,7 +8629,7 @@
       "title": "A NUCLEAR TRUTH BOMB",
       "publishedAt": "2026-12-09T00:17:30.000Z",
       "durationSec": 927,
-      "views": 137944,
+      "views": 137950,
       "likes": 3987,
       "comments": 673,
       "isShort": false
@@ -8638,9 +8640,9 @@
       "title": "WE WUZ INVENTORS #whiskey #drinking #viral #race",
       "publishedAt": "2026-12-09T00:15:08.000Z",
       "durationSec": 153,
-      "views": 145873,
-      "likes": 10430,
-      "comments": 2124,
+      "views": 146044,
+      "likes": 10436,
+      "comments": 2127,
       "isShort": true
     },
     {
@@ -8660,9 +8662,9 @@
       "title": "WE'RE DOOMED #amazon #robots #AI #viral",
       "publishedAt": "2026-12-08T23:43:03.000Z",
       "durationSec": 179,
-      "views": 42698,
-      "likes": 1389,
-      "comments": 198,
+      "views": 43337,
+      "likes": 1403,
+      "comments": 199,
       "isShort": true
     },
     {
@@ -8671,7 +8673,7 @@
       "title": "IT'S OVER FOR NEW YORK!",
       "publishedAt": "2026-12-08T23:16:27.000Z",
       "durationSec": 877,
-      "views": 47189,
+      "views": 47191,
       "likes": 1754,
       "comments": 236,
       "isShort": false
@@ -8682,7 +8684,7 @@
       "title": "THE END FOR YOUTUBERS!",
       "publishedAt": "2026-12-08T22:30:04.000Z",
       "durationSec": 735,
-      "views": 9137,
+      "views": 9138,
       "likes": 255,
       "comments": 48,
       "isShort": false
@@ -8693,7 +8695,7 @@
       "title": "THEY ACCEPTED THEIR DEMANDS!?",
       "publishedAt": "2026-12-08T22:15:21.000Z",
       "durationSec": 834,
-      "views": 50184,
+      "views": 50186,
       "likes": 1934,
       "comments": 305,
       "isShort": false
@@ -8726,7 +8728,7 @@
       "title": "BRUTAL NEW ATTACK!",
       "publishedAt": "2026-12-08T20:00:25.000Z",
       "durationSec": 860,
-      "views": 101578,
+      "views": 101580,
       "likes": 4401,
       "comments": 706,
       "isShort": false
@@ -8737,7 +8739,7 @@
       "title": "HE DESTROYED HIM",
       "publishedAt": "2026-12-08T19:14:09.000Z",
       "durationSec": 887,
-      "views": 40499,
+      "views": 40501,
       "likes": 1429,
       "comments": 243,
       "isShort": false
@@ -8748,8 +8750,8 @@
       "title": "THEY ACTUALLY CHARGED HIM!",
       "publishedAt": "2026-12-08T17:16:30.000Z",
       "durationSec": 845,
-      "views": 88482,
-      "likes": 4506,
+      "views": 88486,
+      "likes": 4505,
       "comments": 756,
       "isShort": false
     },
@@ -8770,7 +8772,7 @@
       "title": "THE RACE WARS BEGIN!",
       "publishedAt": "2026-12-08T00:14:19.000Z",
       "durationSec": 780,
-      "views": 146686,
+      "views": 146692,
       "likes": 4561,
       "comments": 1493,
       "isShort": false
@@ -8792,7 +8794,7 @@
       "title": "THE AI PURGE BEGINS!",
       "publishedAt": "2026-12-07T22:45:31.000Z",
       "durationSec": 818,
-      "views": 60496,
+      "views": 60499,
       "likes": 1983,
       "comments": 669,
       "isShort": false
@@ -8803,7 +8805,7 @@
       "title": "IT'S A NIGHTMARE!",
       "publishedAt": "2026-12-07T22:30:21.000Z",
       "durationSec": 679,
-      "views": 10632,
+      "views": 10634,
       "likes": 391,
       "comments": 46,
       "isShort": false
@@ -8825,7 +8827,7 @@
       "title": "MONSTERS IDENTITY REVEALED",
       "publishedAt": "2026-12-07T21:05:29.000Z",
       "durationSec": 742,
-      "views": 108090,
+      "views": 108092,
       "likes": 4688,
       "comments": 888,
       "isShort": false
@@ -8847,7 +8849,7 @@
       "title": "THE WORLD IS ENDING",
       "publishedAt": "2026-12-07T19:30:47.000Z",
       "durationSec": 1012,
-      "views": 57844,
+      "views": 57848,
       "likes": 1692,
       "comments": 441,
       "isShort": false
@@ -8858,7 +8860,7 @@
       "title": "NYC WILL BURN!",
       "publishedAt": "2026-12-07T17:14:56.000Z",
       "durationSec": 970,
-      "views": 122938,
+      "views": 122945,
       "likes": 5637,
       "comments": 1149,
       "isShort": false
@@ -8869,7 +8871,7 @@
       "title": "THE LIBERALS ARE RAGING!",
       "publishedAt": "2026-12-04T22:09:08.000Z",
       "durationSec": 975,
-      "views": 48120,
+      "views": 48121,
       "likes": 1518,
       "comments": 92,
       "isShort": false
@@ -8891,8 +8893,8 @@
       "title": "THIS IS DEMONIC",
       "publishedAt": "2026-12-04T20:30:49.000Z",
       "durationSec": 666,
-      "views": 81497,
-      "likes": 2562,
+      "views": 81498,
+      "likes": 2561,
       "comments": 583,
       "isShort": false
     },
@@ -8902,7 +8904,7 @@
       "title": "AN EXPLOSIVE TURN!",
       "publishedAt": "2026-12-04T18:57:32.000Z",
       "durationSec": 910,
-      "views": 88255,
+      "views": 88256,
       "likes": 3923,
       "comments": 337,
       "isShort": false
@@ -8924,7 +8926,7 @@
       "title": "THIS IS INSANITY!",
       "publishedAt": "2026-12-04T00:35:16.000Z",
       "durationSec": 697,
-      "views": 91115,
+      "views": 91117,
       "likes": 2253,
       "comments": 625,
       "isShort": false
@@ -8957,8 +8959,8 @@
       "title": "FBI CALLED ON JENNIFER WELCH!",
       "publishedAt": "2026-12-03T21:14:34.000Z",
       "durationSec": 763,
-      "views": 203249,
-      "likes": 7695,
+      "views": 203257,
+      "likes": 7696,
       "comments": 873,
       "isShort": false
     },
@@ -8979,7 +8981,7 @@
       "title": "VICTORIA'S SECRET SHUTDOWN!?",
       "publishedAt": "2026-12-03T20:02:11.000Z",
       "durationSec": 613,
-      "views": 22670,
+      "views": 22671,
       "likes": 763,
       "comments": 83,
       "isShort": false
@@ -8990,7 +8992,7 @@
       "title": "THIS IS DISGRACEFUL!",
       "publishedAt": "2026-12-03T18:56:33.000Z",
       "durationSec": 872,
-      "views": 51488,
+      "views": 51489,
       "likes": 2258,
       "comments": 422,
       "isShort": false
@@ -9023,7 +9025,7 @@
       "title": "THIS IS REALLY BAD!",
       "publishedAt": "2026-12-02T22:16:32.000Z",
       "durationSec": 690,
-      "views": 135551,
+      "views": 135554,
       "likes": 4745,
       "comments": 1359,
       "isShort": false
@@ -9045,7 +9047,7 @@
       "title": "IT'S ALL FALLING APART!",
       "publishedAt": "2026-12-02T20:15:30.000Z",
       "durationSec": 762,
-      "views": 36206,
+      "views": 36207,
       "likes": 1000,
       "comments": 121,
       "isShort": false
@@ -9067,7 +9069,7 @@
       "title": "TWICH CEO FIRED! DAN CLANCY OUT!",
       "publishedAt": "2026-12-02T18:04:29.000Z",
       "durationSec": 677,
-      "views": 46439,
+      "views": 46441,
       "likes": 1542,
       "comments": 153,
       "isShort": false
@@ -9078,7 +9080,7 @@
       "title": "SHE IS PANICKING!",
       "publishedAt": "2026-12-02T16:54:30.000Z",
       "durationSec": 842,
-      "views": 52921,
+      "views": 52922,
       "likes": 2210,
       "comments": 202,
       "isShort": false
@@ -9100,7 +9102,7 @@
       "title": "HE SNAPPED!",
       "publishedAt": "2026-12-02T00:34:09.000Z",
       "durationSec": 782,
-      "views": 36411,
+      "views": 36413,
       "likes": 936,
       "comments": 109,
       "isShort": false
@@ -9144,7 +9146,7 @@
       "title": "UNHINGED SOCIAL WORKER GOES BERSERK",
       "publishedAt": "2026-12-01T21:38:51.000Z",
       "durationSec": 689,
-      "views": 39158,
+      "views": 39162,
       "likes": 1242,
       "comments": 207,
       "isShort": false
@@ -9155,7 +9157,7 @@
       "title": "THIS BACKLASH IS INSANE!",
       "publishedAt": "2026-12-01T21:05:12.000Z",
       "durationSec": 829,
-      "views": 49085,
+      "views": 49090,
       "likes": 1865,
       "comments": 300,
       "isShort": false
@@ -9166,7 +9168,7 @@
       "title": "THEY'RE MELTING DOWN!",
       "publishedAt": "2026-12-01T18:15:01.000Z",
       "durationSec": 836,
-      "views": 142418,
+      "views": 142421,
       "likes": 4485,
       "comments": 589,
       "isShort": false
@@ -9177,7 +9179,7 @@
       "title": "IT'S ALL FALLING APART!",
       "publishedAt": "2026-12-01T18:03:55.000Z",
       "durationSec": 687,
-      "views": 9367,
+      "views": 9368,
       "likes": 542,
       "comments": 117,
       "isShort": false
@@ -9265,7 +9267,7 @@
       "title": "Candace Owens BUSTED By Tim Pool!",
       "publishedAt": "2026-11-30T19:45:18.000Z",
       "durationSec": 733,
-      "views": 49084,
+      "views": 49085,
       "likes": 2080,
       "comments": 102,
       "isShort": false
@@ -9276,7 +9278,7 @@
       "title": "HE'S GONE INSANE!",
       "publishedAt": "2026-11-30T19:38:40.000Z",
       "durationSec": 815,
-      "views": 58766,
+      "views": 58767,
       "likes": 1828,
       "comments": 360,
       "isShort": false
@@ -9298,7 +9300,7 @@
       "title": "THIS IS BRUTAL!",
       "publishedAt": "2026-11-30T17:15:05.000Z",
       "durationSec": 879,
-      "views": 42100,
+      "views": 42101,
       "likes": 2108,
       "comments": 218,
       "isShort": false
@@ -9309,7 +9311,7 @@
       "title": "America ATTACKED! This Is WILD!",
       "publishedAt": "2026-11-30T14:15:20.000Z",
       "durationSec": 851,
-      "views": 115784,
+      "views": 115785,
       "likes": 3928,
       "comments": 289,
       "isShort": false
@@ -9320,7 +9322,7 @@
       "title": "Weather Channel DESTROYED Over INSANE Forecast Comments",
       "publishedAt": "2026-11-30T13:15:01.000Z",
       "durationSec": 745,
-      "views": 13139,
+      "views": 13140,
       "likes": 765,
       "comments": 130,
       "isShort": false
@@ -9342,7 +9344,7 @@
       "title": "THIS IS TOO FAR!",
       "publishedAt": "2026-11-27T18:55:52.000Z",
       "durationSec": 558,
-      "views": 44028,
+      "views": 44029,
       "likes": 1451,
       "comments": 146,
       "isShort": false
@@ -9353,7 +9355,7 @@
       "title": "NATIONAL SECURITY NIGHTMARE!",
       "publishedAt": "2026-11-27T18:15:19.000Z",
       "durationSec": 796,
-      "views": 48914,
+      "views": 48916,
       "likes": 1704,
       "comments": 376,
       "isShort": false
@@ -9364,7 +9366,7 @@
       "title": "THIS IS INSANE",
       "publishedAt": "2026-11-27T16:14:00.000Z",
       "durationSec": 867,
-      "views": 154925,
+      "views": 154926,
       "likes": 4505,
       "comments": 1427,
       "isShort": false
@@ -9375,8 +9377,8 @@
       "title": "SHE'S MELTING DOWN!",
       "publishedAt": "2026-11-25T22:00:06.000Z",
       "durationSec": 775,
-      "views": 98489,
-      "likes": 3466,
+      "views": 98492,
+      "likes": 3465,
       "comments": 337,
       "isShort": false
     },
@@ -9397,7 +9399,7 @@
       "title": "The USAID Files LEAK & It’s Insane!",
       "publishedAt": "2026-11-25T19:24:36.000Z",
       "durationSec": 841,
-      "views": 100790,
+      "views": 100791,
       "likes": 3881,
       "comments": 491,
       "isShort": false
@@ -9463,7 +9465,7 @@
       "title": "EBT SHUT OFF & FREELOADERS RAGE!",
       "publishedAt": "2026-11-24T22:09:40.000Z",
       "durationSec": 773,
-      "views": 169602,
+      "views": 169610,
       "likes": 5215,
       "comments": 1095,
       "isShort": false
@@ -9529,7 +9531,7 @@
       "title": "ITS WAY WORSE THAN WE THOUGHT",
       "publishedAt": "2026-11-24T01:45:08.000Z",
       "durationSec": 824,
-      "views": 73075,
+      "views": 73076,
       "likes": 2666,
       "comments": 310,
       "isShort": false
@@ -9566,7 +9568,7 @@
       "title": "Angry Joe RAGES Over GTA 6 Reviews & Gets HUMBLED",
       "publishedAt": "2026-11-23T23:00:25.000Z",
       "durationSec": 751,
-      "views": 26189,
+      "views": 26239,
       "likes": 479,
       "comments": 79,
       "isShort": false
@@ -9610,7 +9612,7 @@
       "title": "GTA 6 IS FREE ON PC!",
       "publishedAt": "2026-11-23T20:08:58.000Z",
       "durationSec": 698,
-      "views": 101735,
+      "views": 101746,
       "likes": 1667,
       "comments": 634,
       "isShort": false
@@ -9632,7 +9634,7 @@
       "title": "Candace Owens Gets LIFE DESTROYING News",
       "publishedAt": "2026-11-23T17:28:43.000Z",
       "durationSec": 854,
-      "views": 135594,
+      "views": 135597,
       "likes": 5336,
       "comments": 587,
       "isShort": false
@@ -9665,8 +9667,8 @@
       "title": "THEY GOT BLASTED!",
       "publishedAt": "2026-11-20T21:29:57.000Z",
       "durationSec": 864,
-      "views": 56242,
-      "likes": 1296,
+      "views": 56244,
+      "likes": 1295,
       "comments": 471,
       "isShort": false
     },
@@ -9676,8 +9678,8 @@
       "title": "HE'S FINISHED NOW!",
       "publishedAt": "2026-11-20T20:30:42.000Z",
       "durationSec": 621,
-      "views": 259538,
-      "likes": 5360,
+      "views": 259539,
+      "likes": 5359,
       "comments": 335,
       "isShort": false
     },
@@ -9710,7 +9712,7 @@
       "publishedAt": "2026-11-20T16:37:19.000Z",
       "durationSec": 778,
       "views": 109661,
-      "likes": 3684,
+      "likes": 3682,
       "comments": 1200,
       "isShort": false
     },
@@ -9720,7 +9722,7 @@
       "title": "SO NOW THEY TELL THE TRUTH!?",
       "publishedAt": "2026-11-20T00:54:53.000Z",
       "durationSec": 752,
-      "views": 94933,
+      "views": 94935,
       "likes": 2599,
       "comments": 209,
       "isShort": false
@@ -9742,7 +9744,7 @@
       "title": "Jennifer Welch HUMILATED Again By Piers Morgan!",
       "publishedAt": "2026-11-19T23:15:31.000Z",
       "durationSec": 889,
-      "views": 82058,
+      "views": 82059,
       "likes": 2988,
       "comments": 222,
       "isShort": false
@@ -9753,7 +9755,7 @@
       "title": "THIS IS OUTRAGEOUS!",
       "publishedAt": "2026-11-19T23:15:08.000Z",
       "durationSec": 650,
-      "views": 7869,
+      "views": 7870,
       "likes": 360,
       "comments": 46,
       "isShort": false
@@ -9786,8 +9788,8 @@
       "title": "GTA 6 MELTDOWN! Asmongold TheBurntPeanut RAGE Over ABSURD Gameplay & NO REFUNDS",
       "publishedAt": "2026-11-19T21:15:00.000Z",
       "durationSec": 877,
-      "views": 119750,
-      "likes": 2681,
+      "views": 119758,
+      "likes": 2680,
       "comments": 1085,
       "isShort": false
     },
@@ -9863,7 +9865,7 @@
       "title": "Brett Cooper Walks Away!",
       "publishedAt": "2026-11-18T22:09:03.000Z",
       "durationSec": 748,
-      "views": 57799,
+      "views": 57815,
       "likes": 2402,
       "comments": 499,
       "isShort": false
@@ -9896,7 +9898,7 @@
       "title": "PEOPLE ARE OUTRAGED!",
       "publishedAt": "2026-11-18T21:00:07.000Z",
       "durationSec": 765,
-      "views": 148017,
+      "views": 148018,
       "likes": 3460,
       "comments": 1260,
       "isShort": false
@@ -9918,7 +9920,7 @@
       "title": "THEY'RE ALL PANICKING!",
       "publishedAt": "2026-11-18T19:15:37.000Z",
       "durationSec": 942,
-      "views": 56054,
+      "views": 56056,
       "likes": 1644,
       "comments": 440,
       "isShort": false
@@ -9940,7 +9942,7 @@
       "title": "SHE'S GETTING DEPLATFORMED!",
       "publishedAt": "2026-11-18T17:15:02.000Z",
       "durationSec": 808,
-      "views": 170781,
+      "views": 170783,
       "likes": 6459,
       "comments": 287,
       "isShort": false
@@ -9951,7 +9953,7 @@
       "title": "Banks DRAINED In Seconds In New WARNING As Cell Phone Networks GO DOWN & More Cyber Attacks",
       "publishedAt": "2026-11-18T15:37:38.000Z",
       "durationSec": 824,
-      "views": 95820,
+      "views": 95821,
       "likes": 3299,
       "comments": 826,
       "isShort": false
@@ -10094,7 +10096,7 @@
       "title": "Ammo Company GOES WOKE & Immediately Regrets It!",
       "publishedAt": "2026-11-16T22:30:23.000Z",
       "durationSec": 767,
-      "views": 113697,
+      "views": 113698,
       "likes": 3338,
       "comments": 375,
       "isShort": false
@@ -10105,7 +10107,7 @@
       "title": "THE END IS NIGH!",
       "publishedAt": "2026-11-16T22:24:52.000Z",
       "durationSec": 794,
-      "views": 225899,
+      "views": 225900,
       "likes": 5447,
       "comments": 1167,
       "isShort": false
@@ -10116,7 +10118,7 @@
       "title": "Dunkin Donuts BOYCOTT Goes NUCLEAR After INSULTING 70% Of Customers",
       "publishedAt": "2026-11-16T21:00:06.000Z",
       "durationSec": 667,
-      "views": 408143,
+      "views": 408148,
       "likes": 10813,
       "comments": 442,
       "isShort": false
@@ -10248,7 +10250,7 @@
       "publishedAt": "2026-11-13T23:17:12.000Z",
       "durationSec": 923,
       "views": 74606,
-      "likes": 3030,
+      "likes": 3029,
       "comments": 722,
       "isShort": false
     },
@@ -10297,8 +10299,8 @@
       "title": "SOMETHING TERRIBLE IS COMING!",
       "publishedAt": "2026-11-13T18:45:22.000Z",
       "durationSec": 800,
-      "views": 161953,
-      "likes": 7232,
+      "views": 161954,
+      "likes": 7231,
       "comments": 2037,
       "isShort": false
     },
@@ -10309,7 +10311,7 @@
       "publishedAt": "2026-11-13T15:42:24.000Z",
       "durationSec": 927,
       "views": 47104,
-      "likes": 1879,
+      "likes": 1878,
       "comments": 209,
       "isShort": false
     },
@@ -10384,7 +10386,7 @@
       "title": "It Just Got Worse For Jennifer Welch , Views Collapse , She's Now Blacklisted And Freaking Out!",
       "publishedAt": "2026-11-13T00:00:32.000Z",
       "durationSec": 784,
-      "views": 199478,
+      "views": 199486,
       "likes": 8703,
       "comments": 506,
       "isShort": false
@@ -10396,7 +10398,7 @@
       "publishedAt": "2026-11-12T22:25:33.000Z",
       "durationSec": 723,
       "views": 114094,
-      "likes": 4145,
+      "likes": 4144,
       "comments": 624,
       "isShort": false
     },
@@ -10504,7 +10506,7 @@
       "title": "Entitled GHETTO Chic FORCES Entire Plane To De-Board & Has Instant Regret!",
       "publishedAt": "2026-11-12T15:33:27.000Z",
       "durationSec": 711,
-      "views": 88153,
+      "views": 88154,
       "likes": 2985,
       "comments": 328,
       "isShort": false
@@ -10591,7 +10593,7 @@
       "title": "Carnival Cruise MAX BLACK Fatigue With New Policy",
       "publishedAt": "2026-11-11T22:30:31.000Z",
       "durationSec": 775,
-      "views": 117587,
+      "views": 117593,
       "likes": 4023,
       "comments": 532,
       "isShort": false
@@ -10687,8 +10689,8 @@
       "title": "HIS CAREER IS OVER!",
       "publishedAt": "2026-11-11T17:48:11.000Z",
       "durationSec": 901,
-      "views": 263159,
-      "likes": 7614,
+      "views": 263160,
+      "likes": 7613,
       "comments": 1149,
       "isShort": false
     },
@@ -10774,8 +10776,8 @@
       "title": "Jennifer Welch MELTDOWN Live As She Offers INSANE Cope!",
       "publishedAt": "2026-11-10T23:18:25.000Z",
       "durationSec": 822,
-      "views": 158133,
-      "likes": 5415,
+      "views": 158138,
+      "likes": 5414,
       "comments": 530,
       "isShort": false
     },
@@ -10810,7 +10812,7 @@
       "publishedAt": "2026-11-10T21:41:52.000Z",
       "durationSec": 757,
       "views": 57733,
-      "likes": 2305,
+      "likes": 2304,
       "comments": 480,
       "isShort": false
     },
@@ -10903,7 +10905,7 @@
       "title": "Ilhan Omar Makes A HUGE Mistake & Trump Goes BERSERK After TRUTH Of Midterm BETRAYL By Own Staff",
       "publishedAt": "2026-11-10T14:54:03.000Z",
       "durationSec": 822,
-      "views": 86603,
+      "views": 86604,
       "likes": 3259,
       "comments": 604,
       "isShort": false
@@ -11047,7 +11049,7 @@
       "title": "Trump Shares BOMBSHELL Evidence On Midterm Elections & The Left Is FREAKING OUT!",
       "publishedAt": "2026-11-09T20:15:14.000Z",
       "durationSec": 846,
-      "views": 166769,
+      "views": 166773,
       "likes": 8252,
       "comments": 1610,
       "isShort": false
@@ -11069,7 +11071,7 @@
       "title": "IT GOT WAY WORSE!",
       "publishedAt": "2026-11-09T17:43:16.000Z",
       "durationSec": 890,
-      "views": 400238,
+      "views": 400239,
       "likes": 10142,
       "comments": 1500,
       "isShort": false
@@ -11254,7 +11256,7 @@
       "title": "Tucker Carlson INSANE Attack On The Right BACKFIRES!",
       "publishedAt": "2026-11-07T21:45:08.000Z",
       "durationSec": 714,
-      "views": 19858,
+      "views": 19859,
       "likes": 964,
       "comments": 282,
       "isShort": false
@@ -11428,8 +11430,8 @@
       "title": "Midterm BOMBSHELL 20 MILLION Democrat Votes Questioned!",
       "publishedAt": "2026-11-06T20:15:09.000Z",
       "durationSec": 782,
-      "views": 253115,
-      "likes": 16551,
+      "views": 253116,
+      "likes": 16550,
       "comments": 2340,
       "isShort": false
     },
@@ -11462,7 +11464,7 @@
       "publishedAt": "2026-11-06T18:01:50.000Z",
       "durationSec": 811,
       "views": 132208,
-      "likes": 5396,
+      "likes": 5395,
       "comments": 1049,
       "isShort": false
     },
@@ -11598,7 +11600,7 @@
       "title": "Harassed Red Baron Pizza Guy SPEAKS & Gives AMAZING Update!",
       "publishedAt": "2026-11-05T22:15:08.000Z",
       "durationSec": 623,
-      "views": 41142,
+      "views": 41143,
       "likes": 1855,
       "comments": 127,
       "isShort": false
@@ -11836,7 +11838,7 @@
       "title": "WE'RE DOOMED NOW!",
       "publishedAt": "2026-11-04T20:19:53.000Z",
       "durationSec": 890,
-      "views": 69003,
+      "views": 69004,
       "likes": 2217,
       "comments": 1074,
       "isShort": false
@@ -11858,7 +11860,7 @@
       "title": "JD Vance Just WENT NUCLEAR Over Midterms & Changed EVERYTHING!",
       "publishedAt": "2026-11-04T18:30:15.000Z",
       "durationSec": 817,
-      "views": 139495,
+      "views": 139496,
       "likes": 5138,
       "comments": 2190,
       "isShort": false
@@ -11918,7 +11920,7 @@
       "publishedAt": "2026-11-04T04:56:48.000Z",
       "durationSec": 1263,
       "views": 230185,
-      "likes": 11276,
+      "likes": 11275,
       "comments": 7610,
       "isShort": false
     },
@@ -12060,7 +12062,7 @@
       "publishedAt": "2026-11-03T19:45:15.000Z",
       "durationSec": 825,
       "views": 98018,
-      "likes": 3557,
+      "likes": 3556,
       "comments": 587,
       "isShort": false
     },
@@ -12081,8 +12083,8 @@
       "title": "Democrats FREAK OUT As Midterm RED WAVE Hits & Polling All Wrong",
       "publishedAt": "2026-11-03T17:45:12.000Z",
       "durationSec": 824,
-      "views": 176431,
-      "likes": 7988,
+      "views": 176434,
+      "likes": 7986,
       "comments": 1179,
       "isShort": false
     },
@@ -12103,9 +12105,9 @@
       "title": "The BRUTAL Truth Revealed In Learjet Crash BLAMED On Trump",
       "publishedAt": "2026-11-03T15:33:20.000Z",
       "durationSec": 886,
-      "views": 96089,
+      "views": 96091,
       "likes": 4363,
-      "comments": 711,
+      "comments": 710,
       "isShort": false
     },
     {
@@ -12265,7 +12267,7 @@
       "publishedAt": "2026-11-02T22:15:28.000Z",
       "durationSec": 828,
       "views": 79971,
-      "likes": 3292,
+      "likes": 3291,
       "comments": 665,
       "isShort": false
     },
@@ -12287,7 +12289,7 @@
       "publishedAt": "2026-11-02T20:15:12.000Z",
       "durationSec": 1072,
       "views": 111490,
-      "likes": 4880,
+      "likes": 4879,
       "comments": 1303,
       "isShort": false
     },
@@ -12319,7 +12321,7 @@
       "title": "Ilhan Omar THREATENS Americans In UNHINGED Post & MORE Fraud Revealed",
       "publishedAt": "2026-11-02T17:15:08.000Z",
       "durationSec": 763,
-      "views": 160677,
+      "views": 160678,
       "likes": 9910,
       "comments": 746,
       "isShort": false
@@ -12331,7 +12333,7 @@
       "publishedAt": "2026-11-02T14:44:18.000Z",
       "durationSec": 844,
       "views": 123840,
-      "likes": 5599,
+      "likes": 5598,
       "comments": 1393,
       "isShort": false
     },

@@ -1,7 +1,7 @@
 {
  "_note": "Resolved unavailability reason per removed video, from YouTube watch-page playabilityStatus.",
  "_method": "watch-page playabilityStatus scrape",
- "_generated": "2026-12-28",
+ "_generated": "2026-12-31",
  "reasons": {
   "tM97PVvD2KA": {
    "reason": "deleted",
@@ -189,7 +189,7 @@
   },
   "f8PZi7JD8Jc": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:42.845Z"
+   "checked": "2026-12-31T10:33:42.665Z"
   },
   "aU0BjEa2qYY": {
    "reason": "private",
@@ -553,11 +553,11 @@
   },
   "rr3uvRjGJRQ": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:41.284Z"
+   "checked": "2026-12-31T10:33:41.114Z"
   },
   "TaAXW2XiDQ0": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:44.394Z"
+   "checked": "2026-12-31T10:33:44.165Z"
   },
   "rF52mMITSjI": {
    "reason": "deleted",
@@ -589,7 +589,7 @@
   },
   "3_KabLseCXw": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:38.166Z"
+   "checked": "2026-12-31T10:33:38.070Z"
   },
   "19uMUwYYNgs": {
    "reason": "unlisted",
@@ -601,11 +601,11 @@
   },
   "6Z3Zen-Vv5U": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:36.570Z"
+   "checked": "2026-12-31T10:33:36.544Z"
   },
   "NPJoESiC2_M": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:45.939Z"
+   "checked": "2026-12-31T10:33:45.685Z"
   },
   "DkuNwRA_GWk": {
    "reason": "deleted",
@@ -621,11 +621,11 @@
   },
   "FrxvCnIhLFE": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:39.726Z"
+   "checked": "2026-12-31T10:33:39.586Z"
   },
   "teh3DsFempY": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:35.007Z"
+   "checked": "2026-12-31T10:33:35.008Z"
   },
   "X1mrA4Quc9U": {
    "reason": "deleted",
@@ -657,7 +657,7 @@
   },
   "Af3ykEYPrMM": {
    "reason": "unavailable",
-   "checked": "2026-12-28T23:38:33.433Z"
+   "checked": "2026-12-31T10:33:33.490Z"
   },
   "Zu8Fjf05KWE": {
    "reason": "deleted",
@@ -13218,6 +13218,10 @@
   "zY9O5pUjbvs": {
    "reason": "unlisted",
    "checked": "2026-12-15T18:48:36.496Z"
+  },
+  "_BAForsGYMw": {
+   "reason": "private",
+   "checked": "2026-12-31T10:33:31.968Z"
   }
  }
 }
