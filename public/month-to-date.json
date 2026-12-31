@@ -1,14 +1,14 @@
 {
  "_note": "Comparators for the in-progress month, taken at the same point of the previous month and of the same month a year ago, so the Overview can compare like with like while a month is still running. prev is recomputed from the snapshot dump nearest to one calendar month before the live reading, with the page's own formulas; yoy has no dump and carries only the publish-date and duration figures. Built by scripts/build-month-to-date.js.",
- "generated": "2026-12-31T18:37:07.305Z",
+ "generated": "2026-12-31T20:54:19.223Z",
  "month": "2026-12",
  "dom": 31,
- "liveAt": "2026-12-31T18:35:24.818Z",
+ "liveAt": "2026-12-31T20:52:21.603Z",
  "prev": {
   "month": "2026-11",
   "asOf": "2026-11-30T15:12:36.563Z",
   "dump": "2026-11-30-PM.json.gz",
-  "offsetHours": 3.4
+  "offsetHours": 5.7
  },
  "yoy": {
   "month": "2025-12",
@@ -38,7 +38,7 @@
     }
    },
    "yoy": {
-    "n": 126,
+    "n": 129,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -46,7 +46,7 @@
     "lv": null,
     "comments": null,
     "avglen": 12.4,
-    "runtime": 49.1,
+    "runtime": 50.5,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
@@ -80,7 +80,7 @@
     }
    },
    "yoy": {
-    "n": 82,
+    "n": 83,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -88,7 +88,7 @@
     "lv": null,
     "comments": null,
     "avglen": 12.3,
-    "runtime": 17.1,
+    "runtime": 17.3,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
@@ -122,7 +122,7 @@
     }
    },
    "yoy": {
-    "n": 20,
+    "n": 21,
     "tot": null,
     "med": null,
     "engaged": null,
@@ -130,7 +130,7 @@
     "lv": null,
     "comments": null,
     "avglen": 11.3,
-    "runtime": 4,
+    "runtime": 4.2,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
@@ -248,15 +248,15 @@
     }
    },
    "yoy": {
-    "n": 23,
+    "n": 24,
     "tot": null,
     "med": null,
     "engaged": null,
     "engagedMed": null,
     "lv": null,
     "comments": null,
-    "avglen": 74.7,
-    "runtime": 27.9,
+    "avglen": 74.4,
+    "runtime": 28.9,
     "lrevlo": null,
     "lrevhi": null,
     "srevlo": null,
