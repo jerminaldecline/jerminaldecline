@@ -1,4 +1,4 @@
-# Topic candidates — 2026-12-31
+# Topic candidates — 2027-01-01
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,19 +6,17 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 12 recent videos, 155 baseline videos
+Pool: 15 recent videos, 155 baseline videos
 
 ### Cluster 1: `store`
 
-- **Recent saturation:** 5/12 videos (**42%**)
-- **Baseline saturation:** 10/155 videos (6%)
-- **Spike ratio:** 6.2x
-- **Related terms:** `store`, `down`
+- **Recent saturation:** 4/15 videos (**27%**)
+- **Baseline saturation:** 0/155 videos (0%)
+- **Spike ratio:** 83.2x
+- **Related terms:** `store`
 - **Sample recent videos:**
   - 2026-12-30 — _THEY FOUND OUT!_  
     He Grabbed a Man in the Middle of the Store. It Was All on Camera.
-  - 2026-12-29 — _SHE'S FINISHED NOW!_  
-    Jennifer Welch DOUBLES DOWN on Erika Kirk in Wild CNN Interview
   - 2026-12-29 — _THIS CAN'T KEEP HAPPENING!_  
     Oregon Officer Fatally Shot Katie Timmerman. Investigators Say She Was UNARMED
   - 2026-12-29 — _Walmart In HUGE Trouble!_  
@@ -28,9 +26,9 @@ Pool: 12 recent videos, 155 baseline videos
 
 ### Cluster 2: `say`
 
-- **Recent saturation:** 3/12 videos (**25%**)
+- **Recent saturation:** 3/15 videos (**20%**)
 - **Baseline saturation:** 4/155 videos (3%)
-- **Spike ratio:** 8.7x
+- **Spike ratio:** 6.9x
 - **Related terms:** `say`
 - **Sample recent videos:**
   - 2026-12-29 — _SHE'S FINISHED NOW!_  
