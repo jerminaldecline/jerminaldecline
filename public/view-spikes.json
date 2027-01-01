@@ -2,8 +2,8 @@
   "_note": "Anomalous view-velocity spikes on aged long-form videos NOT in ad-videos.json. A spike is an anomaly (possible undisclosed ad, off-platform promotion, or news/viral resurface), NOT a confirmed paid ad.",
   "window": {
     "from": "2026-06-11-PM",
-    "to": "2026-12-31-AM",
-    "snapshots": 400
+    "to": "2027-01-01-AM",
+    "snapshots": 402
   },
   "params": {
     "MIN_AGE_DAYS": 7,
@@ -32,6 +32,12 @@
       "spikeStartDate": "2026-08-10-AM"
     },
     {
+      "id": "Sr0WmHdxJvs",
+      "title": "Movie Theatre Black Fatigue Backfire!",
+      "estPromotedViews": 13828,
+      "spikeStartDate": "2026-12-31-AM"
+    },
+    {
       "id": "7Mg87BPII_4",
       "title": "WALMART ACTUALLY DID IT",
       "estPromotedViews": 9643,
@@ -40,14 +46,8 @@
     {
       "id": "PtPh0jS3RuM",
       "title": "CUSTOMERS ARE FURIOUS!",
-      "estPromotedViews": 4096,
+      "estPromotedViews": 4097,
       "spikeStartDate": "2026-12-20-PM"
-    },
-    {
-      "id": "Sr0WmHdxJvs",
-      "title": "Movie Theatre Black Fatigue Backfire!",
-      "estPromotedViews": 2952,
-      "spikeStartDate": "2026-12-17-AM"
     },
     {
       "id": "TYPV_Ej1ND4",
@@ -66,6 +66,12 @@
       "title": "THIS IS REALLY BAD!",
       "estPromotedViews": 989,
       "spikeStartDate": "2026-12-17-AM"
+    },
+    {
+      "id": "qNh4Ut-mCec",
+      "title": "Woke Restaurant DESTROYED For Charging RACISM TAX While Charging INSANE Prices!",
+      "estPromotedViews": 864,
+      "spikeStartDate": "2026-12-30-PM"
     }
   ],
   "spikes": [
@@ -1685,6 +1691,14 @@
         [
           "2026-12-31-AM",
           124437
+        ],
+        [
+          "2026-12-31-PM",
+          124438
+        ],
+        [
+          "2027-01-01-AM",
+          124438
         ]
       ]
     },
@@ -3304,6 +3318,14 @@
         [
           "2026-12-31-AM",
           85564
+        ],
+        [
+          "2026-12-31-PM",
+          85581
+        ],
+        [
+          "2027-01-01-AM",
+          85584
         ]
       ]
     },
@@ -4923,6 +4945,14 @@
         [
           "2026-12-31-AM",
           270564
+        ],
+        [
+          "2026-12-31-PM",
+          270566
+        ],
+        [
+          "2027-01-01-AM",
+          270572
         ]
       ]
     },
@@ -4937,9 +4967,9 @@
       "peakPerDay": 3242,
       "ratio": 3242,
       "spikeStartDate": "2026-12-27-AM",
-      "elevatedSnapshots": 8,
+      "elevatedSnapshots": 10,
       "status": "sustained",
-      "estPromotedViews": 6717,
+      "estPromotedViews": 7801,
       "topic": "Charlie Kirk",
       "newsLikely": false,
       "series": [
@@ -6542,6 +6572,14 @@
         [
           "2026-12-31-AM",
           333764
+        ],
+        [
+          "2026-12-31-PM",
+          334354
+        ],
+        [
+          "2027-01-01-AM",
+          334848
         ]
       ]
     },
@@ -8160,6 +8198,14 @@
         ],
         [
           "2026-12-31-AM",
+          238753
+        ],
+        [
+          "2026-12-31-PM",
+          238753
+        ],
+        [
+          "2027-01-01-AM",
           238753
         ]
       ]
@@ -9780,6 +9826,14 @@
         [
           "2026-12-31-AM",
           252347
+        ],
+        [
+          "2026-12-31-PM",
+          252348
+        ],
+        [
+          "2027-01-01-AM",
+          252349
         ]
       ]
     },
@@ -10838,6 +10892,14 @@
         ],
         [
           "2026-12-31-AM",
+          34480
+        ],
+        [
+          "2026-12-31-PM",
+          34480
+        ],
+        [
+          "2027-01-01-AM",
           34480
         ]
       ]
@@ -12458,6 +12520,14 @@
         [
           "2026-12-31-AM",
           102227
+        ],
+        [
+          "2026-12-31-PM",
+          102234
+        ],
+        [
+          "2027-01-01-AM",
+          102239
         ]
       ]
     },
@@ -14077,6 +14147,14 @@
         [
           "2026-12-31-AM",
           140423
+        ],
+        [
+          "2026-12-31-PM",
+          140443
+        ],
+        [
+          "2027-01-01-AM",
+          140447
         ]
       ]
     },
@@ -15327,6 +15405,14 @@
         ],
         [
           "2026-12-31-AM",
+          32224
+        ],
+        [
+          "2026-12-31-PM",
+          32224
+        ],
+        [
+          "2027-01-01-AM",
           32224
         ]
       ]
@@ -16947,6 +17033,14 @@
         [
           "2026-12-31-AM",
           128135
+        ],
+        [
+          "2026-12-31-PM",
+          128244
+        ],
+        [
+          "2027-01-01-AM",
+          128278
         ]
       ]
     },
@@ -17901,6 +17995,14 @@
         ],
         [
           "2026-12-31-AM",
+          173425
+        ],
+        [
+          "2026-12-31-PM",
+          173425
+        ],
+        [
+          "2027-01-01-AM",
           173425
         ]
       ]
@@ -19136,6 +19238,14 @@
         ],
         [
           "2026-12-31-AM",
+          72805
+        ],
+        [
+          "2026-12-31-PM",
+          72805
+        ],
+        [
+          "2027-01-01-AM",
           72805
         ]
       ]
@@ -20756,6 +20866,14 @@
         [
           "2026-12-31-AM",
           193554
+        ],
+        [
+          "2026-12-31-PM",
+          193687
+        ],
+        [
+          "2027-01-01-AM",
+          193765
         ]
       ]
     },
@@ -21166,6 +21284,14 @@
         ],
         [
           "2026-12-31-AM",
+          28134
+        ],
+        [
+          "2026-12-31-PM",
+          28134
+        ],
+        [
+          "2027-01-01-AM",
           28134
         ]
       ]
@@ -22034,6 +22160,14 @@
         [
           "2026-12-31-AM",
           215517
+        ],
+        [
+          "2026-12-31-PM",
+          215517
+        ],
+        [
+          "2027-01-01-AM",
+          215517
         ]
       ]
     },
@@ -22241,6 +22375,14 @@
         [
           "2026-12-31-AM",
           57844
+        ],
+        [
+          "2026-12-31-PM",
+          57848
+        ],
+        [
+          "2027-01-01-AM",
+          57851
         ]
       ]
     },
@@ -23267,6 +23409,14 @@
         ],
         [
           "2026-12-31-AM",
+          53809
+        ],
+        [
+          "2026-12-31-PM",
+          53809
+        ],
+        [
+          "2027-01-01-AM",
           53809
         ]
       ]
@@ -24447,6 +24597,14 @@
         [
           "2026-12-31-AM",
           103445
+        ],
+        [
+          "2026-12-31-PM",
+          103445
+        ],
+        [
+          "2027-01-01-AM",
+          103445
         ]
       ]
     },
@@ -24457,13 +24615,13 @@
       "channel": "TheQuartering",
       "publishedAt": "2026-12-01T23:15:13.000Z",
       "ageDaysAtSpike": 18.5,
-      "baselinePerDay": 9,
+      "baselinePerDay": 4,
       "peakPerDay": 600,
-      "ratio": 66.7,
+      "ratio": 150,
       "spikeStartDate": "2026-12-19-PM",
       "elevatedSnapshots": 2,
       "status": "sustained",
-      "estPromotedViews": 530,
+      "estPromotedViews": 535,
       "topic": null,
       "newsLikely": false,
       "series": [
@@ -24693,6 +24851,14 @@
         ],
         [
           "2026-12-31-AM",
+          76683
+        ],
+        [
+          "2026-12-31-PM",
+          76683
+        ],
+        [
+          "2027-01-01-AM",
           76683
         ]
       ]
@@ -25529,6 +25695,14 @@
         [
           "2026-12-31-AM",
           134467
+        ],
+        [
+          "2026-12-31-PM",
+          134468
+        ],
+        [
+          "2027-01-01-AM",
+          134468
         ]
       ]
     }
