@@ -313,7 +313,11 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
 #unitPanel,#controls,#statements,#assume{scroll-margin-top:1rem}
 #unitTabs{gap:.3rem}
 #unitTabs button{border-radius:7px;margin:0;padding:.4rem .65rem}
-.kpi-tabs [data-cost]{padding:.37rem .52rem;font-size:.74rem}
+.supplier-caption{display:inline-flex;align-items:center}
+.supplier-info{position:relative;width:18px;height:18px;padding:0;background:transparent;color:var(--label);border-color:currentColor;margin-left:.45rem}
+.supplier-info::after{content:"";position:absolute;inset:-4px}
+.supplier-info:hover,.supplier-info:focus-visible{color:var(--accent)}
+.kpi-tabs .seg button[data-cost]{padding:.37rem .52rem;font-size:.74rem;white-space:normal;text-wrap:balance}
 .unit-metrics{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface-2);border-radius:10px;padding:.95rem 0;margin-top:.85rem}
 .unit-metrics div{padding:0 1.15rem;color:var(--label);font-size:.78rem;border-left:1px solid var(--border)}
 .unit-metrics div:first-child{border:0}
@@ -488,8 +492,8 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
     <div class="panel-body" id="assumeBody" inert><div class="panel-inner">
     <div class="tbl-wrap"><table class="assume-tbl"><thead><tr><th>Input</th><th>Value used</th><th>Basis and source</th><th>Evidence</th></tr></thead><tbody>
       <tr><td>Stock and listing prices</td><td>Amazon listings tracked every few days</td><td>We estimate prices between readings and assume each unit leaving was sold. Sudden drops are excluded by default. <a href="#notesPanel">How we count</a></td><td>Observations and estimates</td></tr>
-      <tr id="assume-supplier"><td>12 K-Cups · boxed</td><td>$7.60 per box</td><td><a href="https://printedkcup.com/pages/plc-cartons" target="_blank" rel="noopener">Private Label Coffee</a> lists a finished carton with coffee, printed lids and a label at 432 boxes. This is the default comparison.</td><td>Supplier benchmark</td></tr>
-      <tr><td>12 K-Cups · co-packed</td><td>$5.92 per box</td><td><a href="https://www.peacemakercoffeecompany.com/_files/ugd/f02a0c_2c793094bad5442bb4d334c709b98bda.pdf" target="_blank" rel="noopener">Peacemaker, 10 Apr 2026</a>. At 5,000 pods or more we use 12 × $0.35 including coffee, $1.058 for a printed box and $0.66 for lids. The lid line disagrees with its order total, so we use $275 for 5,000 repeat lids. We calculate with $5.918 before rounding. This option changes only 12-packs.</td><td>Cost estimate</td></tr>
+      <tr id="assume-supplier"><td>12 K-Cups · Standard wholesale</td><td>$7.60 per box</td><td><a href="https://printedkcup.com/pages/plc-cartons" target="_blank" rel="noopener">Private Label Coffee</a> lists this price for an order of 432 finished boxes (5,184 pods), including coffee, printed lids and a label. This is the default comparison.</td><td>Supplier benchmark</td></tr>
+      <tr><td>12 K-Cups · Volume pricing</td><td>$5.92 per box</td><td><a href="https://www.peacemakercoffeecompany.com/_files/ugd/f02a0c_2c793094bad5442bb4d334c709b98bda.pdf" target="_blank" rel="noopener">Peacemaker, 10 Apr 2026</a>. At 5,000 pods or more we use 12 × $0.35 including coffee, $1.058 for a printed box and $0.66 for lids. The lid line disagrees with its order total, so we use $275 for 5,000 repeat lids. We calculate with $5.918 before rounding. This option changes only 12-packs.</td><td>Cost estimate</td></tr>
       <tr><td>12 oz and 5 lb coffee bags</td><td>$8.25 and $52.25</td><td><a href="https://printedkcup.com/pages/plc-bags" target="_blank" rel="noopener">Private Label Coffee</a> lists these prices for 25 or more cases of standard or flavoured coffee in labelled bags. We apply the same price across blends of each size.</td><td>Supplier benchmark</td></tr>
       <tr><td>24 K-Cups</td><td>$13.30</td><td><a href="https://printedkcup.com/pages/plc-cartons" target="_blank" rel="noopener">Private Label Coffee</a> lists a finished carton at 216 boxes. A variety pack may cost more.</td><td>Supplier benchmark</td></tr>
       <tr><td>Cocoa and Kona</td><td>$5 for 12 oz cocoa · $12 for 7 oz Kona</td><td>No matching supplier price verified for either product. These provisional costs stay the same in both scenarios.</td><td>Assumptions</td></tr>
@@ -961,7 +965,7 @@ function renderUnit(c,A){
   const stamp=c.days[c.days.length-1];
   document.getElementById('unitSub').textContent=`${dateSpan(A.days)} · ${fmtU(units)} units leaving · ${fmtM(storage)} estimated storage`;
   const summary=document.getElementById('unitSummary');
-  summary.innerHTML=`${state.unit==='12-pack'?`<div class="kpi-tabs"><a href="#assume-supplier">Cost per 12-pack</a> ${supplierButtons()}</div>`:''}<div class="unit-metrics">
+  summary.innerHTML=`${state.unit==='12-pack'?supplierSelector():''}<div class="unit-metrics">
     <div>Supplier cost<b>${fmtP(buy)}</b></div>
     <div>Break-even cost<b>${money(limit)}</b></div>
     <div>Contribution / unit<b>${average==null?'—':signed(average)}</b></div>
@@ -1048,9 +1052,17 @@ function deltaHtml(curV, prevV){
 }
 
 const BULK_TIP=`Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. A listing emptied in one go at full price, down to its last few units, is judged on the same test from five units up; emptied at a discount, it is a clearance and stays counted. Where the three weeks before are missing, the fortnight after stands in. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures; whatever did not come back stays set aside if it is still a sudden drop in its own right.`;   // same text as the chart legend's "Left in one go" tip
-function supplierButtons(){
-  const options=[['packed','Boxed',PACKED['12-pack']],['parts','Co-packed',CO_PACK]];
-  return `<span class="seg" role="group" aria-label="Supplier cost per 12-pack">${options.map(([k,l,p])=>`<button type="button" data-cost="${k}" aria-pressed="${state.cost===k}">${l} ${fmtP(p)}</button>`).join('')}</span>`;
+function supplierSelector(){
+  const options=[['packed','Standard wholesale',PACKED['12-pack']],['parts','Volume pricing',CO_PACK]];
+  const help=esc(`Standard wholesale is the price per finished 12-pack for an order of 432 boxes (5,184 pods).
+
+Volume pricing adds up 12 filled pods, printed lids and a box using another supplier’s rates for 5,000+ pods.
+
+Both are estimates. Coffee Brand Coffee’s actual cost is unknown.`);
+  return `<div class="kpi-tabs">
+    <span class="supplier-caption"><a href="#assume-supplier">Cost per 12-pack</a><button type="button" class="info supplier-info" aria-label="How the two 12-pack costs are estimated" aria-description="${help}" data-tip="${help}">i</button></span>
+    <span class="seg" role="group" aria-label="Supplier cost per 12-pack">${options.map(([k,l,p])=>`<button type="button" data-cost="${k}" aria-pressed="${state.cost===k}">${l} ${fmtP(p)}</button>`).join('')}</span>
+  </div>`;
 }
 function renderKpis(c,A,P){
   const nd=A.days.length, cd=nd, units=A.units, gross=A.grossAll, net=A.netAll;
@@ -1064,7 +1076,7 @@ function renderKpis(c,A,P){
   const valTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Asking price basis"><button type="button" data-val="usual" aria-pressed="${!valNow}">Usual</button><button type="button" data-val="now" aria-pressed="${valNow}">Current</button></span><span class="word">price</span></div>`;
   // In-card controls: each assumption sits on the card it drives, re-rendered with it (clicks are delegated from the grid).
   const bulkRow=moved?`<label class="kpi-check"><input type="checkbox" data-bulk${state.bulk?' checked':''}> include the ${fmtU(moved)} left in one <span class="nw">go<i class="info" data-tip="${BULK_TIP}">i</i></span></label>`:'';
-  const costTabs=`<div class="kpi-tabs"><a href="#assume-supplier">Cost per 12-pack</a>${supplierButtons()}</div>`;
+  const costTabs=supplierSelector();
   // The contribution card names its own period, so the number is never read without one.
   const periodPill=nd?`<div class="kpi-period">${state.period?`Last ${state.period} days`:'All time'} · ${dateSpan(A.days)}</div>`:'';
   const storeTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Storage season"><button type="button" data-store="base" aria-pressed="${state.store==='base'}">Jan–Sep</button><button type="button" data-store="peak" aria-pressed="${state.store==='peak'}">Oct–Dec</button></span><span class="word">rate</span></div>`;
@@ -1423,11 +1435,23 @@ function wire(){
   const saleList=document.getElementById('saleList');
   saleList.addEventListener('click',e=>{ const row=e.target.closest('.sale-row'); if(row) select(row.dataset.id); });
   saleList.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ const row=e.target.closest('.sale-row'); if(row){ e.preventDefault(); select(row.dataset.id); } } });
-  // tooltip: hover on pointer devices, tap on touch
+  // Tooltips follow the pointer. Keep the 12-pack explanation anchored to its button.
   const tip=document.getElementById('tip');
   const show=e=>{ const t=e.target.closest&&e.target.closest('[data-tip]'); if(!t){ tip.style.display='none'; return; }
     tip.textContent=t.getAttribute('data-tip'); tip.style.display='block';
-    const w=tip.offsetWidth, h=tip.offsetHeight; let x=e.clientX+14, y=e.clientY+14; if(x+w>innerWidth-8) x=e.clientX-w-14; if(y+h>innerHeight-8) y=e.clientY-h-14; tip.style.left=Math.max(4,x)+'px'; tip.style.top=Math.max(4,y)+'px'; };
+    const w=tip.offsetWidth, h=tip.offsetHeight;
+    if(t.matches('.supplier-info')){
+      const r=t.getBoundingClientRect(), group=t.closest('.kpi-tabs').getBoundingClientRect();
+      tip.style.left=Math.max(8,Math.min(r.left+(r.width-w)/2,innerWidth-w-8))+'px';
+      const y=group.top>=h+16?group.top-h-8:group.bottom+8;
+      tip.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px';
+      return;
+    }
+    let x=e.clientX+14, y=e.clientY+14; if(x+w>innerWidth-8) x=e.clientX-w-14; if(y+h>innerHeight-8) y=e.clientY-h-14; tip.style.left=Math.max(4,x)+'px'; tip.style.top=Math.max(4,y)+'px'; };
+  document.addEventListener('focusin',e=>{ if(e.target.matches('.supplier-info')) show(e); });
+  document.addEventListener('click',e=>{ if(e.target.matches('.supplier-info')) show(e); });
+  document.addEventListener('focusout',e=>{ if(e.target.matches('.supplier-info')) tip.style.display='none'; });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') tip.style.display='none'; });
   document.addEventListener('mousemove',show);
   document.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') show(e); });
   document.addEventListener('scroll',()=>{tip.style.display='none'},{passive:true});
