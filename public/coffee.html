@@ -151,6 +151,43 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .legend{display:flex;flex-wrap:wrap;gap:0.3rem 1rem;font-size:0.76rem;color:var(--text-muted);align-items:center}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:0.35rem;vertical-align:-2px}
 .legend b{color:var(--text);font-weight:700}
+#monthly{scroll-margin-top:1rem;container-type:inline-size}
+#monthly .panel-head{gap:.4rem 1rem;align-items:center}
+#monthly h2{margin:0}
+#monthly .partial-key{background-color:var(--label)}
+#monthly .partial{background-image:repeating-linear-gradient(135deg,transparent 0 3px,var(--surface) 3px 5px)}
+#monthChart{position:relative;display:flex;height:244px;margin:1rem 0 2.3rem 3.4rem}
+.trend-scale{position:absolute;inset:0;pointer-events:none}
+.trend-tick{position:absolute;bottom:var(--pos);width:100%;border-bottom:1px solid var(--grid);font-size:.72rem;color:var(--text-muted)}
+.trend-tick.zero{border-color:var(--text-muted);color:var(--text);font-weight:700}
+.trend-tick span{position:absolute;white-space:nowrap;right:100%;padding-right:.6rem;transform:translateY(-50%)}
+.trend-month{appearance:none;position:relative;flex:1;min-width:0;border:0;background:none;padding:0;font:inherit;color:var(--text);cursor:pointer;border-radius:7px}
+.trend-month:disabled{cursor:default}
+.trend-month:enabled:hover,.trend-month:focus-visible{background:var(--grid)}
+.trend-month:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.trend-month[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.trend-date{position:absolute;top:100%;left:0;width:100%;padding-top:.45rem;color:var(--label);font-size:.78rem;font-weight:600}
+.trend-month[aria-pressed=true] .trend-date{color:var(--accent);font-weight:800}
+.trend-track{position:absolute;inset:0}
+.trend-fill{position:absolute;left:50%;transform:translateX(-50%);width:min(58%,72px);bottom:var(--start);height:var(--size);background:var(--up);border-radius:4px 4px 0 0}
+.trend-loss .trend-fill{background:var(--down);border-radius:0 0 4px 4px}
+.trend-amount{position:absolute;bottom:calc(var(--start) + var(--size) + .25rem);left:0;width:100%;font-size:.82rem;line-height:1.25;font-weight:750;font-variant-numeric:tabular-nums}
+.trend-loss .trend-amount{bottom:auto;top:calc(100% - var(--start) + .25rem)}
+#monthCoverage span{display:inline-flex;align-items:center}
+#monthCoverage i{flex:none}
+#monthChart.rows{--date:4.45rem;--amount:4.5rem;flex-direction:column;height:auto;margin:1.9rem 0 .6rem}
+.rows .trend-scale{inset:0 var(--amount) 0 var(--date)}
+.rows .trend-tick{left:var(--pos);top:0;bottom:0;width:0;border:0;border-left:1px solid var(--grid);font-size:.65rem}
+.rows .trend-tick.zero{border-color:var(--text-muted)}
+.rows .trend-tick span{top:-1.3rem;right:auto;padding:0;transform:translateX(-50%)}
+.rows .trend-month{display:grid;grid-template-columns:var(--date) 1fr var(--amount);align-items:center;flex:none;min-height:42px}
+.rows .trend-date,.rows .trend-amount{position:static;font-size:.74rem}
+.rows .trend-date{text-align:left;padding:0 0 0 .4rem}
+.rows .trend-amount{text-align:right;padding-right:.4rem}
+.rows .trend-track{position:relative;height:20px}
+.rows .trend-fill{left:var(--start);width:var(--size);height:100%;transform:none;border-radius:0 3px 3px 0}
+.rows .trend-loss .trend-fill{border-radius:3px 0 0 3px}
+@container (max-width:300px){.trend-tick:not(.zero) span{display:none}}
 .chart{width:100%;height:auto;display:block}
 .chart text{font-family:inherit;font-size:11px;fill:var(--text-muted)}
 .chart .lane{font-size:9.5px;font-weight:800;letter-spacing:0.08em;fill:var(--text-dim)}
@@ -406,6 +443,18 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
   </div>
 
   <div class="kpis" id="kpis"></div>
+
+  <section class="panel" id="monthly" aria-labelledby="monthlyTitle">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" id="monthlyTitle">Estimated contribution before overheads by month</h2>
+        <div class="panel-sub" id="monthBasis"></div>
+      </div>
+      <div class="panel-sub" id="monthAction" aria-live="polite"></div>
+    </div>
+    <div id="monthChart" role="group" aria-label="Filter by month" aria-describedby="monthBasis monthAction"></div>
+    <div class="legend" id="monthCoverage"></div>
+  </section>
 
   <div class="panel">
     <div class="panel-head">
@@ -904,6 +953,65 @@ function kFor(M,want){ if(!(M>0)||want<2) return want; const e=Math.floor(Math.l
   for(const k of [want,want+1,want-1,want+2,want-2]){ if(k<2) continue; const st=M/k/unit; if(Math.abs(st-Math.round(st))<1e-9) return k; } return want; }
 function hgrid(M,k,pl,W,pr,y0,sc,f){ k=kFor(M,k); let g=''; for(const t of ticks(M,k)){ const y=y0-t*sc; g+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${pl-6}" y="${(y+4).toFixed(1)}" text-anchor="end">${f(t)}</text>`; } return g; }
 
+// Always show the whole series, even when the rest of the page is filtered.
+// Use the same daily contributions as the headline, including daily storage.
+function monthlyContributions(c,A){
+  const all=state.month||state.period?aggregate(c,[toT(c.days[0]),toT(c.days[c.days.length-1])]):A;
+  const months=[];
+  all.days.forEach((day,i)=>{
+    const key=day.slice(0,7);
+    let m=months[months.length-1];
+    if(!m||m.key!==key){
+      m={key,first:day,partial:!fullMonth(c,key),base:0,bulk:0,readings:0};
+      months.push(m);
+    }
+    m.last=day;
+    m.base+=all.net[i];
+    m.bulk+=all.netBulk[i];
+    if(all.read[i]) m.readings++;
+  });
+  return months.map(m=>({...m,value:m.readings?m.base+(state.bulk?m.bulk:0):null}));
+}
+function renderMonthly(c,A){
+  const chart=document.getElementById('monthChart'), basis=state.cost+'-'+state.bulk;
+  // Changing the period only moves the highlight. Keep the buttons and keyboard focus.
+  if(chart.dataset.basis!==basis){
+    const months=monthlyContributions(c,A), values=months.map(m=>m.value).filter(v=>v!=null);
+    const hi=Math.max(0,...values), lo=Math.min(0,...values), span=hi-lo||1;
+    const pad=span*.14, scale=v=>100*(v-lo+pad)/(hi-lo+2*pad);
+    const step=niceMax(span/4), ticks=[];
+    for(let i=Math.ceil((lo-pad/2)/step);i<=Math.floor((hi+pad/2)/step);i++){
+      const v=i*step, label=Math.abs(v)>=1000?`${v<0?'−':''}$${Math.abs(v)/1000}k`:fmtS(v);
+      ticks.push(`<div class="trend-tick${v===0?' zero':''}" style="--pos:${scale(v)}%"><span>${label}</span></div>`);
+    }
+    const partial=[];
+    const bars=months.map(m=>{
+      const label=monthLabel(m.key), v=m.value;
+      const dates=m.first===m.last?fmtDY(m.first):`${+m.first.slice(-2)}–${fmtDY(m.last)}`;
+      if(m.partial) partial.push(dates);
+      const amount=v==null?'—':fmtS(v), desc=v==null?'No readings':amount+(m.partial?', partial month':'');
+      const start=scale(Math.min(0,v)), size=scale(Math.max(0,v))-start;
+      return `<button type="button" class="trend-month${v<0?' trend-loss':''}" style="--start:${start}%;--size:${size}%" data-month="${m.key}" aria-label="${dates}, ${desc}" ${v==null?'disabled':''}>
+        <span class="trend-date">${label}</span>
+        <span class="trend-track"><span class="trend-fill${m.partial?' partial':''}"></span></span>
+        <span class="trend-amount">${amount}</span>
+      </button>`;
+    });
+    chart.innerHTML=`<div class="trend-scale" aria-hidden="true">${ticks.join('')}</div>${bars.join('')}`;
+    chart.dataset.basis=basis;
+    const cost=supplierCost({size:'12-pack'});
+    document.getElementById('monthBasis').textContent=`All tracked months · ${fmtP(cost)} per 12-pack${state.bulk?' · Large sudden drops included':''}`;
+    document.getElementById('monthCoverage').innerHTML=partial.length?`<span><i class="partial-key partial"></i>Partial ${partial.length===1?'month':'months'} · ${partial.join(' and ')}</span>`:'';
+  }
+  // Use rows on phones and whenever more months would crowd the dollar labels.
+  const width=chart.parentElement.querySelector('.panel-head').clientWidth;
+  chart.classList.toggle('rows',width<54+80*chart.querySelectorAll('button').length);
+  press('#monthChart button','month',state.month);
+  const action=document.getElementById('monthAction');
+  const hint=state.month?`${monthLabel(state.month)} selected. Select again to show all.`:'Select a bar to filter the page by month.';
+  if(action.textContent!==hint) action.textContent=hint;
+}
+
 // Two lanes on one x-axis, drawn at one shared scale (see below). Top: everyday
 // sales, a few units at a time. Bottom: deliveries up, and big one-day drops down
 // (large sudden falls that may be bulk orders or stock being moved — not asserted).
@@ -1137,7 +1245,7 @@ function renderKpis(c,A,P){
     [`Shortfall at current prices <i class="info" data-tip="If all stock priced below estimated direct cost sold at today's listing prices, how far short would those items fall? Excludes storage, which is already counted by day, and ignores gains on other items.">i</i>`, A.mdLoss<0?fmtS(A.mdLoss):'$0', A.mdLoss<0?j(`${fmtU(A.mdUnits)} units in ${A.mdListings} listing${A.mdListings===1?'':'s'}`, 'before storage'):'no stock priced below estimated direct cost', A.mdLoss<0?'loss':''],
     [`Est. storage cost / month <i class="info" data-tip="Rough Amazon FBA storage cost: units on hand × each listing's size in cubic feet × Amazon's published monthly rate (standard-size $0.78/cu ft Jan–Sep, $2.40 Oct–Dec). Cubic feet come from the listings' stated package dimensions — the K-cup box, 12 oz and 5 lb bags measured, the 24-pack and 7 oz estimated. Base rate only: the utilization and aged-inventory surcharges are extra, so the bill may be higher. It is a monthly figure for the stock on hand right now — it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(storeCost), storeTabs+j('Amazon FBA', `${fmtU(A.onHandCuft)} cu ft × $${storeRate.toFixed(2)}/cu ft`)],
   ];
-  const note=`<div class="kpis-note"><b>We assume each unit leaving sold at its estimated listing price.</b> Stock can also leave without a sale, and restocking can hide sales. The business’s costs are unknown. <a href="#unitPanel">Check break-even</a> · <a href="#assume">Assumptions and sources</a> · <a href="#statements">Jeremy’s statements</a></div>`;
+  const note=`<div class="kpis-note"><b>We assume each unit leaving sold at its estimated listing price.</b> Stock can also leave without a sale, and restocking can hide sales. The business’s costs are unknown. <a href="#monthly">Monthly trend</a> · <a href="#unitPanel">Check break-even</a> · <a href="#assume">Assumptions and sources</a> · <a href="#statements">Jeremy’s statements</a></div>`;
   const head=(t,sub)=>`<div class="kpis-head">${t}<span>${sub}</span></div>`;
   const periodHead=head('Over the period', nd?dateSpan(A.days):'');
   const nowHead=head('Right now', 'stock on hand at the latest reading · not changed by the period');
@@ -1409,6 +1517,7 @@ function render(){
   const A=aggregate(c,windowFor(c)), pw=prevWindow(c,A), P=pw?aggregate(c,pw):null, S=series(A);
   const eff=effGroup(A); document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===eff));
   renderKpis(c,A,P);
+  renderMonthly(c,A);
   document.getElementById('movSub').textContent=periodLabel(A,S)+'. Both lanes share one scale, so a taller bar always means more units. Top: units leaving a few at a time, mostly sales. Bottom: stock added (grey, mostly deliveries but also customer returns) and any large sudden drops (amber) — amounts big enough that they might be bulk orders or stock being moved rather than ordinary sales. Amber shading across the top lane marks sale windows: a fifth or more of the stock discounted by a quarter or more. Listings are not read every day, so what left between two readings is spread evenly over the days in between; days with no reading at all are drawn lighter.'+(A.retU?` ${fmtU(A.retU)} units that left and came back within four weeks are left out of both.`:'');
   document.getElementById('movChart').innerHTML=movementsChart(S);
   document.getElementById('revSub').textContent=`Blue shows the listing value of units leaving. Green or red shows what remains after product costs, Amazon fees, freight, a returns allowance and ${fmtM(A.storageCost)} in estimated storage for this period. Overheads and tax are excluded.`;
@@ -1456,6 +1565,10 @@ function wire(){
   }
   month.value=state.month;
   month.onchange=()=>setPeriod(0,month.value);
+  document.getElementById('monthChart').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-month]');
+    if(b) setPeriod(0,state.month===b.dataset.month?'':b.dataset.month);
+  });
   document.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>setPeriod(+b.dataset.per,''));
   document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{ state.group=b.dataset.group; state.day=null; render(); });
   document.querySelectorAll('[data-fam]').forEach(b=>b.onclick=()=>{ state.fam=b.dataset.fam; press('[data-fam]','fam',state.fam); render(); });
