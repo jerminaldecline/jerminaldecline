@@ -68,6 +68,16 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .controls{display:flex;flex-wrap:wrap;gap:0.7rem 1.4rem;align-items:flex-end;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.9rem 1.1rem;margin-bottom:1.2rem}
 .ctl{display:flex;flex-direction:column;gap:0.3rem}
 .ctl-label{font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--label)}
+#monthFilter{background:var(--surface-2);color:var(--label);border:1px solid var(--border);border-radius:8px;font:inherit;font-size:.8rem;font-weight:700;padding:.31rem .55rem;cursor:pointer}
+#monthFilter.active{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+#monthFilter option{background:var(--surface);color:var(--text)}
+@media(max-width:560px){
+  .controls{gap:.8rem .75rem}
+  .controls .ctl:first-child{width:100%}
+  .controls .ctl:not(:first-child){flex:1}
+  .controls .seg button{flex:1;padding:.45rem .5rem}
+  #monthFilter{padding:.4rem .35rem}
+}
 .seg{display:inline-flex}
 .seg button{appearance:none;white-space:nowrap;background:var(--surface-2);border:1px solid var(--border);color:var(--label);font-family:inherit;font-size:0.8rem;font-weight:700;padding:0.36rem 0.8rem;cursor:pointer;margin-left:-1px;border-radius:0}
 .seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}
@@ -141,6 +151,43 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 0.15rem;l
 .legend{display:flex;flex-wrap:wrap;gap:0.3rem 1rem;font-size:0.76rem;color:var(--text-muted);align-items:center}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:0.35rem;vertical-align:-2px}
 .legend b{color:var(--text);font-weight:700}
+#monthly{scroll-margin-top:1rem;container-type:inline-size}
+#monthly .panel-head{gap:.4rem 1rem;align-items:center}
+#monthly h2{margin:0}
+#monthly .partial-key{background-color:var(--label)}
+#monthly .partial{background-image:repeating-linear-gradient(135deg,transparent 0 3px,var(--surface) 3px 5px)}
+#monthChart{position:relative;display:flex;height:244px;margin:1rem 0 2.3rem 3.4rem}
+.trend-scale{position:absolute;inset:0;pointer-events:none}
+.trend-tick{position:absolute;bottom:var(--pos);width:100%;border-bottom:1px solid var(--grid);font-size:.72rem;color:var(--text-muted)}
+.trend-tick.zero{border-color:var(--text-muted);color:var(--text);font-weight:700}
+.trend-tick span{position:absolute;white-space:nowrap;right:100%;padding-right:.6rem;transform:translateY(-50%)}
+.trend-month{appearance:none;position:relative;flex:1;min-width:0;border:0;background:none;padding:0;font:inherit;color:var(--text);cursor:pointer;border-radius:7px}
+.trend-month:disabled{cursor:default}
+.trend-month:enabled:hover,.trend-month:focus-visible{background:var(--grid)}
+.trend-month:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.trend-month[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.trend-date{position:absolute;top:100%;left:0;width:100%;padding-top:.45rem;color:var(--label);font-size:.78rem;font-weight:600}
+.trend-month[aria-pressed=true] .trend-date{color:var(--accent);font-weight:800}
+.trend-track{position:absolute;inset:0}
+.trend-fill{position:absolute;left:50%;transform:translateX(-50%);width:min(58%,72px);bottom:var(--start);height:var(--size);background:var(--up);border-radius:4px 4px 0 0}
+.trend-loss .trend-fill{background:var(--down);border-radius:0 0 4px 4px}
+.trend-amount{position:absolute;bottom:calc(var(--start) + var(--size) + .25rem);left:0;width:100%;font-size:.82rem;line-height:1.25;font-weight:750;font-variant-numeric:tabular-nums}
+.trend-loss .trend-amount{bottom:auto;top:calc(100% - var(--start) + .25rem)}
+#monthCoverage span{display:inline-flex;align-items:center}
+#monthCoverage i{flex:none}
+#monthChart.rows{--date:4.45rem;--amount:4.5rem;flex-direction:column;height:auto;margin:1.9rem 0 .6rem}
+.rows .trend-scale{inset:0 var(--amount) 0 var(--date)}
+.rows .trend-tick{left:var(--pos);top:0;bottom:0;width:0;border:0;border-left:1px solid var(--grid);font-size:.65rem}
+.rows .trend-tick.zero{border-color:var(--text-muted)}
+.rows .trend-tick span{top:-1.3rem;right:auto;padding:0;transform:translateX(-50%)}
+.rows .trend-month{display:grid;grid-template-columns:var(--date) 1fr var(--amount);align-items:center;flex:none;min-height:42px}
+.rows .trend-date,.rows .trend-amount{position:static;font-size:.74rem}
+.rows .trend-date{text-align:left;padding:0 0 0 .4rem}
+.rows .trend-amount{text-align:right;padding-right:.4rem}
+.rows .trend-track{position:relative;height:20px}
+.rows .trend-fill{left:var(--start);width:var(--size);height:100%;transform:none;border-radius:0 3px 3px 0}
+.rows .trend-loss .trend-fill{border-radius:3px 0 0 3px}
+@container (max-width:300px){.trend-tick:not(.zero) span{display:none}}
 .chart{width:100%;height:auto;display:block}
 .chart text{font-family:inherit;font-size:11px;fill:var(--text-muted)}
 .chart .lane{font-size:9.5px;font-weight:800;letter-spacing:0.08em;fill:var(--text-dim)}
@@ -384,6 +431,10 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
         <button type="button" data-per="90" aria-pressed="false">90 days</button>
         <button type="button" data-per="0" aria-pressed="true">All</button>
       </div></div>
+    <div class="ctl">
+      <label class="ctl-label" for="monthFilter">Calendar month</label>
+      <select id="monthFilter"><option value="">Choose month</option></select>
+    </div>
     <div class="ctl"><span class="ctl-label">Bars by</span>
       <div class="seg" role="group" aria-label="Group bars by">
         <button type="button" data-group="day" aria-pressed="true">Day</button>
@@ -392,6 +443,18 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
   </div>
 
   <div class="kpis" id="kpis"></div>
+
+  <section class="panel" id="monthly" aria-labelledby="monthlyTitle">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" id="monthlyTitle">Estimated contribution before overheads by month</h2>
+        <div class="panel-sub" id="monthBasis"></div>
+      </div>
+      <div class="panel-sub" id="monthAction" aria-live="polite"></div>
+    </div>
+    <div id="monthChart" role="group" aria-label="Filter by month" aria-describedby="monthBasis monthAction"></div>
+    <div class="legend" id="monthCoverage"></div>
+  </section>
 
   <div class="panel">
     <div class="panel-head">
@@ -539,7 +602,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
       <li><b>Estimated sales value</b> uses the listing price when stock left. We use price changes that held for three readings and average across longer gaps. The actual transaction price is unknown.</li>
       <li><b>Contribution before overheads</b> starts with that value and deducts the estimated costs of the products, inbound freight, placement, commission, fulfilment, returns and daily storage. <a href="#unitPanel">Break-even by product</a> shows how much could be paid to a supplier before this reaches zero. <a href="#assume">Assumptions and sources</a> gives the rates.</li>
       <li><b>Shortfall at current prices</b> uses only listings whose current price would fail to cover the product, inbound and selling costs. It excludes storage and assumes the remaining stock sells at that price.</li>
-      <li><b>vs prior</b> compares the period with the same number of days immediately before it, when enough readings exist.</li>
+      <li><b>Calendar month</b> shows the dates covered by the data. Full months compare with the previous full month. Partial months show totals for the available days only. The 7, 30 and 90 day options compare with the same number of days immediately before. Comparisons need readings on at least half the days in the earlier period.</li>
       <li><b>Sales and a delivery between readings net off.</b> Stock is counted every few days, so we see only the net change from one reading to the next, not the separate movements inside it. If 10 units sell and 20 arrive, the count rises by 10, so we record a delivery of 10 and no sale — the 10 sales are hidden inside the restock. <b>Units leaving</b> and <b>stock added</b> therefore run low wherever selling and restocking both happen between two readings. Stock removed without being sold is still counted as leaving.</li>
       <li>Daily bars split each change evenly over the days between readings. Weekly bars group those daily shares starting on Monday.</li>
       <li>Amazon lists each coffee once per size with the same name. Size is inferred from the usual price (5 lb bags around $85). Amazon often shows a different size's price while the default size is out of stock, so the <b>price log</b> only reports a change once the new price has held for three consecutive in-stock readings.</li>
@@ -597,7 +660,7 @@ function unitLines(s,p,date,store=0){
   const spent=buy+freight+place+store,cash=p-ref-fee-ret;
   return {buy,freight,place,store,spent,price:p,ref,fee,ret,cash,net:cash-spent};
 }
-const state={period:0,cost:'packed',unit:'12-pack',bulk:false,store:'base',val:'now',day:null,daySort:{key:'sl',dir:'desc'},group:'auto',sort:{key:'sold',dir:'desc'},sel:null,fam:'all',oos:false,q:''};
+const state={period:0,month:'',cost:'packed',unit:'12-pack',bulk:false,store:'base',val:'now',day:null,daySort:{key:'sl',dir:'desc'},group:'auto',sort:{key:'sold',dir:'desc'},sel:null,fam:'all',oos:false,q:''};
 let DATA=null, CH={};
 
 const fmtU=n=>Math.round(n).toLocaleString('en-US');
@@ -732,7 +795,6 @@ function deriveSku(s, days, cap){
   s.lastCapped = cap!=null && s.last!=null && s.last>=cap;
 }
 function lastKnown(a){ for(let i=a.length-1;i>=0;i--) if(a[i]!=null) return a[i]; return null; }
-function firstKnownFrom(a,i0){ for(let i=i0;i<a.length;i++) if(a[i]!=null) return a[i]; return null; }
 function lastKnownBefore(a,i0){ for(let i=i0;i>=0;i--) if(a[i]!=null) return a[i]; return null; }
 
 function prepChannel(name){
@@ -746,27 +808,40 @@ function cur(){ return CH.amazon; }
 function capOf(){ return null; }
 
 // ---- windows -------------------------------------------------------------------
-function windowFor(c){
-  const n=c.days.length; if(!state.period) return [0,n-1];
-  const cutoff=toT(c.days[n-1])-(state.period-1)*dayMs;
-  let i0=0; while(i0<n-1 && toT(c.days[i0])<cutoff) i0++;
-  return [i0,n-1];
+const isoOf=t=>new Date(t).toISOString().slice(0,10);
+const monthLabel=key=>MONTHS[+key.slice(5,7)-1]+' '+key.slice(0,4);
+function monthBounds(key){
+  const [year,month]=key.split('-').map(Number);
+  return [Date.UTC(year,month-1,1),Date.UTC(year,month,0)];
 }
-// the same number of days immediately before the window; null when too thin to compare
-function prevWindow(c,i0){
-  if(!state.period||i0===0) return null;
-  const end=calRange(c,[i0,c.days.length-1])[0]-dayMs, start=end-(state.period-1)*dayMs;
-  let a=-1,b=-1; for(let i=0;i<i0;i++){ const t=toT(c.days[i]); if(t>=start&&t<=end){ if(a<0)a=i; b=i; } }
-  if(a<0 || b-a+1 < state.period*0.5) return null;
-  return [a,b];
+function fullMonth(c,key){
+  const [start,end]=monthBounds(key);
+  return start>=toT(c.days[0]) && end<=toT(c.days[c.days.length-1]);
+}
+// Use inclusive UTC dates. Readings can skip either edge of a month, and a movement
+// between readings can belong partly to each of two calendar months.
+function windowFor(c){
+  const first=toT(c.days[0]), last=toT(c.days[c.days.length-1]);
+  if(state.month){
+    const [start,end]=monthBounds(state.month);
+    return [Math.max(first,start),Math.min(last,end)];
+  }
+  return [state.period?last-(state.period-1)*dayMs:first,last];
+}
+function prevWindow(c,A){
+  if(!state.month&&!state.period) return null;
+  const end=A.T0-dayMs;
+  let start;
+  if(state.month){
+    const prior=isoOf(end).slice(0,7);
+    if(!fullMonth(c,state.month)||!fullMonth(c,prior)) return null;
+    start=monthBounds(prior)[0];
+  }else start=end-(state.period-1)*dayMs;
+  const readings=c.days.filter(d=>toT(d)>=start&&toT(d)<=end).length;
+  return readings>=((end-start)/dayMs+1)/2?[start,end]:null;
 }
 
 // ---- aggregate a window --------------------------------------------------------
-// Calendar range behind a window of readings: the period's days ending on the last reading,
-// or the whole record. Units are booked to calendar days (see aggregate), so a period is a
-// span of days, not a count of readings.
-function calRange(c,[i0,i1]){ const T1=toT(c.days[i1]); return [state.period?T1-(state.period-1)*dayMs:toT(c.days[i0]), T1]; }
-const isoOf=t=>new Date(t).toISOString().slice(0,10);
 // Aggregate a window onto CALENDAR days (2026-12-29, Brad). Listings are not read every day:
 // readings are a few days apart, and a listing that could not be read keeps its last count until
 // the next good reading, so a reading's movement covers every day since that listing's previous
@@ -775,15 +850,17 @@ const isoOf=t=>new Date(t).toISOString().slice(0,10);
 // units per day, and a gap no longer piles up as a spike on the day it ended. Only the part of a
 // gap inside the range counts, so a period's figures are for its days exactly. `read` is how many
 // listings were read on each day (0 = no reading), `estU` the units on a day that are shares of gaps.
-function aggregate(c,[i0,i1],cal){
-  const [T0,T1]=cal||calRange(c,[i0,i1]), n=Math.max(1,Math.round((T1-T0)/dayMs)+1), nr=c.days.length;
+function aggregate(c,[T0,T1]){
+  const n=Math.max(1,Math.round((T1-T0)/dayMs)+1), nr=c.days.length;
   const days=Array.from({length:n},(_,k)=>isoOf(T0+k*dayMs));
   const dayOf=j=>Math.round((toT(c.days[j])-T0)/dayMs);   // calendar index of reading j; may fall outside the range
   const sold=new Array(n).fill(0), bulk=new Array(n).fill(0), rest=new Array(n).fill(0), gross=new Array(n).fill(0), grossBulk=new Array(n).fill(0), net=new Array(n).fill(0), netBulk=new Array(n).fill(0), saleU=new Array(n).fill(0), stockU=new Array(n).fill(0), read=new Array(n).fill(0), estU=new Array(n).fill(0);
   const byFam={}, famSold={}; FAM.forEach(f=>{byFam[f[0]]=new Array(n).fill(0); famSold[f[0]]=0;});
   let onHand=0,onHandVal=0,onHandValNow=0,onHandCuft=0,capped=0,inStock=0,oos=0,unknown=0,retU=0,ohDelta=0,mdLoss=0,mdUnits=0,mdListings=0;
   const rows=[], storageRate=days.map(dailyStorage);
-  let j0=0; while(j0<nr && toT(c.days[j0])<T0) j0++;   // first reading inside the range
+  let i0=0, i1=nr-1;
+  while(i0<nr && toT(c.days[i0])<T0) i0++;
+  while(i1>=0 && toT(c.days[i1])>T1) i1--;
   for(const s of c.skus){
     const p=s.price||0; let sl=0,bk=0,rs=0,oo=0,rg=0,rn=0,storage=0,commission=0,delivery=0;
     // Movements: every reading whose gap touches the range, each unit spread over the gap's days.
@@ -806,22 +883,24 @@ function aggregate(c,[i0,i1],cal){
       }
     }
     // Stock on hand and the held price on each calendar day: the latest reading on or before it.
-    let v=lastKnownBefore(s.stock,j0-1), ep=(j0>0&&s.effPrice&&s.effPrice[j0-1]!=null)?s.effPrice[j0-1]:p, k=0;
+    let v=lastKnownBefore(s.stock,i0-1), ep=(i0>0&&s.effPrice&&s.effPrice[i0-1]!=null)?s.effPrice[i0-1]:p, k=0;
     const book=()=>{ if(v!=null){
       const charge=v*cuftOf(s)*storageRate[k];
       net[k]-=charge; storage+=charge;
       byFam[s.family][k]+=v; if(p>0){ stockU[k]+=v; if(ep<=(1-SALE_OFF)*p+0.005) saleU[k]+=v; } } };
-    for(let j=j0;j<=nr && k<n;j++){
+    for(let j=i0;j<=nr && k<n;j++){
       const kj=j<nr?dayOf(j):n;
       for(;k<kj&&k<n;k++) book();
       if(j<nr && k<n){ if(s.stock[j]!=null){ v=s.stock[j]; read[k]++; if(v===0) oo++; } if(s.effPrice&&s.effPrice[j]!=null) ep=s.effPrice[j]; book(); k++; }
     }
     famSold[s.family]+=sl+(state.bulk?bk:0);
-    const first=firstKnownFrom(s.stock,i0), cap=capOf(s);
-    if(first!=null&&s.last!=null&&!(cap!=null&&(first>=cap||s.last>=cap))) ohDelta+=s.last-first;
+    // Stock now is a snapshot. Change uses only readings in the selected period.
+    const series=s.stock.slice(i0,i1+1), known=series.filter(v=>v!=null), cap=capOf(s);
+    const first=known[0], last=known[known.length-1], delta=known.length>1?last-first:null;
+    if(delta!=null&&!(cap!=null&&(first>=cap||last>=cap))) ohDelta+=delta;
     rows.push({s, name:s.name+(s.variant?' · '+s.variant:''), fam:s.family, size:s.size, price:s.price, channel:s.channel,
-      stock:s.last, capped:cap!=null&&s.last!=null&&s.last>=cap, delta:(first!=null&&s.last!=null)?s.last-first:null,
-      sold:sl+(state.bulk?bk:0), net:rn-storage, storageCost:storage, commission, delivery, bulk:bk, rest:rs, oos:oo, gross:rg, series:s.stock.slice(i0,i1+1)});
+      stock:s.last, capped:cap!=null&&s.last!=null&&s.last>=cap, delta,
+      sold:sl+(state.bulk?bk:0), net:rn-storage, storageCost:storage, commission, delivery, bulk:bk, rest:rs, oos:oo, gross:rg, series});
     if(s.last==null){unknown++;continue;}
     if(s.last>0) inStock++; else oos++;
     const now=currentPrice(s)||p;
@@ -838,14 +917,17 @@ function aggregate(c,[i0,i1],cal){
 }
 
 // ---- day / week grouping for the time charts -----------------------------------
-function weekStart(d){ const t=new Date(toT(d)); const dow=(t.getUTCDay()+6)%7; t.setUTCDate(t.getUTCDate()-dow); return t.toISOString().slice(0,10); }
+function weekStart(d,first){
+  const t=toT(d), offset=(new Date(t).getUTCDay()+6)%7;
+  return isoOf(Math.max(toT(first),t-offset*dayMs));
+}
 function effGroup(A){ return state.group==='auto' ? (A.days.length>WEEK_ABOVE?'week':'day') : state.group; }
 // rd = days with a reading behind each bar (1 or 0 for a day; up to 7 for a week), estU = units
 // on the bar that are shares of gaps between readings. Both drive the lighter bars and the tooltips.
 function series(A){
   if(effGroup(A)!=='week') return Object.assign({}, A, {rd:A.read.map(r=>r>0?1:0), counts:A.days.map(()=>1)});
   const keys=[], m=new Map();
-  A.days.forEach((d,i)=>{ const k=weekStart(d); if(!m.has(k)){ m.set(k,{n:0,rd:0,estU:0,sold:0,bulk:0,rest:0,gross:0,grossBulk:0,net:0,netBulk:0,saleU:0,stockU:0}); keys.push(k);} const g=m.get(k); g.n++; if(A.read[i]>0) g.rd++; g.estU+=A.estU[i]; g.net+=A.net[i]; g.netBulk+=A.netBulk[i]; g.saleU+=A.saleU[i]; g.stockU+=A.stockU[i]; g.sold+=A.sold[i]; g.bulk+=A.bulk[i]; g.rest+=A.rest[i]; g.gross+=A.gross[i]; g.grossBulk+=A.grossBulk[i]; });
+  A.days.forEach((d,i)=>{ const k=weekStart(d,A.days[0]); if(!m.has(k)){ m.set(k,{n:0,rd:0,estU:0,sold:0,bulk:0,rest:0,gross:0,grossBulk:0,net:0,netBulk:0,saleU:0,stockU:0}); keys.push(k);} const g=m.get(k); g.n++; if(A.read[i]>0) g.rd++; g.estU+=A.estU[i]; g.net+=A.net[i]; g.netBulk+=A.netBulk[i]; g.saleU+=A.saleU[i]; g.stockU+=A.stockU[i]; g.sold+=A.sold[i]; g.bulk+=A.bulk[i]; g.rest+=A.rest[i]; g.gross+=A.gross[i]; g.grossBulk+=A.grossBulk[i]; });
   const pick=k=>keys.map(x=>m.get(x)[k]);
   return {weekly:true, days:keys, counts:pick('n'), rd:pick('rd'), estU:pick('estU'), sold:pick('sold'), bulk:pick('bulk'), rest:pick('rest'), gross:pick('gross'), grossBulk:pick('grossBulk'), net:pick('net'), netBulk:pick('netBulk'), saleU:pick('saleU'), stockU:pick('stockU')};
 }
@@ -861,7 +943,7 @@ function ticks(max,k){ const o=[]; for(let i=0;i<=k;i++) o.push(max*i/k); return
 function xLabels(days, x, W, y){ const n=days.length, every=Math.max(1,Math.ceil(n/(W<480?4:W<700?6:9)));
   const idx=[]; for(let i=0;i<n;i+=every) idx.push(i);
   if(idx[idx.length-1]!==n-1){ if(x(n-1)-x(idx[idx.length-1]) < 52) idx[idx.length-1]=n-1; else idx.push(n-1); }
-  return idx.map(i=>`<text x="${x(i).toFixed(1)}" y="${y}" text-anchor="${i===n-1?'end':i===0?'start':'middle'}">${fmtD(days[i])}</text>`).join(''); }
+  return idx.map(i=>`<text x="${x(i).toFixed(1)}" y="${y}" text-anchor="${n===1?'middle':i===n-1?'end':i===0?'start':'middle'}">${fmtD(days[i])}</text>`).join(''); }
 function frame(W,H){ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`; }
 // A 900-unit viewBox scaled onto a 330px phone shrinks 11px text to 4px. Measure
 // the container and draw at that width instead; re-rendered on resize.
@@ -870,6 +952,65 @@ function cw(id,max){ const el=document.getElementById(id); const w=el?el.clientW
 function kFor(M,want){ if(!(M>0)||want<2) return want; const e=Math.floor(Math.log10(M)); if(e<1) return want; const unit=Math.pow(10,e-1);
   for(const k of [want,want+1,want-1,want+2,want-2]){ if(k<2) continue; const st=M/k/unit; if(Math.abs(st-Math.round(st))<1e-9) return k; } return want; }
 function hgrid(M,k,pl,W,pr,y0,sc,f){ k=kFor(M,k); let g=''; for(const t of ticks(M,k)){ const y=y0-t*sc; g+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${pl-6}" y="${(y+4).toFixed(1)}" text-anchor="end">${f(t)}</text>`; } return g; }
+
+// Always show the whole series, even when the rest of the page is filtered.
+// Use the same daily contributions as the headline, including daily storage.
+function monthlyContributions(c,A){
+  const all=state.month||state.period?aggregate(c,[toT(c.days[0]),toT(c.days[c.days.length-1])]):A;
+  const months=[];
+  all.days.forEach((day,i)=>{
+    const key=day.slice(0,7);
+    let m=months[months.length-1];
+    if(!m||m.key!==key){
+      m={key,first:day,partial:!fullMonth(c,key),base:0,bulk:0,readings:0};
+      months.push(m);
+    }
+    m.last=day;
+    m.base+=all.net[i];
+    m.bulk+=all.netBulk[i];
+    if(all.read[i]) m.readings++;
+  });
+  return months.map(m=>({...m,value:m.readings?m.base+(state.bulk?m.bulk:0):null}));
+}
+function renderMonthly(c,A){
+  const chart=document.getElementById('monthChart'), basis=state.cost+'-'+state.bulk;
+  // Changing the period only moves the highlight. Keep the buttons and keyboard focus.
+  if(chart.dataset.basis!==basis){
+    const months=monthlyContributions(c,A), values=months.map(m=>m.value).filter(v=>v!=null);
+    const hi=Math.max(0,...values), lo=Math.min(0,...values), span=hi-lo||1;
+    const pad=span*.14, scale=v=>100*(v-lo+pad)/(hi-lo+2*pad);
+    const step=niceMax(span/4), ticks=[];
+    for(let i=Math.ceil((lo-pad/2)/step);i<=Math.floor((hi+pad/2)/step);i++){
+      const v=i*step, label=Math.abs(v)>=1000?`${v<0?'−':''}$${Math.abs(v)/1000}k`:fmtS(v);
+      ticks.push(`<div class="trend-tick${v===0?' zero':''}" style="--pos:${scale(v)}%"><span>${label}</span></div>`);
+    }
+    const partial=[];
+    const bars=months.map(m=>{
+      const label=monthLabel(m.key), v=m.value;
+      const dates=m.first===m.last?fmtDY(m.first):`${+m.first.slice(-2)}–${fmtDY(m.last)}`;
+      if(m.partial) partial.push(dates);
+      const amount=v==null?'—':fmtS(v), desc=v==null?'No readings':amount+(m.partial?', partial month':'');
+      const start=scale(Math.min(0,v)), size=scale(Math.max(0,v))-start;
+      return `<button type="button" class="trend-month${v<0?' trend-loss':''}" style="--start:${start}%;--size:${size}%" data-month="${m.key}" aria-label="${dates}, ${desc}" ${v==null?'disabled':''}>
+        <span class="trend-date">${label}</span>
+        <span class="trend-track"><span class="trend-fill${m.partial?' partial':''}"></span></span>
+        <span class="trend-amount">${amount}</span>
+      </button>`;
+    });
+    chart.innerHTML=`<div class="trend-scale" aria-hidden="true">${ticks.join('')}</div>${bars.join('')}`;
+    chart.dataset.basis=basis;
+    const cost=supplierCost({size:'12-pack'});
+    document.getElementById('monthBasis').textContent=`All tracked months · ${fmtP(cost)} per 12-pack${state.bulk?' · Large sudden drops included':''}`;
+    document.getElementById('monthCoverage').innerHTML=partial.length?`<span><i class="partial-key partial"></i>Partial ${partial.length===1?'month':'months'} · ${partial.join(' and ')}</span>`:'';
+  }
+  // Use rows on phones and whenever more months would crowd the dollar labels.
+  const width=chart.parentElement.querySelector('.panel-head').clientWidth;
+  chart.classList.toggle('rows',width<54+80*chart.querySelectorAll('button').length);
+  press('#monthChart button','month',state.month);
+  const action=document.getElementById('monthAction');
+  const hint=state.month?`${monthLabel(state.month)} selected. Select again to show all.`:'Select a bar to filter the page by month.';
+  if(action.textContent!==hint) action.textContent=hint;
+}
 
 // Two lanes on one x-axis, drawn at one shared scale (see below). Top: everyday
 // sales, a few units at a time. Bottom: deliveries up, and big one-day drops down
@@ -895,7 +1036,7 @@ function movementsChart(S){
   const Mtop=ceilS(rawT), Mup=ceilS(rawU), Mdn=ceilS(rawD), Mbig=Math.max(Mtop,Mup,Mdn);
   const Htall=narrow?150:195, sc=Htall/Mbig, h1=Mtop*sc, upH=Mup*sc, dnH=Mdn*sc;
   const y1=pt+h1, y2=pt+h1+gap+upH, H=y2+dnH+pb;
-  const xs=(W-pl-pr)/n, bw=Math.max(2,xs*0.72), x=i=>pl+i*xs+xs/2;
+  const xs=(W-pl-pr)/n, bw=Math.min(84,Math.max(2,xs*0.72)), x=i=>pl+i*xs+xs/2;
   const gl=(bl,maxV,dir)=>{ let s=''; for(let t=0;t<=maxV+1e-6;t+=step){ if(dir<0&&t===0) continue; const y=bl-dir*t*sc; s+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${pl-6}" y="${(y+4).toFixed(1)}" text-anchor="end">${fmtU(t)}</text>`; } return s; };
   let g=`<text class="lane" x="${pl}" y="${wins.length?9:pt-7}">UNITS LEAVING</text><text class="lane" x="${pl}" y="${y1+gap-7}">${anyOut?'STOCK ADDED ↑ · LEFT IN ONE GO ↓':'STOCK ADDED'}</text>`;
   g+=gl(y1,Mtop,1)+gl(y2,Mup,1)+(anyOut?gl(y2,Mdn,-1):'');
@@ -931,7 +1072,7 @@ function revenueChart(S){
   // Contribution can go negative on clearance-heavy days, so the baseline moves up to leave room below it.
   const M=niceMax(Math.max(...gross)), worst=Math.max(0,...net.map(v=>-v)), Mn=worst>0?niceMax(worst):0;
   const ih=H-pt-pb, sc=ih/(M+Mn), y0=pt+M*sc;
-  const step=(W-pl-pr)/n, bw=Math.max(2,step*0.72), x=i=>pl+i*step+step/2;
+  const step=(W-pl-pr)/n, bw=Math.min(84,Math.max(2,step*0.72)), x=i=>pl+i*step+step/2;
   let bars='';
   for(let i=0;i<n;i++){
     const xl=(x(i)-bw/2).toFixed(1), w=bw.toFixed(1), gv=gross[i], nv=net[i], op=S.rd[i]?'':' opacity="0.45"', gn=gapNote(S,i);
@@ -1009,7 +1150,8 @@ function onHandChart(A){
     const top=base.map((b,i)=>b+A.byFam[f][i]);
     const up=top.map((v,i)=>`${x(i).toFixed(1)},${(y0-v*sc).toFixed(1)}`).join(' ');
     const dn=base.map((v,i)=>`${x(i).toFixed(1)},${(y0-v*sc).toFixed(1)}`).reverse().join(' ');
-    areas+=`<polygon points="${up} ${dn}" fill="${famColor(f)}" opacity="0.55"/><polyline points="${up}" fill="none" stroke="${famColor(f)}" stroke-width="1.5"/>`;
+    if(n===1) areas+=`<rect x="${x(0)-24}" y="${y0-top[0]*sc}" width="48" height="${(top[0]-base[0])*sc}" fill="${famColor(f)}" opacity="0.7"/>`;
+    else areas+=`<polygon points="${up} ${dn}" fill="${famColor(f)}" opacity="0.55"/><polyline points="${up}" fill="none" stroke="${famColor(f)}" stroke-width="1.5"/>`;
     base=top;
   }
   let hits=''; const step=(W-pl-pr)/Math.max(1,n-1);
@@ -1041,14 +1183,14 @@ function spark(vals){
 }
 
 // ---- render ---------------------------------------------------------------------
-const dateSpan=days=>fmtDY(days[0])+' – '+fmtDY(days[days.length-1]);
-function periodLabel(A,S){ return `${dateSpan(A.days)} · ${A.days.length} days, ${A.nRead} with a reading${S&&S.weekly?' · by week':''}`; }
-function deltaHtml(curV, prevV){
+const dateSpan=days=>days.length===1?fmtDY(days[0]):fmtDY(days[0])+' – '+fmtDY(days[days.length-1]);
+function periodLabel(A,S){ return `${dateSpan(A.days)} · ${A.days.length} day${A.days.length===1?'':'s'}, ${A.nRead} with a reading${S&&S.weekly?' · by week':''}`; }
+function deltaHtml(curV, prevV, comparison){
   if(prevV==null) return '';
-  if(!(prevV>0)) return curV>0?`<span class="dl up">▲ new</span> vs prior ${state.period}d`:'';
+  if(!(prevV>0)) return curV>0?`<span class="dl up">▲ new</span> vs ${comparison}`:'';
   const p=(curV-prevV)/prevV*100, a=Math.abs(p);
   const cls=a<0.5?'flat':p>0?'up':'down', arrow=a<0.5?'■':p>0?'▲':'▼';
-  return `<span class="dl ${cls}">${arrow} ${a<10?a.toFixed(1):Math.round(a)}%</span> vs prior ${state.period}d`;
+  return `<span class="dl ${cls}">${arrow} ${a<10?a.toFixed(1):Math.round(a)}%</span> vs ${comparison}`;
 }
 
 const BULK_TIP=`Now and then 40 or more units of one item — at least half of what the listing had — disappear between one reading and the next. A fall that large and sudden is unusual for everyday sales: it could be a single bulk order, or it could be stock being moved elsewhere (his own shop, a wholesale buyer, or another Amazon warehouse). The stock count on its own can't tell which. A smaller step is set aside on the same grounds when it is far too sudden to be selling: at least 20 units and a fifth of the listing leaving at six or more times the listing's own rate over the three weeks before, after which the listing goes straight back to that rate for the next two weeks. A price cut that brings in buyers looks different — the faster rate carries on — so those stay counted. A listing emptied in one go at full price, down to its last few units, is judged on the same test from five units up; emptied at a discount, it is a clearance and stays counted. Where the three weeks before are missing, the fortnight after stands in. These drops are shown separately in amber and left out of the sales totals unless you tick the box. If the same amount returns to the listing within four weeks, it is treated as a temporary move and left out of both the drop and the stock-added figures; whatever did not come back stays set aside if it is still a sudden drop in its own right.`;   // same text as the chart legend's "Left in one go" tip
@@ -1078,21 +1220,32 @@ function renderKpis(c,A,P){
   const bulkRow=moved?`<label class="kpi-check"><input type="checkbox" data-bulk${state.bulk?' checked':''}> include the ${fmtU(moved)} left in one <span class="nw">go<i class="info" data-tip="${BULK_TIP}">i</i></span></label>`:'';
   const costTabs=supplierSelector();
   // The contribution card names its own period, so the number is never read without one.
-  const periodPill=nd?`<div class="kpi-period">${state.period?`Last ${state.period} days`:'All time'} · ${dateSpan(A.days)}</div>`:'';
+  const periodName=state.month?(fullMonth(c,state.month)?'Full month':'Partial month'):state.period?`Last ${state.period} days`:'All time';
+  const periodPill=nd?`<div class="kpi-period">${periodName} · ${dateSpan(A.days)}</div>`:'';
+  const delta=key=>{
+    if(!P) return '';
+    const comparison=state.month?monthLabel(P.days[0]):`prior ${state.period}d`;
+    // A dollar change stays meaningful when monthly contribution crosses zero.
+    if(state.month&&key==='netAll'){
+      const change=Math.round(A.netAll-P.netAll);
+      return `<span class="dl ${change>0?'up':change<0?'down':'flat'}">${change>0?'▲':change<0?'▼':'■'} ${fmtM(Math.abs(change))}</span> vs ${comparison}`;
+    }
+    return deltaHtml(A[key],P[key],comparison);
+  };
   const storeTabs=`<div class="kpi-tabs"><span class="seg" role="group" aria-label="Storage season"><button type="button" data-store="base" aria-pressed="${state.store==='base'}">Jan–Sep</button><button type="button" data-store="peak" aria-pressed="${state.store==='peak'}">Oct–Dec</button></span><span class="word">rate</span></div>`;
   const valNote=gapAbs<0.5 ? (valNow?'the same as at usual price':'the same as at current prices')
     : valNow ? `${fmtM(gapAbs)} (${gapPct}%) ${gap>0?'less':'more'} than at usual price`
     : `${fmtM(gapAbs)} ${gap>0?'more':'less'} than at current prices`;
   const tiles=[
-    [`Estimated contribution before overheads <i class="info" data-tip="What would remain if all counted units sold at the estimated listing prices. We deduct product costs, fees, freight, storage and a returns allowance. The two options change only the cost of a box of 12 pods. Neither is a quote for this business.">i</i>`, fmtS(net), periodPill+costTabs+j(P&&deltaHtml(net,P.netAll)), net<0?'loss':'net', 'wide'],
-    [`Units leaving <i class="info" data-tip="Units that left the listings' stock, a few at a time, between one reading and the next. The business doesn't report sales, and a stock count can't tell why a unit left: most are probably sold, but some may have been thrown away as damaged or out of date, pulled back by the seller, or moved to another warehouse or another shop. All of them look the same in the count, so all of them are included. Customer returns aren't subtracted: a returned unit comes back as stock added. It can also run low, because units leaving and a restock between two readings cancel out. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), P&&deltaHtml(units,P.units))+bulkRow],
-    [`Stock added <i class="info" data-tip="Every rise in a listing's stock from one reading to the next. Mostly deliveries, but it also includes customer returns and stock Amazon finds or moves back, so not all of it is new stock. Stock that left in one go and came back within four weeks is not counted.">i</i>`, fmtU(A.restU), j('units', P&&deltaHtml(A.restU,P.restU), A.retU?`${fmtU(A.retU)} that left and came back not counted`:'')],
+    [`Estimated contribution before overheads <i class="info" data-tip="What would remain if all counted units sold at the estimated listing prices. We deduct product costs, fees, freight, storage and a returns allowance. The two options change only the cost of a box of 12 pods. Neither is a quote for this business.">i</i>`, fmtS(net), periodPill+costTabs+j(delta('netAll')), net<0?'loss':'net', 'wide'],
+    [`Units leaving <i class="info" data-tip="Units that left the listings' stock, a few at a time, between one reading and the next. The business doesn't report sales, and a stock count can't tell why a unit left: most are probably sold, but some may have been thrown away as damaged or out of date, pulled back by the seller, or moved to another warehouse or another shop. All of them look the same in the count, so all of them are included. Customer returns aren't subtracted: a returned unit comes back as stock added. It can also run low, because units leaving and a restock between two readings cancel out. More in 'How to read this' below.">i</i>`, fmtU(units), j(rate(units), delta('units'))+bulkRow],
+    [`Stock added <i class="info" data-tip="Every rise in a listing's stock from one reading to the next. Mostly deliveries, but it also includes customer returns and stock Amazon finds or moves back, so not all of it is new stock. Stock that left in one go and came back within four weeks is not counted.">i</i>`, fmtU(A.restU), j('units', delta('restU'), A.retU?`${fmtU(A.retU)} that left and came back not counted`:'')],
     ['Units in stock now', oh, j(`${A.inStock} of ${A.inStock+A.oos+A.unknown} listings in stock`, A.oos?`${A.oos} out of stock`:'', A.unknown?`${A.unknown} never read`:'', A.ohDelta?`<b>${A.ohDelta>0?'▲':'▼'} ${fmtU(Math.abs(A.ohDelta))}</b> over the period`:'')],
     [`Stock value at his asking price <i class="info" data-tip="Units in stock now × the price he asks for each listing — a total at his own prices, not what the stock cost him, is worth, or has sold for. Usual: the listing's most common in-stock price. Current: the latest price seen on it while in stock, so discounts running now are counted. On-hand stock only; it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(valNow?A.onHandValNow:A.onHandVal), valTabs+valNote],
     [`Shortfall at current prices <i class="info" data-tip="If all stock priced below estimated direct cost sold at today's listing prices, how far short would those items fall? Excludes storage, which is already counted by day, and ignores gains on other items.">i</i>`, A.mdLoss<0?fmtS(A.mdLoss):'$0', A.mdLoss<0?j(`${fmtU(A.mdUnits)} units in ${A.mdListings} listing${A.mdListings===1?'':'s'}`, 'before storage'):'no stock priced below estimated direct cost', A.mdLoss<0?'loss':''],
     [`Est. storage cost / month <i class="info" data-tip="Rough Amazon FBA storage cost: units on hand × each listing's size in cubic feet × Amazon's published monthly rate (standard-size $0.78/cu ft Jan–Sep, $2.40 Oct–Dec). Cubic feet come from the listings' stated package dimensions — the K-cup box, 12 oz and 5 lb bags measured, the 24-pack and 7 oz estimated. Base rate only: the utilization and aged-inventory surcharges are extra, so the bill may be higher. It is a monthly figure for the stock on hand right now — it does not change with the period filter above. Not a figure from the business.">i</i>`, fmtM(storeCost), storeTabs+j('Amazon FBA', `${fmtU(A.onHandCuft)} cu ft × $${storeRate.toFixed(2)}/cu ft`)],
   ];
-  const note=`<div class="kpis-note"><b>We assume each unit leaving sold at its estimated listing price.</b> Stock can also leave without a sale, and restocking can hide sales. The business’s costs are unknown. <a href="#unitPanel">Check break-even</a> · <a href="#assume">Assumptions and sources</a> · <a href="#statements">Jeremy’s statements</a></div>`;
+  const note=`<div class="kpis-note"><b>We assume each unit leaving sold at its estimated listing price.</b> Stock can also leave without a sale, and restocking can hide sales. The business’s costs are unknown. <a href="#monthly">Monthly trend</a> · <a href="#unitPanel">Check break-even</a> · <a href="#assume">Assumptions and sources</a> · <a href="#statements">Jeremy’s statements</a></div>`;
   const head=(t,sub)=>`<div class="kpis-head">${t}<span>${sub}</span></div>`;
   const periodHead=head('Over the period', nd?dateSpan(A.days):'');
   const nowHead=head('Right now', 'stock on hand at the latest reading · not changed by the period');
@@ -1107,9 +1260,9 @@ function renderKpis(c,A,P){
 function renderDayView(c,A,S){
   const el=document.getElementById('dayPanel'); el.hidden=true; el.innerHTML='';
   const d=state.day; if(!d) return;
-  let ka=-1, kb=-1;
-  for(let k=0;k<A.days.length;k++){ if(S.weekly ? weekStart(A.days[k])===d.key : A.days[k]===d.key){ if(ka<0) ka=k; kb=k; } }
-  if(ka<0){ state.day=null; return; }
+  const bar=S.days.indexOf(d.key);
+  if(bar<0){ state.day=null; return; }
+  const ka=A.days.indexOf(d.key), kb=ka+S.counts[bar]-1;
   const rows=[], tot={sold:0,bulk:0,rest:0,ret:0,val:0,share:0};
   for(const s of c.skus){
     let sl=0,bk=0,rs=0,rt=0,val=0,share=0,dd=0; const pp=s.price||0;
@@ -1233,13 +1386,13 @@ function renderTable(c,A){
     <td>${fmtU(r.sold)}</td><td>${r.bulk?fmtU(r.bulk):'—'}</td><td>${r.rest?fmtU(r.rest):'—'}</td>
     <td>${spark(r.series)}</td></tr>`).join(''):`<tr><td colspan="${cols.length}" class="empty" style="text-align:center">No listings match.</td></tr>`;
   foldCount('prodPanel', `${A.rows.length} listings`);
-  document.getElementById('tfoot').textContent=`${rows.length} of ${A.rows.length} listings. Storage / mo is a rough monthly Amazon FBA storage cost for that listing's units in stock now (${state.store==='peak'?'Oct–Dec':'Jan–Sep'} rate), the per-listing share of the storage figure up top. Leaving, Left in one go and Added are units over the period. Left in one go is a sudden fall in one item (40 or more units and at least half the listing, a smaller step far above the listing's usual rate that it went straight back to, or a listing emptied in one go at full price) that did not come back within four weeks — possibly a bulk order, possibly stock moved elsewhere. Change is stock now against the first reading in the period. "?" means no usable reading yet.`;
+  document.getElementById('tfoot').textContent=`${rows.length} of ${A.rows.length} listings. Storage / mo is a rough monthly Amazon FBA storage cost for that listing's units in stock now (${state.store==='peak'?'Oct–Dec':'Jan–Sep'} rate), the per-listing share of the storage figure up top. Leaving, Left in one go and Added are units over the period. Left in one go is a sudden fall in one item (40 or more units and at least half the listing, a smaller step far above the listing's usual rate that it went straight back to, or a listing emptied in one go at full price) that did not come back within four weeks — possibly a bulk order, possibly stock moved elsewhere. Change compares the first and last available readings within the selected period. "?" means no usable reading yet.`;
 }
 
 function renderDetail(c,A){
   const el=document.getElementById('detail'); if(!state.sel){ el.hidden=true; el.innerHTML=''; return; }
   const [ch,id]=state.sel.split('|'); const r=A.rows.find(x=>x.s.channel===ch&&x.s.id===id); if(!r){ el.hidden=true; return; }
-  const s=r.s, days=A.days, cap=capOf(s);
+  const s=r.s, days=c.days.slice(A.i0,A.i1+1), cap=capOf(s);
   el.hidden=false;
   el.innerHTML=`<div class="detail-head"><div><div class="panel-title">${esc(s.name)}${s.variant?' · '+esc(s.variant):''}</div>
       <div class="detail-stats">${esc(s.family)}${s.size?' · '+esc(s.size):''} · usual price <b>${fmtP(s.price)}</b> · period: left <b>${fmtU(r.sold)}</b>${r.bulk&&!state.bulk?`, left in one go <b>${fmtU(r.bulk)}</b>`:''}, added <b>${fmtU(r.rest)}</b> · value leaving <b>${fmtM(r.gross)}</b>, contribution before overheads <b>${fmtS(r.net)}</b> · <a href="${esc(s.url)}" target="_blank" rel="noopener">listing ↗</a></div></div>
@@ -1251,7 +1404,7 @@ function renderDetail(c,A){
 
 // Only a price that HOLDS counts as a change. Amazon's buy box shows another
 // size's price on many days, so single-day reads are flaps, not repricing.
-function renderPriceLog(c){
+function renderPriceLog(c,A){
   const out=[];
   for(const s of c.skus){
     const minRun=PRICE_MIN_RUN, runs=[];
@@ -1272,7 +1425,8 @@ function renderPriceLog(c){
     let lastSust=null;
     for(const b of runs){
       if(b.n<minRun) continue;
-      if(lastSust && Math.abs(lastSust.p-b.p)>=0.005) out.push({d:c.days[b.i], s, from:lastSust.p, to:b.p, held:b.n, sale:b.sale});
+      // Establish sustained prices across the whole history, then filter by the date of the change.
+      if(b.i>=A.i0 && b.i<=A.i1 && lastSust && Math.abs(lastSust.p-b.p)>=0.005) out.push({d:c.days[b.i], s, from:lastSust.p, to:b.p, held:b.n, sale:b.sale});
       lastSust=b;
     }
   }
@@ -1285,7 +1439,7 @@ function renderPriceLog(c){
   const SHOW=24, NAMES=6;
   const el=document.getElementById('pricelog');
   foldCount('plPanel', `${groups.length} repricings`);
-  document.getElementById('plSub').textContent = out.length ? `Prices that held for at least three in-stock readings, newest first. Listings repriced together share a row: ${out.length} changes in ${groups.length} repricings.` : 'No sustained price changes recorded yet.';
+  document.getElementById('plSub').textContent = out.length ? `Prices that held for at least three in-stock readings, newest first. Listings repriced together share a row: ${out.length} changes in ${groups.length} repricings.` : 'No sustained price changes recorded in this period.';
   let lastD=null;
   el.innerHTML=groups.map((g,gi)=>{
     const fams=[...new Set(g.items.map(e=>e.s.family))], sizes=[...new Set(g.items.map(e=>e.s.size))];
@@ -1360,9 +1514,10 @@ function renderSale(c){
 
 function render(){
   const c=cur(); if(!c){ document.getElementById('kpis').innerHTML='<div class="empty">No data for this channel.</div>'; return; }
-  const win=windowFor(c), A=aggregate(c,win), pw=prevWindow(c,win[0]), P=pw?aggregate(c,pw,[A.T0-state.period*dayMs,A.T0-dayMs]):null, S=series(A);
+  const A=aggregate(c,windowFor(c)), pw=prevWindow(c,A), P=pw?aggregate(c,pw):null, S=series(A);
   const eff=effGroup(A); document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===eff));
   renderKpis(c,A,P);
+  renderMonthly(c,A);
   document.getElementById('movSub').textContent=periodLabel(A,S)+'. Both lanes share one scale, so a taller bar always means more units. Top: units leaving a few at a time, mostly sales. Bottom: stock added (grey, mostly deliveries but also customer returns) and any large sudden drops (amber) — amounts big enough that they might be bulk orders or stock being moved rather than ordinary sales. Amber shading across the top lane marks sale windows: a fifth or more of the stock discounted by a quarter or more. Listings are not read every day, so what left between two readings is spread evenly over the days in between; days with no reading at all are drawn lighter.'+(A.retU?` ${fmtU(A.retU)} units that left and came back within four weeks are left out of both.`:'');
   document.getElementById('movChart').innerHTML=movementsChart(S);
   document.getElementById('revSub').textContent=`Blue shows the listing value of units leaving. Green or red shows what remains after product costs, Amazon fees, freight, a returns allowance and ${fmtM(A.storageCost)} in estimated storage for this period. Overheads and tax are excluded.`;
@@ -1371,11 +1526,11 @@ function render(){
   renderUnit(c,A);
   renderTop(c,A);
   renderSale(c);
-  document.getElementById('ohSub').textContent='What each listing reports as available, added up by type. The legend shows the latest day.';
+  document.getElementById('ohSub').textContent=`What each listing reports as available, added up by type. The legend shows ${fmtDY(A.days[A.days.length-1])}.`;
   document.getElementById('ohChart').innerHTML=onHandChart(A);
   renderTable(c,A);
   renderDetail(c,A);
-  renderPriceLog(c);
+  renderPriceLog(c,A);
 }
 
 // ---- wiring --------------------------------------------------------------------
@@ -1399,7 +1554,22 @@ function wire(){
   foldCount('notesPanel', document.querySelectorAll('#notesPanel li').length+' notes');
   { const hs=[...document.querySelectorAll('#assume thead th')].map(h=>h.textContent.trim());
     document.querySelectorAll('#assume tbody tr').forEach(tr=>[...tr.children].forEach((td,k)=>{ if(hs[k]) td.dataset.l=hs[k]; })); }
-  document.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{ state.period=+b.dataset.per; state.day=null; press('[data-per]','per',b.dataset.per); render(); });
+  const month=document.getElementById('monthFilter'), c=cur();
+  const months=[...new Set(c.days.map(d=>d.slice(0,7)))].reverse();
+  for(const key of months) month.add(new Option(monthLabel(key)+(fullMonth(c,key)?'':' (partial)'),key));
+  function setPeriod(days,key){
+    state.period=days; state.month=key; state.day=null;
+    month.value=key; month.classList.toggle('active',!!key);
+    press('[data-per]','per',key?'':String(days));
+    render();
+  }
+  month.value=state.month;
+  month.onchange=()=>setPeriod(0,month.value);
+  document.getElementById('monthChart').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-month]');
+    if(b) setPeriod(0,state.month===b.dataset.month?'':b.dataset.month);
+  });
+  document.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>setPeriod(+b.dataset.per,''));
   document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{ state.group=b.dataset.group; state.day=null; render(); });
   document.querySelectorAll('[data-fam]').forEach(b=>b.onclick=()=>{ state.fam=b.dataset.fam; press('[data-fam]','fam',state.fam); render(); });
   const oosChip=document.getElementById('oosChip'); oosChip.onclick=()=>{ state.oos=!state.oos; oosChip.setAttribute('aria-pressed',state.oos); render(); };
