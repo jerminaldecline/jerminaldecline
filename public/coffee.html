@@ -325,6 +325,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
 #statements ol{padding:0;list-style:none;margin:.8rem 0 0}
 #statements li{display:grid;grid-template-columns:10rem 1fr;gap:.75rem;border-top:1px solid var(--border);padding:.8rem 0;font-size:.86rem;line-height:1.45}
 #statements small{color:var(--subtext);display:block}
+#statements li:target{background:var(--accent-2-bg);border-radius:8px;padding-inline:.65rem}
 @media(max-width:680px){
 .unit-metrics{grid-template-columns:1fr 1fr;row-gap:.9rem}
 .unit-metrics div{padding:0 .85rem}.unit-metrics div:nth-child(odd){border:0}
@@ -506,8 +507,8 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
 
   <div class="panel fold" id="statements">
     <div class="panel-head">
-      <div><div class="panel-title">What Jeremy Hambly has said about margins</div><div class="panel-sub">Four statements in his own videos, summarised from transcripts. None enters the calculation. The products, costs included and meaning of “margin” vary across the clips.</div></div>
-      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="statementBody"><span class="t-show">Show<span class="cnt"> 4 clips</span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div><div class="panel-title">What Jeremy Hambly has said about margins</div><div class="panel-sub">Hambly discusses different products and retailers across these clips. The Amazon estimate uses none of his statements.</div></div>
+      <button type="button" class="panel-toggle" aria-expanded="false" aria-controls="statementBody"><span class="t-show">Show<span class="cnt"></span></span><span class="t-hide">Hide</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="panel-body" id="statementBody" inert><div class="panel-inner">
     <ol>
@@ -515,6 +516,7 @@ tr.row.sel td{background:linear-gradient(var(--accent-2-bg),var(--accent-2-bg)),
       <li><div><a href="https://www.youtube.com/watch?v=56WQIhx0dOM&amp;t=5980s" target="_blank" rel="noopener">20 Mar 2026 ↗</a><small>Video at 1:39:40</small></div><span>He described <b>$2–$3 per bag</b> on Amazon as his net margin.</span></li>
       <li><div><a href="https://www.youtube.com/watch?v=sk5yT2_7o08&amp;t=373s" target="_blank" rel="noopener">30 Mar 2026 ↗</a><small>Video at 6:13</small></div><span>He suggested <b>$1–$2 per bag</b> depending on the product and <b>possibly $3 on a 5 lb bag</b>. He also estimated a gross margin of 10–15%.</span></li>
       <li><div><a href="https://www.youtube.com/watch?v=e5z8QYU6Upc&amp;t=920s" target="_blank" rel="noopener">8 Jun 2026 ↗</a><small>Video at 15:20</small></div><span>He estimated <b>about $1 per bag</b> without specifying which costs he deducted.</span></li>
+      <li id="walmart-clearance"><div><a href="https://x.com/Channel404News/status/2138007326866968717" target="_blank" rel="noopener">29 Dec 2026 ↗</a><small>Channel404News on X</small></div><span>At 0:28, Hambly says the year-end clearance was <b>exclusive to Walmart</b>. At 1:55, he says he marked everything down to <b>“at or below cost”</b>. He gives no break-even percentage and does not say which costs he included.</span></li>
     </ol>
     </div></div>
   </div>
@@ -1381,6 +1383,7 @@ function wire(){
   document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; const t=document.getElementById(a.getAttribute('href').slice(1)); if(t) openFor(t, true); });
   const byHash=()=>{ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); if(t) openFor(t, true); }; byHash(); window.addEventListener('hashchange', byHash);
   foldCount('assume', document.querySelectorAll('#assume tbody tr').length+' assumptions');
+  foldCount('statements', document.querySelectorAll('#statementBody li').length+' clips');
   foldCount('notesPanel', document.querySelectorAll('#notesPanel li').length+' notes');
   { const hs=[...document.querySelectorAll('#assume thead th')].map(h=>h.textContent.trim());
     document.querySelectorAll('#assume tbody tr').forEach(tr=>[...tr.children].forEach((td,k)=>{ if(hs[k]) td.dataset.l=hs[k]; })); }
@@ -1445,6 +1448,11 @@ fetch('coffee.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTT
   const parts=[]; if(d.amazon) parts.push(`Amazon through ${fmtDY(d.amazon.days[d.amazon.days.length-1])} (${d.amazon.skus.length} listings)`);
   document.getElementById('fresh').textContent=parts.join(' · ')+(g?` · built ${g.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:'');
   wire(); render();
+  // Loading the charts shifts the sections below the browser's initial jump.
+  if(location.hash) requestAnimationFrame(()=>{
+    const target=document.getElementById(location.hash.slice(1));
+    if(target) target.scrollIntoView({block:target.closest('#statements li')?'center':'start'});
+  });
 }).catch(e=>{ document.getElementById('fresh').textContent='Could not load coffee.json ('+e.message+').'; wire(); });
 })();
 </script>
