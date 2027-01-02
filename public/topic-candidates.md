@@ -1,4 +1,4 @@
-# Topic candidates — 2027-01-01
+# Topic candidates — 2027-01-02
 
 _Auto-generated nightly from video descriptions. Clusters of terms that have spiked in recent uploads (last 7 days) relative to the 53-day baseline. Review and add to STORY_CONFIG if any deserve a tracker._
 
@@ -6,13 +6,13 @@ _Auto-generated nightly from video descriptions. Clusters of terms that have spi
 
 ## @TheQuartering
 
-Pool: 15 recent videos, 155 baseline videos
+Pool: 16 recent videos, 150 baseline videos
 
 ### Cluster 1: `store`
 
-- **Recent saturation:** 4/15 videos (**27%**)
-- **Baseline saturation:** 0/155 videos (0%)
-- **Spike ratio:** 83.2x
+- **Recent saturation:** 4/16 videos (**25%**)
+- **Baseline saturation:** 0/150 videos (0%)
+- **Spike ratio:** 75.5x
 - **Related terms:** `store`
 - **Sample recent videos:**
   - 2026-12-30 — _THEY FOUND OUT!_  
@@ -24,11 +24,25 @@ Pool: 15 recent videos, 155 baseline videos
   - 2026-12-28 — _MILLIONS MUST GO!_  
     Little Caesars SHUTS DOWN Ontario Store After Barefoot Photo Goes Viral!
 
-### Cluster 2: `say`
+### Cluster 2: `walmart`
 
-- **Recent saturation:** 3/15 videos (**20%**)
-- **Baseline saturation:** 4/155 videos (3%)
-- **Spike ratio:** 6.9x
+- **Recent saturation:** 3/16 videos (**19%**)
+- **Baseline saturation:** 2/150 videos (1%)
+- **Spike ratio:** 11.3x
+- **Related terms:** `walmart`
+- **Sample recent videos:**
+  - 2027-01-01 — _THERE IS A COVERUP_  
+    Something Is Off In NYC With Mamdani  Grab Big Savings For Coffee Brand Coffee At Walmart: https://www.walmart.com/selle
+  - 2027-01-01 — _THIS IS BEYOND TRAGIC!_  
+    This happened when he was ALREADY OUT ON BOND...
+  - 2026-12-29 — _Walmart In HUGE Trouble!_  
+    Could Walmart’s Digital Price Tags Change What You Pay?
+
+### Cluster 3: `say`
+
+- **Recent saturation:** 3/16 videos (**19%**)
+- **Baseline saturation:** 3/150 videos (2%)
+- **Spike ratio:** 8.1x
 - **Related terms:** `say`
 - **Sample recent videos:**
   - 2026-12-29 — _SHE'S FINISHED NOW!_  
